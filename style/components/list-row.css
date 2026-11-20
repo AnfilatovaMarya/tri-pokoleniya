@@ -58,6 +58,15 @@
   transform: translateX(-.4rem);
 }
 
+/* Двухколоночный список строк (диагностика, симптомы) */
+.row-list {
+  display: grid;
+  grid-template-columns: 32.1rem 32.1rem;
+  column-gap: 8.3rem;
+  row-gap: 3rem;
+  align-content: start;
+}
+
 @media (max-width: 1099.98px) {
   .list-row {
     min-height: 5.2rem;
@@ -73,5 +82,9 @@
 
   .list-row .icon--arrow {
     width: 1.8rem;
+  }
+
+  .row-list {
+    display: block;
   }
 }

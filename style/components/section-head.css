@@ -20,11 +20,6 @@
     width: 74.5rem;
   }
 
-  .section-head__line--full {
-    grid-column: 1 / -1;
-    width: auto;
-    margin-right: calc(var(--gutter) * -1);
-  }
 
   .section-head__title {
     grid-column: 1;

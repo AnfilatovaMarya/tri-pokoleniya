@@ -27,6 +27,7 @@
 
 .contacts__value {
   margin-top: 1.2rem;
+  overflow-wrap: anywhere;
   font-size: 1.7rem;
   line-height: 2.5rem;
 }

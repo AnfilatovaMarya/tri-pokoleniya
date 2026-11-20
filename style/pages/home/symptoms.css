@@ -1,5 +1,10 @@
 /* «Что вас беспокоит?» */
 
+.symptoms__grid {
+  display: grid;
+  grid-template-columns: 59.6rem 1fr;
+}
+
 .symptoms {
   padding-bottom: 10.4rem;
 }
@@ -23,6 +28,10 @@
 }
 
 @media (max-width: 1099.98px) {
+  .symptoms__grid {
+    display: block;
+  }
+
   .symptoms {
     padding-bottom: 0;
   }

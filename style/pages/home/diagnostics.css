@@ -8,8 +8,7 @@
   margin-right: calc(var(--gutter) * -1);
 }
 
-.diagnostics__grid,
-.symptoms__grid {
+.diagnostics__grid {
   display: grid;
   grid-template-columns: 59.6rem 1fr;
 }
@@ -27,14 +26,6 @@
   margin-left: .1rem;
 }
 
-/* Двухколоночный список строк справа */
-.row-list {
-  display: grid;
-  grid-template-columns: 32.1rem 32.1rem;
-  column-gap: 8.3rem;
-  row-gap: 3rem;
-  align-content: start;
-}
 
 .diagnostics__list {
   margin-top: 17.8rem;
@@ -49,8 +40,7 @@
     margin-right: 0;
   }
 
-  .diagnostics__grid,
-  .symptoms__grid {
+  .diagnostics__grid {
     display: block;
   }
 
@@ -60,10 +50,6 @@
 
   .diagnostics__lead {
     margin-top: 0;
-  }
-
-  .row-list {
-    display: block;
   }
 
   .diagnostics__list {

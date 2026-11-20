@@ -1,5 +1,16 @@
 /* Типографика */
 
+/* Сбалансированные строки без висячих слов */
+h1, h2, h3,
+.text-lead,
+.text-body {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
 .title {
   font-size: 8.4rem;
   font-weight: 300;

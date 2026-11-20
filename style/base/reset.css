@@ -97,20 +97,3 @@ button {
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
-
-/* Сбалансированные строки без висячих слов */
-h1, h2, h3,
-.text-lead,
-.text-body {
-  text-wrap: balance;
-}
-
-p {
-  text-wrap: pretty;
-}
-
-/* Длинные значения переносятся внутри карточек */
-.contacts__value,
-.footer__link {
-  overflow-wrap: anywhere;
-}
