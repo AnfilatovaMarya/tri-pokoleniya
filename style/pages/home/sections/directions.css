@@ -26,16 +26,13 @@
 
 .directions__list {
   display: grid;
-  /* ширина колонки — по самому длинному названию + отступ до стрелки;
-     минимум общий для обеих вкладок, чтобы колонки не смещались при переключении.
-     Если из админки придёт название длиннее — колонка расширится сама */
-  grid-template-columns:
-    minmax(32.5rem, max-content)
-    minmax(31.5rem, max-content)
-    minmax(33.5rem, max-content);
+  /* три равные колонки на всю ширину линии вкладок: последняя стрелка
+     упирается в правый край, зазоры между колонками одинаковые.
+     Если из админки придёт очень длинное название — колонка не сожмётся меньше текста */
+  grid-template-columns: repeat(3, minmax(max-content, 1fr));
   grid-template-rows: repeat(5, 3rem);
   grid-auto-flow: column;
-  column-gap: 9rem;
+  column-gap: 8.5rem;
   row-gap: 2.3rem;
   margin-top: 5rem;
 }
