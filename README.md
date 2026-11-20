@@ -114,7 +114,7 @@ Asset::getInstance()->addString('<script type="module" src="' . SITE_TEMPLATE_PA
 | header             | `bitrix:menu` (top), телефон — включаемая область | ссылки «Взрослым/Детям» с `data-tab-link` переключают вкладки |
 | mobile-menu        | `bitrix:menu` (mobile)                            | |
 | hero               | включаемые области / свойства страницы           | видео и постер — файлы |
-| generations        | `bitrix:news.list` или статичный блок             | буква, возраст (X/Y/Z), номер, видео, постер, заголовок, текст; Baby Boom и Alpha — `generations__item--minor` + `gen-card--minor` (только название и возраст вертикально, вплотную к X и Z — `--gen-minor-gap`); кадрирование видео — `--zoom`, `--focus`, `--origin` у `.gen-card__media` |
+| generations        | `bitrix:news.list` или статичный блок             | буква, возраст (X/Y/Z), номер, видео, постер, заголовок, текст; Baby Boom и Alpha — `generations__item--minor` + `gen-card--minor` (только название и возраст вертикально; Baby Boom — у левой линии контента, Alpha — у правой); кадрирование видео — `--zoom`, `--focus`, `--origin` у `.gen-card__media` |
 | tour               | включаемая область                                | изометрическая схема 4 этажа ЦЭМ (inline SVG, условная), легенда зон: `data-floor-target` ↔ `data-floor-zone` |
 | directions         | `bitrix:news.list`, инфоблок «Направления»        | два раздела: взрослое / детское; `data-direction` = название |
 | centers            | `bitrix:news.list`, инфоблок «Центры компетенций» | название, анонс, иконка (id символа спрайта), фото превью (`data-preview`) |

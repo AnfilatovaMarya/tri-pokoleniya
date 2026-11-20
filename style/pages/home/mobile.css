@@ -173,10 +173,9 @@
   /* уменьшенные карточки на телефоне:
      Baby Boom — строка на всю ширину над X/Y (подпись горизонтально),
      Alpha — рядом с Z, подпись вертикально на всю высоту */
-  .generations__item--minor:first-child,
-  .generations__item--minor:last-child {
+  .generations__item:nth-child(n) {
+    grid-column: auto;
     justify-self: stretch;
-    margin: 0;
   }
 
   .generations__item--minor:first-child {
