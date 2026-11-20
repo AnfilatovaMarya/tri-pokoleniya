@@ -198,14 +198,13 @@
   <!-- Мобильное меню. Битрикс: bitrix:menu (тип «mobile») -->
   <nav class="mobile-menu" id="mobile-menu" aria-label="Мобильное меню" data-mobile-menu>
     <a class="mobile-menu__link" href="#generations">Поколения</a>
-    <a class="mobile-menu__link" href="#directions">Направления</a>
     <a class="mobile-menu__link" href="#centers">Центры компетенций</a>
+    <a class="mobile-menu__link" href="#directions">Направления</a>
     <a class="mobile-menu__link" href="#doctors">Врачи</a>
     <a class="mobile-menu__link" href="#diagnostics">Диагностика</a>
     <a class="mobile-menu__link" href="services.html">Услуги и цены</a>
     <a class="mobile-menu__link" href="news.html">Новости</a>
     <a class="mobile-menu__link" href="reviews.html">Отзывы</a>
-    <a class="mobile-menu__link" href="#faq">Вопросы</a>
     <a class="mobile-menu__link" href="#booking">Запись</a>
     <button class="mobile-menu__eye" type="button" data-contrast-toggle>
       <svg class="icon"><use href="#eye"></use></svg>
@@ -221,14 +220,13 @@
     <aside class="side-nav" data-side-nav aria-label="Разделы страницы">
       <div class="side-nav__inner">
         <a class="side-nav__link is-active" href="#generations">Поколения</a>
-        <a class="side-nav__link" href="#directions">Направления</a>
         <a class="side-nav__link" href="#centers">Центры компетенций</a>
+        <a class="side-nav__link" href="#directions">Направления</a>
         <a class="side-nav__link" href="#doctors">Врачи</a>
-        <a class="side-nav__link" href="#tour">Видеотур</a>
+        <a class="side-nav__link" href="#tour">3D-тур</a>
         <a class="side-nav__link" href="#diagnostics">Диагностика</a>
         <a class="side-nav__link" href="#approach">Как мы лечим</a>
         <a class="side-nav__link" href="#symptoms">Симптомы</a>
-        <a class="side-nav__link" href="#faq">Вопросы</a>
         <a class="side-nav__link" href="#contacts">Контакты</a>
       </div>
     </aside>
@@ -302,14 +300,38 @@
             <p class="generations__lead text-lead" data-reveal>Кому-то нужен первый осмотр у педиатра. Кто-то хочет разобраться в назначениях или найти врача для близкого.</p>
           </div>
 
+          <!-- X, Y, Z — основные поколения (крупные карточки, рядом с буквой — возраст);
+               бэби-бумеры и Альфа — второстепенные (gen-card--minor).
+               Крупность людей в видео: --zoom (увеличение), --focus (object-position),
+               --origin (точка, к которой приближаем) — задаются у .gen-card__media -->
           <ul class="generations__list">
+            <li class="generations__item generations__item--minor" data-reveal>
+              <article class="gen-card gen-card--minor" data-gen-card>
+                <div class="gen-card__head">
+                  <div class="gen-card__letter">
+                    <span class="gen-card__glyph" aria-hidden="true">B</span>
+                  </div>
+                  <div class="gen-card__num">01</div>
+                </div>
+                <div class="gen-card__media" style="--zoom: 1.7; --focus: 31% 50%; --origin: 50% 33%">
+                  <video src="assets/videos/hero.mp4" poster="assets/images/home/hero-poster-1600.webp" muted loop playsinline preload="metadata"></video>
+                  <span class="gen-card__tag">Бэби-бумеры</span>
+                </div>
+                <span class="dash"></span>
+                <h3 class="gen-card__title">Беречь здоровье и активность</h3>
+                <p class="gen-card__text">Наблюдаться у своих врачей и держать под контролем хронические состояния.</p>
+              </article>
+            </li>
             <li class="generations__item" data-reveal>
               <article class="gen-card" data-gen-card>
                 <div class="gen-card__head">
-                  <div class="gen-card__letter" aria-hidden="true">X</div>
-                  <div class="gen-card__num">01</div>
+                  <div class="gen-card__letter">
+                    <span class="gen-card__glyph" aria-hidden="true">X</span>
+                    <span class="gen-card__age">46–61 год</span>
+                  </div>
+                  <div class="gen-card__num">02</div>
                 </div>
-                <div class="gen-card__media">
+                <div class="gen-card__media" style="--zoom: 1.6; --focus: 62% 50%; --origin: 50% 67%">
                   <video src="assets/videos/gen-x.mp4" poster="assets/images/home/gen-x-poster-540.webp" muted loop playsinline preload="metadata"></video>
                   <span class="gen-card__tag">Поколение X</span>
                 </div>
@@ -318,13 +340,16 @@
                 <p class="gen-card__text">Задать врачу вопросы о назначениях и понять, что делать дальше.</p>
               </article>
             </li>
-            <li class="generations__item" data-reveal>
+            <li class="generations__item generations__item--offset" data-reveal>
               <article class="gen-card" data-gen-card>
                 <div class="gen-card__head">
-                  <div class="gen-card__letter" aria-hidden="true">Y</div>
-                  <div class="gen-card__num">02</div>
+                  <div class="gen-card__letter">
+                    <span class="gen-card__glyph" aria-hidden="true">Y</span>
+                    <span class="gen-card__age">30–45 лет</span>
+                  </div>
+                  <div class="gen-card__num">03</div>
                 </div>
-                <div class="gen-card__media">
+                <div class="gen-card__media" style="--zoom: 1.4; --focus: 50% 50%; --origin: 0% 92%">
                   <video src="assets/videos/gen-y.mp4" poster="assets/images/home/gen-y-poster-540.webp" muted loop playsinline preload="metadata"></video>
                   <span class="gen-card__tag">Поколение Y</span>
                 </div>
@@ -336,10 +361,13 @@
             <li class="generations__item" data-reveal>
               <article class="gen-card" data-gen-card>
                 <div class="gen-card__head">
-                  <div class="gen-card__letter" aria-hidden="true">Z</div>
-                  <div class="gen-card__num">03</div>
+                  <div class="gen-card__letter">
+                    <span class="gen-card__glyph" aria-hidden="true">Z</span>
+                    <span class="gen-card__age">14–29 лет</span>
+                  </div>
+                  <div class="gen-card__num">04</div>
                 </div>
-                <div class="gen-card__media">
+                <div class="gen-card__media" style="--zoom: 1.7; --focus: 50% 50%; --origin: 38% 68%">
                   <video src="assets/videos/gen-z.mp4" poster="assets/images/home/gen-z-poster-540.webp" muted loop playsinline preload="metadata"></video>
                   <span class="gen-card__tag">Поколение Z</span>
                 </div>
@@ -348,15 +376,15 @@
                 <p class="gen-card__text">Если что-то беспокоит впервые, узнать, какой врач поможет.</p>
               </article>
             </li>
-            <li class="generations__item" data-reveal>
-              <article class="gen-card" data-gen-card>
+            <li class="generations__item generations__item--minor" data-reveal>
+              <article class="gen-card gen-card--minor" data-gen-card>
                 <div class="gen-card__head">
-                  <div class="gen-card__letter" aria-hidden="true">
-                    <svg class="icon"><use href="#alpha"></use></svg>
+                  <div class="gen-card__letter">
+                    <span class="gen-card__glyph" aria-hidden="true"><svg class="icon"><use href="#alpha"></use></svg></span>
                   </div>
-                  <div class="gen-card__num">04</div>
+                  <div class="gen-card__num">05</div>
                 </div>
-                <div class="gen-card__media">
+                <div class="gen-card__media" style="--zoom: 1.8; --focus: 50% 50%; --origin: 22% 68%">
                   <video src="assets/videos/gen-alpha.mp4" poster="assets/images/home/gen-a-poster-540.webp" muted loop playsinline preload="metadata"></video>
                   <span class="gen-card__tag">Поколение Альфа</span>
                 </div>
@@ -366,6 +394,75 @@
               </article>
             </li>
           </ul>
+        </div>
+      </section>
+
+      <!-- ===================== Центры компетенций =====================
+           Битрикс: bitrix:news.list (инфоблок «Центры компетенций»).
+           Поля элемента: название, анонс, иконка (код символа из спрайта), фото для превью. -->
+      <section class="section centers" id="centers" data-block="centers">
+        <div class="container">
+          <div class="content">
+            <h2 class="title title--caps" data-split>
+              <span class="split-line"><span>Центры</span></span>
+              <span class="split-line"><span>компетенций</span></span>
+            </h2>
+            <a class="centers__all" href="#centers" data-magnetic>
+              <span>Все центры<br>компетенций</span>
+            </a>
+            <p class="centers__lead text-lead" data-reveal>В Центре компетенций вас ведут не один врач, а команда экспертов.<br class="only-desktop"> Сложные случаи, второе мнение, малоинвазивные операции,<br class="only-desktop"> консилиумы — все в одном месте и под контролем.</p>
+
+            <ul class="centers__list">
+              <li data-reveal>
+                <a class="center-row" id="center-gynecology" href="#booking" data-direction="Акушерство и гинекология" data-preview="assets/images/home/doctor-sokolova-460.webp">
+                  <svg class="center-row__icon icon"><use href="#icon-center-gynecology"></use></svg>
+                  <span class="center-row__title">Гинекология</span>
+                  <span class="center-row__text">Женское здоровье в любом возрасте: осмотры,<br class="only-desktop"> УЗИ, планирование и ведение беременности.</span>
+                  <svg class="icon icon--arrow"><use href="#arrow-right"></use></svg>
+                </a>
+              </li>
+              <li data-reveal>
+                <a class="center-row" id="center-pediatrics" href="#booking" data-direction="Педиатрия" data-preview="assets/images/home/gen-a-poster-540.webp">
+                  <svg class="center-row__icon icon"><use href="#icon-center-pediatrics"></use></svg>
+                  <span class="center-row__title">Педиатрия</span>
+                  <span class="center-row__text">Наблюдаем детей с рождения: осмотры, прививки,<br class="only-desktop"> лечение. Спокойно и без очередей.</span>
+                  <svg class="icon icon--arrow"><use href="#arrow-right"></use></svg>
+                </a>
+              </li>
+              <li data-reveal>
+                <a class="center-row" id="center-ent" href="#booking" data-direction="Оториноларингология" data-preview="assets/images/home/booking-600.webp">
+                  <svg class="center-row__icon icon"><use href="#icon-center-ent"></use></svg>
+                  <span class="center-row__title">Оторино-<br class="only-desktop">ларингология</span>
+                  <span class="center-row__text">Ухо, горло, нос у детей и взрослых.<br class="only-desktop"> Бережные малоинвазивные методы.</span>
+                  <svg class="icon icon--arrow"><use href="#arrow-right"></use></svg>
+                </a>
+              </li>
+              <li data-reveal>
+                <a class="center-row" id="center-surgery" href="#booking" data-direction="Хирургия" data-preview="assets/images/home/tour-1400.webp">
+                  <svg class="center-row__icon icon"><use href="#icon-center-surgery"></use></svg>
+                  <span class="center-row__title">Хирургия<br class="only-desktop"> одного дня</span>
+                  <span class="center-row__text">Плановые операции: утром операция, вечером<br class="only-desktop"> вы дома. Наблюдаем и после выписки.</span>
+                  <svg class="icon icon--arrow"><use href="#arrow-right"></use></svg>
+                </a>
+              </li>
+              <li data-reveal>
+                <a class="center-row" id="center-endoscopy" href="#booking" data-direction="Гастроэнтерология" data-preview="assets/images/home/banner-1200.webp">
+                  <svg class="center-row__icon icon"><use href="#icon-center-endoscopy"></use></svg>
+                  <span class="center-row__title">Эндоскопия</span>
+                  <span class="center-row__text">Гастроскопия и колоноскопия — точно и без лишнего<br class="only-desktop"> дискомфорта, в медикаментозном сне.</span>
+                  <svg class="icon icon--arrow"><use href="#arrow-right"></use></svg>
+                </a>
+              </li>
+              <li data-reveal>
+                <a class="center-row" id="center-pain" href="#booking" data-direction="Неврология" data-preview="assets/images/home/approach-400.webp">
+                  <svg class="center-row__icon icon"><use href="#icon-center-pain"></use></svg>
+                  <span class="center-row__title">Лечение боли</span>
+                  <span class="center-row__text">Голова, спина, суставы. Находим причину боли,<br class="only-desktop"> а не просто глушим симптом.</span>
+                  <svg class="icon icon--arrow"><use href="#arrow-right"></use></svg>
+                </a>
+              </li>
+            </ul>
+          </div>
         </div>
       </section>
 
@@ -437,75 +534,6 @@
                 </ul>
               </div>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===================== Центры компетенций =====================
-           Битрикс: bitrix:news.list (инфоблок «Центры компетенций»).
-           Поля элемента: название, анонс, иконка (код символа из спрайта), фото для превью. -->
-      <section class="section centers" id="centers" data-block="centers">
-        <div class="container">
-          <div class="content">
-            <h2 class="title title--caps" data-split>
-              <span class="split-line"><span>Центры</span></span>
-              <span class="split-line"><span>компетенций</span></span>
-            </h2>
-            <a class="centers__all" href="#centers" data-magnetic>
-              <span>Все центры<br>компетенций</span>
-            </a>
-            <p class="centers__lead text-lead" data-reveal>В Центре компетенций вас ведут не один врач, а команда экспертов.<br class="only-desktop"> Сложные случаи, второе мнение, малоинвазивные операции,<br class="only-desktop"> консилиумы — все в одном месте и под контролем.</p>
-
-            <ul class="centers__list">
-              <li data-reveal>
-                <a class="center-row" id="center-gynecology" href="#booking" data-direction="Акушерство и гинекология" data-preview="assets/images/home/doctor-sokolova-460.webp">
-                  <svg class="center-row__icon icon"><use href="#icon-center-gynecology"></use></svg>
-                  <span class="center-row__title">Гинекология</span>
-                  <span class="center-row__text">Женское здоровье в любом возрасте: осмотры,<br class="only-desktop"> УЗИ, планирование и ведение беременности.</span>
-                  <svg class="icon icon--arrow"><use href="#arrow-right"></use></svg>
-                </a>
-              </li>
-              <li data-reveal>
-                <a class="center-row" id="center-pediatrics" href="#booking" data-direction="Педиатрия" data-preview="assets/images/home/gen-a-poster-540.webp">
-                  <svg class="center-row__icon icon"><use href="#icon-center-pediatrics"></use></svg>
-                  <span class="center-row__title">Педиатрия</span>
-                  <span class="center-row__text">Наблюдаем детей с рождения: осмотры, прививки,<br class="only-desktop"> лечение. Спокойно и без очередей.</span>
-                  <svg class="icon icon--arrow"><use href="#arrow-right"></use></svg>
-                </a>
-              </li>
-              <li data-reveal>
-                <a class="center-row" id="center-ent" href="#booking" data-direction="Оториноларингология" data-preview="assets/images/home/booking-600.webp">
-                  <svg class="center-row__icon icon"><use href="#icon-center-ent"></use></svg>
-                  <span class="center-row__title">Оторино-<br class="only-desktop">ларингология</span>
-                  <span class="center-row__text">Ухо, горло, нос у детей и взрослых.<br class="only-desktop"> Бережные малоинвазивные методы.</span>
-                  <svg class="icon icon--arrow"><use href="#arrow-right"></use></svg>
-                </a>
-              </li>
-              <li data-reveal>
-                <a class="center-row" id="center-surgery" href="#booking" data-direction="Хирургия" data-preview="assets/images/home/tour-1400.webp">
-                  <svg class="center-row__icon icon"><use href="#icon-center-surgery"></use></svg>
-                  <span class="center-row__title">Хирургия<br class="only-desktop"> одного дня</span>
-                  <span class="center-row__text">Плановые операции: утром операция, вечером<br class="only-desktop"> вы дома. Наблюдаем и после выписки.</span>
-                  <svg class="icon icon--arrow"><use href="#arrow-right"></use></svg>
-                </a>
-              </li>
-              <li data-reveal>
-                <a class="center-row" id="center-endoscopy" href="#booking" data-direction="Гастроэнтерология" data-preview="assets/images/home/banner-1200.webp">
-                  <svg class="center-row__icon icon"><use href="#icon-center-endoscopy"></use></svg>
-                  <span class="center-row__title">Эндоскопия</span>
-                  <span class="center-row__text">Гастроскопия и колоноскопия — точно и без лишнего<br class="only-desktop"> дискомфорта, в медикаментозном сне.</span>
-                  <svg class="icon icon--arrow"><use href="#arrow-right"></use></svg>
-                </a>
-              </li>
-              <li data-reveal>
-                <a class="center-row" id="center-pain" href="#booking" data-direction="Неврология" data-preview="assets/images/home/approach-400.webp">
-                  <svg class="center-row__icon icon"><use href="#icon-center-pain"></use></svg>
-                  <span class="center-row__title">Лечение боли</span>
-                  <span class="center-row__text">Голова, спина, суставы. Находим причину боли,<br class="only-desktop"> а не просто глушим симптом.</span>
-                  <svg class="icon icon--arrow"><use href="#arrow-right"></use></svg>
-                </a>
-              </li>
-            </ul>
           </div>
         </div>
       </section>
@@ -611,22 +639,72 @@
         </div>
       </section>
 
-      <!-- ===================== Видеотур ===================== -->
+      <!-- ===================== 3D-тур по этажу =====================
+           Изометрическая схема 4 этажа ЦЭМ (условная планировка — заменить на реальную).
+           Схема сгенерирована скриптом и встроена в HTML, чтобы работали подсветка зон и шрифт сайта.
+           Зоны: data-floor-zone в SVG ↔ data-floor-target у кнопок легенды (js/components/floor-plan.js).
+           Битрикс: включаемая область. -->
       <section class="section tour" id="tour" data-block="tour">
         <div class="container">
           <div class="content">
-            <div class="tour__media" data-reveal="clip" data-cursor-play data-modal-open="modal-video" role="button" tabindex="0" aria-label="Смотреть видеотур по клинике">
-              <img src="assets/images/home/tour-1600.webp" srcset="assets/images/home/tour-1400.webp 1400w, assets/images/home/tour-1600.webp 1600w" sizes="75vw" alt="Холл клиники «Три поколения»" loading="lazy" data-parallax-zoom>
-            </div>
-            <div class="tour__caption">
-              <button class="tour__play play-btn" type="button" aria-label="Смотреть видео" data-modal-open="modal-video" data-magnetic>
-                <svg class="icon"><use href="#play"></use></svg>
-              </button>
-              <div class="tour__title" data-split data-modal-open="modal-video">
-                <span class="split-line"><span>Посмотрите видео</span></span>
-                <span class="split-line"><span>тур по клинике</span></span>
+            <div class="section-head">
+              <div class="section-head__line section-line" data-reveal="line"></div>
+              <h2 class="section-head__title tour__title title" data-split>
+                <span class="split-line"><span>3D-тур</span></span>
+                <span class="split-line"><span>по этажу</span></span>
+              </h2>
+              <div class="section-head__aside tour__aside" data-reveal>
+                <p class="tour__lead text-lead">Клиника «Три поколения» — на 4 этаже Центра экспертной медицины. Рядом кафе и зоны отдыха: удобно, если пришли всей семьёй.</p>
               </div>
-              <button class="tour__more btn only-desktop" type="button" data-modal-open="modal-video" data-reveal>Кабинеты и зоны отдыха</button>
+            </div>
+
+            <div class="tour__body" data-floor-plan>
+              <div class="tour__legend" data-reveal>
+                <div class="tour__floors" aria-label="4 этаж">
+                  <span class="tour__floors-label label">Этаж</span>
+                  <ol class="tour__floors-list" aria-hidden="true">
+                    <li>5</li><li class="is-current">4</li><li>3</li><li>2</li><li>1</li>
+                  </ol>
+                </div>
+                <ul class="tour__zones">
+                <li>
+                  <button class="tour-zone is-active" type="button" data-floor-target="clinic" aria-pressed="true">
+                    <span class="tour-zone__num">01</span>
+                    <span class="tour-zone__name">Клиника «Три поколения»</span>
+                    <span class="tour-zone__text">Приём взрослых и детей, ресепшен у входа</span>
+                  </button>
+                </li>
+                <li>
+                  <button class="tour-zone" type="button" data-floor-target="cafe" aria-pressed="false">
+                    <span class="tour-zone__num">02</span>
+                    <span class="tour-zone__name">Кафе</span>
+                    <span class="tour-zone__text">Кофе и перекус до или после приёма</span>
+                  </button>
+                </li>
+                <li>
+                  <button class="tour-zone" type="button" data-floor-target="lounge" aria-pressed="false">
+                    <span class="tour-zone__num">03</span>
+                    <span class="tour-zone__name">Зона отдыха</span>
+                    <span class="tour-zone__text">Диваны и тишина, пока ждёте приёма</span>
+                  </button>
+                </li>
+                <li>
+                  <button class="tour-zone" type="button" data-floor-target="kids" aria-pressed="false">
+                    <span class="tour-zone__num">04</span>
+                    <span class="tour-zone__name">Детская зона</span>
+                    <span class="tour-zone__text">Игровая для детей в двух шагах от клиники</span>
+                  </button>
+                </li>
+                </ul>
+                <a class="tour__route btn btn--sm" href="#map">Как добраться</a>
+              </div>
+
+              <div class="tour__map" data-reveal="fade">
+                <div class="floor-plan" data-floor-tilt>
+                  <svg class="floor-plan__svg" focusable="false" viewBox="10 -14 1101 786" role="img" aria-label="Схема 4 этажа ЦЭМ: клиника «Три поколения», кафе, зона отдыха и детская зона"><polygon class="fp-ghost" points="425.3,138.0 1100.8,528.0 695.5,762.0 20.0,372.0"/><polygon class="fp-side" points="20.0,294.0 695.5,684.0 695.5,699.6 20.0,309.6"/><polygon class="fp-side fp-side--dark" points="1100.8,450.0 695.5,684.0 695.5,699.6 1100.8,465.6"/><polygon class="fp-slab" points="425.3,60.0 1100.8,450.0 695.5,684.0 20.0,294.0"/><g class="fp-area" data-floor-zone="clinic"><polygon class="fp-zone fp-zone--clinic" points="425.3,60.0 718.0,229.0 549.1,326.5 256.4,157.5"/></g><polygon class="fp-zone fp-zone--center-a" points="718.0,229.0 909.4,339.5 740.5,437.0 549.1,326.5"/><polygon class="fp-zone fp-zone--center-b" points="909.4,339.5 1100.8,450.0 931.9,547.5 740.5,437.0"/><g class="fp-area" data-floor-zone="cafe"><polygon class="fp-zone fp-zone--cafe" points="188.9,196.5 357.7,294.0 188.9,391.5 20.0,294.0"/></g><g class="fp-area" data-floor-zone="lounge"><polygon class="fp-zone fp-zone--lounge" points="357.7,294.0 492.8,372.0 324.0,469.5 188.9,391.5"/></g><polygon class="fp-zone fp-zone--lifts" points="492.8,372.0 650.5,463.0 481.6,560.5 324.0,469.5"/><g class="fp-area" data-floor-zone="kids"><polygon class="fp-zone fp-zone--kids" points="650.5,463.0 864.4,586.5 695.5,684.0 481.6,560.5"/></g><polyline class="fp-route" points="546.9,392.8 571.7,378.5 369.0,261.5 398.3,244.6"/><polygon class="fp-wall" points="352.1,102.2 392.7,125.6 392.7,107.4 352.1,84.0"/><polygon class="fp-wall" points="483.8,93.8 410.7,136.1 410.7,117.8 483.8,75.6"/><polygon class="fp-wall" points="410.7,136.1 451.2,159.4 451.2,141.2 410.7,117.8"/><polygon class="fp-wall" points="542.4,127.6 469.2,169.8 469.2,151.6 542.4,109.4"/><polygon class="fp-wall" points="425.3,60.0 20.0,294.0 20.0,260.2 425.3,26.2"/><polygon class="fp-wall" points="469.2,169.8 509.7,193.2 509.7,175.1 469.2,151.6"/><polygon class="fp-wall" points="600.9,161.4 527.8,203.7 527.8,185.4 600.9,143.2"/><polygon class="fp-wall" points="256.4,157.5 369.0,222.5 369.0,204.3 256.4,139.3"/><polygon class="fp-furn" points="301.5,157.5 369.0,196.5 369.0,187.4 301.5,148.4"/><polygon class="fp-furn fp-shade" points="384.8,187.4 369.0,196.5 369.0,187.4 384.8,178.3"/><polygon class="fp-furn fp-top" points="317.2,139.3 384.8,178.3 369.0,187.4 301.5,148.4"/><polygon class="fp-wall" points="188.9,196.5 222.6,216.0 222.6,197.8 188.9,178.3"/><polygon class="fp-wall" points="527.8,203.7 568.3,227.1 568.3,208.9 527.8,185.4"/><polygon class="fp-wall" points="659.5,195.2 586.3,237.5 586.3,219.3 659.5,177.0"/><polygon class="fp-furn" points="416.3,242.0 425.3,247.2 425.3,240.7 416.3,235.5"/><polygon class="fp-furn fp-shade" points="434.3,242.0 425.3,247.2 425.3,240.7 434.3,235.5"/><polygon class="fp-furn fp-top" points="425.3,230.3 434.3,235.5 425.3,240.7 416.3,235.5"/><ellipse class="fp-plant" cx="425.3" cy="225.1" rx="11.1" ry="6.4"/><polygon class="fp-wall" points="586.3,237.5 626.8,260.9 626.8,242.7 586.3,219.3"/><polygon class="fp-wall" points="425.3,60.0 1100.8,450.0 1100.8,416.2 425.3,26.2"/><line class="fp-line" x1="166.4" y1="261.5" x2="166.4" y2="251.8"/><ellipse class="fp-furn fp-top" cx="166.4" cy="251.8" rx="12.7" ry="7.4"/><polygon class="fp-furn" points="173.1,218.6 274.4,277.1 274.4,264.1 173.1,205.6"/><polygon class="fp-furn fp-shade" points="287.9,269.3 274.4,277.1 274.4,264.1 287.9,256.3"/><polygon class="fp-furn fp-top" points="186.6,197.8 287.9,256.3 274.4,264.1 173.1,205.6"/><polygon class="fp-wall" points="718.0,229.0 549.1,326.5 549.1,308.3 718.0,210.8"/><polygon class="fp-wall" points="324.0,274.5 357.7,294.0 357.7,275.8 324.0,256.3"/><polygon class="fp-wall" points="774.3,261.5 695.5,307.0 695.5,288.8 774.3,243.3"/><polygon class="fp-furn" points="510.9,270.6 544.6,290.1 544.6,277.8 510.9,258.2"/><polygon class="fp-furn fp-shade" points="560.4,281.0 544.6,290.1 544.6,277.8 560.4,268.6"/><polygon class="fp-furn fp-top" points="526.6,249.2 560.4,268.6 544.6,277.8 510.9,258.2"/><polygon class="fp-wall" points="436.6,261.5 549.1,326.5 549.1,308.3 436.6,243.3"/><line class="fp-line" x1="104.4" y1="297.2" x2="104.4" y2="287.5"/><ellipse class="fp-furn fp-top" cx="104.4" cy="287.5" rx="12.7" ry="7.4"/><polygon class="fp-wall" points="357.7,294.0 324.0,313.5 324.0,295.3 357.7,275.8"/><polygon class="fp-wall" points="819.3,287.5 740.5,333.0 740.5,314.8 819.3,269.3"/><line class="fp-line" x1="262.1" y1="310.2" x2="262.1" y2="300.5"/><ellipse class="fp-furn fp-top" cx="262.1" cy="300.5" rx="12.7" ry="7.4"/><polygon class="fp-furn" points="540.1,313.5 549.1,318.7 549.1,312.2 540.1,307.0"/><polygon class="fp-furn fp-shade" points="558.1,313.5 549.1,318.7 549.1,312.2 558.1,307.0"/><polygon class="fp-furn fp-top" points="549.1,301.8 558.1,307.0 549.1,312.2 540.1,307.0"/><ellipse class="fp-plant" cx="549.1" cy="296.6" rx="11.1" ry="6.4"/><line class="fp-line" x1="177.6" y1="313.5" x2="177.6" y2="303.8"/><ellipse class="fp-furn fp-top" cx="177.6" cy="303.8" rx="12.7" ry="7.4"/><polygon class="fp-wall" points="639.2,274.5 830.6,385.0 830.6,366.8 639.2,256.3"/><polygon class="fp-wall" points="864.4,313.5 785.6,359.0 785.6,340.8 864.4,295.3"/><polygon class="fp-wall" points="549.1,326.5 616.7,365.5 616.7,347.3 549.1,308.3"/><line class="fp-line" x1="177.6" y1="346.0" x2="177.6" y2="336.2"/><ellipse class="fp-furn fp-top" cx="177.6" cy="336.2" rx="12.7" ry="7.4"/><polygon class="fp-wall" points="909.4,339.5 740.5,437.0 740.5,418.8 909.4,321.3"/><polygon class="fp-wall" points="960.1,368.8 881.3,414.2 881.3,396.1 960.1,350.6"/><polygon class="fp-furn" points="301.5,372.0 335.2,391.5 335.2,386.3 301.5,366.8"/><polygon class="fp-furn fp-shade" points="357.7,378.5 335.2,391.5 335.2,386.3 357.7,373.3"/><polygon class="fp-furn fp-top" points="324.0,353.8 357.7,373.3 335.2,386.3 301.5,366.8"/><polygon class="fp-furn" points="202.4,391.5 211.4,396.7 211.4,390.2 202.4,385.0"/><polygon class="fp-furn fp-shade" points="220.4,391.5 211.4,396.7 211.4,390.2 220.4,385.0"/><polygon class="fp-furn fp-top" points="211.4,379.8 220.4,385.0 211.4,390.2 202.4,385.0"/><ellipse class="fp-plant" cx="211.4" cy="374.6" rx="11.1" ry="6.4"/><polygon class="fp-wall" points="673.0,398.0 740.5,437.0 740.5,418.8 673.0,379.8"/><polygon class="fp-furn" points="345.4,410.3 361.1,419.4 361.1,410.3 345.4,401.2"/><polygon class="fp-furn fp-shade" points="428.7,380.4 361.1,419.4 361.1,410.3 428.7,371.3"/><polygon class="fp-furn fp-top" points="412.9,362.2 428.7,371.3 361.1,410.3 345.4,401.2"/><polygon class="fp-wall" points="1010.7,398.0 931.9,443.5 931.9,425.3 1010.7,379.8"/><polygon class="fp-furn" points="221.5,392.2 289.1,431.2 289.1,422.1 221.5,383.1"/><polygon class="fp-furn fp-shade" points="304.8,422.1 289.1,431.2 289.1,422.1 304.8,412.9"/><polygon class="fp-furn fp-top" points="237.3,373.9 304.8,412.9 289.1,422.1 221.5,383.1"/><polygon class="fp-wall" points="830.6,385.0 1022.0,495.5 1022.0,477.3 830.6,366.8"/><polygon class="fp-wall" points="1061.4,427.2 982.6,472.8 982.6,454.6 1061.4,409.1"/><polygon class="fp-wall" points="740.5,437.0 808.1,476.0 808.1,457.8 740.5,418.8"/><polygon class="fp-wall" points="650.5,463.0 706.8,495.5 706.8,477.3 650.5,444.8"/><polygon class="fp-core" points="324.0,469.5 414.0,521.5 414.0,487.7 324.0,435.7"/><polygon class="fp-core fp-shade" points="582.9,424.0 414.0,521.5 414.0,487.7 582.9,390.2"/><polygon class="fp-core fp-top" points="492.8,338.2 582.9,390.2 414.0,487.7 324.0,435.7"/><polygon class="fp-wall" points="864.4,508.5 931.9,547.5 931.9,529.3 864.4,490.3"/><polygon class="fp-core" points="414.0,521.5 481.6,560.5 481.6,526.7 414.0,487.7"/><polygon class="fp-core fp-shade" points="650.5,463.0 481.6,560.5 481.6,526.7 650.5,429.2"/><polygon class="fp-core fp-top" points="582.9,390.2 650.5,429.2 481.6,526.7 414.0,487.7"/><line class="fp-line fp-line--thin" x1="562.7" y1="409.7" x2="616.7" y2="440.9"/><line class="fp-line fp-line--thin" x1="546.9" y1="418.8" x2="600.9" y2="450.0"/><line class="fp-line fp-line--thin" x1="531.1" y1="427.9" x2="585.2" y2="459.1"/><line class="fp-line fp-line--thin" x1="515.4" y1="437.0" x2="569.4" y2="468.2"/><line class="fp-line fp-line--thin" x1="499.6" y1="446.1" x2="553.6" y2="477.3"/><line class="fp-line fp-line--thin" x1="483.8" y1="455.2" x2="537.9" y2="486.4"/><line class="fp-line fp-line--thin" x1="468.1" y1="464.3" x2="522.1" y2="495.5"/><line class="fp-line fp-line--thin" x1="452.3" y1="473.4" x2="506.4" y2="504.6"/><line class="fp-line fp-line--thin" x1="436.6" y1="482.5" x2="490.6" y2="513.7"/><polygon class="fp-furn" points="495.1,560.5 504.1,565.7 504.1,559.2 495.1,554.0"/><polygon class="fp-furn fp-shade" points="513.1,560.5 504.1,565.7 504.1,559.2 513.1,554.0"/><polygon class="fp-furn fp-top" points="504.1,548.8 513.1,554.0 504.1,559.2 495.1,554.0"/><ellipse class="fp-plant" cx="504.1" cy="543.6" rx="11.1" ry="6.4"/><polygon class="fp-wall" points="785.6,541.0 864.4,586.5 864.4,568.3 785.6,522.8"/><polygon class="fp-furn" points="537.9,567.0 571.7,586.5 571.7,580.0 537.9,560.5"/><polygon class="fp-furn fp-shade" points="605.4,567.0 571.7,586.5 571.7,580.0 605.4,560.5"/><polygon class="fp-furn fp-top" points="571.7,541.0 605.4,560.5 571.7,580.0 537.9,560.5"/><polygon class="fp-furn" points="832.9,586.5 841.9,591.7 841.9,585.2 832.9,580.0"/><polygon class="fp-furn fp-shade" points="850.9,586.5 841.9,591.7 841.9,585.2 850.9,580.0"/><polygon class="fp-furn fp-top" points="841.9,574.8 850.9,580.0 841.9,585.2 832.9,580.0"/><ellipse class="fp-plant" cx="841.9" cy="569.6" rx="11.1" ry="6.4"/><ellipse class="fp-furn fp-top" cx="774.3" cy="595.6" rx="17.5" ry="10.1"/><polygon class="fp-furn" points="582.9,593.0 616.7,612.5 616.7,600.8 582.9,581.3"/><polygon class="fp-furn fp-shade" points="650.5,593.0 616.7,612.5 616.7,600.8 650.5,581.3"/><polygon class="fp-furn fp-top" points="616.7,561.8 650.5,581.3 616.7,600.8 582.9,581.3"/><ellipse class="fp-furn fp-top" cx="740.5" cy="621.6" rx="17.5" ry="10.1"/><polygon class="fp-furn" points="627.9,619.0 661.7,638.5 661.7,621.6 627.9,602.1"/><polygon class="fp-furn fp-shade" points="695.5,619.0 661.7,638.5 661.7,621.6 695.5,602.1"/><polygon class="fp-furn fp-top" points="661.7,582.6 695.5,602.1 661.7,621.6 627.9,602.1"/><text class="fp-caption" x="453.4" y="412.9" text-anchor="middle">Лифты</text><text class="fp-caption" x="532.3" y="458.4" text-anchor="middle">Лестница</text><text class="fp-caption" x="689.9" y="327.1" text-anchor="middle">Центр ЦЭМ</text><text class="fp-caption" x="881.3" y="437.6" text-anchor="middle">Центр ЦЭМ</text><g class="fp-pin fp-pin--clinic" data-floor-zone="clinic"><ellipse class="fp-pin__base" cx="464.7" cy="206.2" rx="9" ry="5"/><line class="fp-pin__stem" x1="464.7" y1="206.2" x2="464.7" y2="161.4"/><circle class="fp-pin__dot" cx="464.7" cy="146.4" r="15"/><text class="fp-pin__num" x="464.7" y="150.4" text-anchor="middle">01</text><g class="fp-pin__label"><rect x="486.7" y="131.4" width="150" height="30" rx="15"/><text x="561.7" y="150.9" text-anchor="middle">ТРИ ПОКОЛЕНИЯ</text></g></g><g class="fp-pin fp-pin--cafe" data-floor-zone="cafe"><ellipse class="fp-pin__base" cx="183.2" cy="290.8" rx="9" ry="5"/><line class="fp-pin__stem" x1="183.2" y1="290.8" x2="183.2" y2="242.9"/><circle class="fp-pin__dot" cx="183.2" cy="230.9" r="12"/><text class="fp-pin__num" x="183.2" y="234.9" text-anchor="middle">02</text></g><g class="fp-pin fp-pin--lounge" data-floor-zone="lounge"><ellipse class="fp-pin__base" cx="324.0" cy="391.5" rx="9" ry="5"/><line class="fp-pin__stem" x1="324.0" y1="391.5" x2="324.0" y2="343.7"/><circle class="fp-pin__dot" cx="324.0" cy="331.7" r="12"/><text class="fp-pin__num" x="324.0" y="335.7" text-anchor="middle">03</text></g><g class="fp-pin fp-pin--kids" data-floor-zone="kids"><ellipse class="fp-pin__base" cx="684.2" cy="560.5" rx="9" ry="5"/><line class="fp-pin__stem" x1="684.2" y1="560.5" x2="684.2" y2="512.7"/><circle class="fp-pin__dot" cx="684.2" cy="500.7" r="12"/><text class="fp-pin__num" x="684.2" y="504.7" text-anchor="middle">04</text></g></svg>
+                </div>
+                <p class="tour__hint"><span class="tour__hint-line" aria-hidden="true"></span>Путь от лифтов до клиники</p>
+              </div>
             </div>
           </div>
         </div>
@@ -746,52 +824,6 @@
       <div class="section banner" data-block="banner" data-hide-side-nav>
         <img class="banner__img" src="assets/images/home/banner-2700.webp" srcset="assets/images/home/banner-1200.webp 1200w, assets/images/home/banner-2700.webp 2700w" sizes="100vw" alt="Кабинет врача клиники «Три поколения»" loading="lazy" data-parallax-zoom-out>
       </div>
-
-      <!-- ===================== Частые вопросы =====================
-           Битрикс: bitrix:news.list (инфоблок «Вопрос — ответ»).
-           Аккордеон на <details>: работает и без JS. -->
-      <section class="section faq" id="faq" data-block="faq">
-        <div class="container">
-          <div class="faq__grid content">
-            <div>
-              <h2 class="faq__title title" data-split>
-                <span class="split-line"><span>Частые</span></span>
-                <span class="split-line"><span>вопросы</span></span>
-              </h2>
-              <a class="faq__cta btn btn--sm only-desktop" href="#booking" data-reveal>Задать вопрос</a>
-            </div>
-
-            <div class="faq__list" data-accordion>
-              <details class="faq-item" data-reveal>
-                <summary class="faq-item__question">Не знаю, к какому врачу идти. Что делать?<span class="faq-item__plus" aria-hidden="true"></span></summary>
-                <p class="faq-item__answer">Запишитесь к терапевту или педиатру — врач разберётся в ситуации и при необходимости направит к профильному специалисту внутри клиники. Можно также начать с раздела «Что вас беспокоит?».</p>
-              </details>
-              <details class="faq-item" data-reveal>
-                <summary class="faq-item__question">Можно записать всю семью в один день?<span class="faq-item__plus" aria-hidden="true"></span></summary>
-                <p class="faq-item__answer">Да. Администратор подберёт время так, чтобы взрослые и дети прошли приёмы подряд, без долгих ожиданий между ними.</p>
-              </details>
-              <details class="faq-item" data-reveal>
-                <summary class="faq-item__question">Что значит «доказательная медицина»?<span class="faq-item__plus" aria-hidden="true"></span></summary>
-                <p class="faq-item__answer">Мы назначаем только те методы обследования и лечения, эффективность которых подтверждена крупными исследованиями и клиническими рекомендациями.</p>
-              </details>
-              <details class="faq-item" data-reveal>
-                <summary class="faq-item__question">После операции одного дня правда можно уехать домой?<span class="faq-item__plus" aria-hidden="true"></span></summary>
-                <p class="faq-item__answer">Да, при плановых малоинвазивных вмешательствах пациент уезжает домой в тот же день. Хирург остаётся на связи и наблюдает вас после выписки.</p>
-              </details>
-              <details class="faq-item" data-reveal>
-                <summary class="faq-item__question">Можно получить второе мнение?<span class="faq-item__plus" aria-hidden="true"></span></summary>
-                <p class="faq-item__answer">Да. Принесите заключения и снимки — врач или консилиум центра компетенций разберёт ваш случай, в том числе совместно с экспертами ЦЭМ.</p>
-              </details>
-              <details class="faq-item" data-reveal>
-                <summary class="faq-item__question">Что взять на первый приём?<span class="faq-item__plus" aria-hidden="true"></span></summary>
-                <p class="faq-item__answer">Паспорт, полис ДМС (если есть), результаты прошлых обследований и список принимаемых препаратов. Для ребёнка — свидетельство о рождении и прививочный сертификат.</p>
-              </details>
-            </div>
-
-            <a class="faq__cta btn only-mobile" href="#booking">Задать вопрос</a>
-          </div>
-        </div>
-      </section>
 
       <!-- ===================== Запись на приём =====================
            Битрикс: форма — bitrix:form.result.new или свой компонент/ajax-обработчик.
@@ -960,7 +992,6 @@
             <li><a class="footer__link" href="#centers">Центры компетенций</a></li>
             <li><a class="footer__link" href="#directions">Все направления</a></li>
             <li><a class="footer__link" href="#doctors">Врачи</a></li>
-            <li><a class="footer__link" href="#faq">Вопрос — ответ</a></li>
           </ul>
         </nav>
         <nav class="footer__col" aria-label="Клиника">
@@ -968,7 +999,7 @@
           <ul class="footer__list">
             <li><a class="footer__link" href="#generations">Поколения</a></li>
             <li><a class="footer__link" href="#approach">Как мы подбираем лечение</a></li>
-            <li><a class="footer__link" href="#tour">Видеотур</a></li>
+            <li><a class="footer__link" href="#tour">3D-тур по этажу</a></li>
             <li><a class="footer__link" href="#modal-cem" data-modal-open="modal-cem">Резидент ЦЭМ</a></li>
           </ul>
         </nav>
@@ -1040,17 +1071,6 @@
         <svg class="icon icon--arrow"><use href="#arrow-right"></use></svg>
       </a>
     </div>
-  </div>
-
-  <!-- Видеотур -->
-  <div class="modal modal--video" id="modal-video" role="dialog" aria-modal="true" aria-label="Видеотур по клинике" data-modal>
-    <button class="modal__close" type="button" aria-label="Закрыть" data-modal-close>
-      <svg class="icon"><use href="#close"></use></svg>
-    </button>
-    <div class="modal__video">
-      <video data-src="assets/videos/hero.mp4" playsinline loop controls preload="none"></video>
-    </div>
-    <div class="modal__caption">Видеотур по клинике «Три поколения»</div>
   </div>
 
   <div class="toast" role="status" aria-live="polite" data-toast></div>

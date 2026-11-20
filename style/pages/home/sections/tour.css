@@ -1,47 +1,349 @@
-/* Видеотур по клинике */
+/* 3D-тур по этажу: изометрическая схема 4 этажа ЦЭМ и легенда зон */
 
 .tour {
   padding: 4.9rem 0 6.2rem;
 }
 
-.tour__media {
-  position: relative;
-  height: 45.9rem;
-  overflow: hidden;
-  background: #eee;
-  cursor: none;
+.tour__aside {
+  margin-top: 7.2rem;
 }
 
-.tour__media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transform: scale(1.15);
-  will-change: transform;
+.tour__lead {
+  max-width: 54rem;
 }
 
-.tour__caption {
+.tour__body {
   display: grid;
-  grid-template-columns: auto auto 1fr auto;
-  column-gap: 2.4rem;
+  grid-template-columns: 36rem 1fr;
+  column-gap: 6rem;
   align-items: start;
-  margin-top: 4.4rem;
-  padding-left: .3rem;
+  margin-top: 4.8rem;
 }
 
-.tour__play {
-  margin-top: .5rem;
+/* ---------- Легенда ---------- */
+
+.tour__legend {
+  padding-top: 2rem;
 }
 
-.tour__title {
-  font-size: 4.2rem;
-  font-weight: 300;
-  line-height: 5rem;
-  white-space: nowrap;
+.tour__floors {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.tour__floors-list {
+  display: flex;
+  gap: .6rem;
+}
+
+.tour__floors-list li {
+  display: grid;
+  place-items: center;
+  width: 3.2rem;
+  height: 3.2rem;
+  border: 1px solid var(--color-line);
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--color-label);
+}
+
+.tour__floors-list .is-current {
+  border-color: var(--color-teal);
+  background: var(--color-teal);
+  color: #fff;
+}
+
+.tour__zones {
+  margin-top: 3.2rem;
+  border-top: 1px solid var(--color-line);
+}
+
+.tour-zone {
+  display: grid;
+  grid-template-columns: 4.3rem 1fr;
+  row-gap: .6rem;
+  width: 100%;
+  padding: 2rem 0;
+  border-bottom: 1px solid var(--color-line);
+  text-align: left;
   cursor: pointer;
 }
 
-.tour__more {
-  grid-column: 4;
-  margin-top: 1.4rem;
+.tour-zone__num {
+  grid-row: span 2;
+  font-size: 1.4rem;
+  font-weight: 500;
+  letter-spacing: .04em;
+  color: var(--color-teal);
+}
+
+.tour-zone__name {
+  position: relative;
+  justify-self: start;
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+
+.tour-zone__name::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -.4rem;
+  height: 1px;
+  background: var(--color-teal);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform .5s var(--ease);
+}
+
+.tour-zone__text {
+  font-size: 1.4rem;
+  line-height: 2.1rem;
+  color: var(--color-muted);
+}
+
+.tour-zone.is-active .tour-zone__name::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.tour-zone.is-active .tour-zone__text {
+  color: var(--color-text);
+}
+
+.tour__route {
+  margin-top: 4rem;
+}
+
+/* ---------- Схема ---------- */
+
+.tour__map {
+  position: relative;
+}
+
+.floor-plan {
+  transform: perspective(160rem) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.floor-plan__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  font-family: inherit;
+}
+
+.floor-plan__svg * {
+  vector-effect: non-scaling-stroke;
+}
+
+.tour__hint {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  margin-top: 1.2rem;
+  font-size: 1.3rem;
+  color: var(--color-muted);
+}
+
+.tour__hint-line {
+  width: 3.2rem;
+  border-top: 2px dotted var(--color-orange);
+}
+
+/* Элементы схемы (классы fp-* — внутри SVG) */
+
+.fp-ghost {
+  fill: none;
+  stroke: var(--color-line);
+  stroke-dasharray: 4 4;
+}
+
+.fp-slab {
+  fill: #fff;
+  stroke: var(--color-ink);
+}
+
+.fp-side {
+  fill: #f4f4f4;
+  stroke: var(--color-ink);
+}
+
+.fp-side--dark {
+  fill: #e9e9e9;
+}
+
+.fp-zone {
+  fill: #fff;
+  stroke: var(--color-line);
+  stroke-width: .6;
+  transition: fill .5s;
+}
+
+.fp-zone--clinic {
+  fill: rgba(47, 183, 193, .16);
+}
+
+.fp-zone--cafe {
+  fill: rgba(255, 91, 55, .07);
+}
+
+.fp-zone--lounge,
+.fp-zone--kids {
+  fill: rgba(47, 183, 193, .05);
+}
+
+.fp-area.is-active .fp-zone--clinic {
+  fill: rgba(47, 183, 193, .3);
+}
+
+.fp-area.is-active .fp-zone--cafe {
+  fill: rgba(255, 91, 55, .16);
+}
+
+.fp-area.is-active .fp-zone--lounge,
+.fp-area.is-active .fp-zone--kids {
+  fill: rgba(47, 183, 193, .18);
+}
+
+.fp-wall,
+.fp-core {
+  fill: #fff;
+  stroke: var(--color-ink);
+  stroke-linejoin: round;
+}
+
+.fp-furn {
+  fill: #fff;
+  stroke: var(--color-ink);
+  stroke-width: .8;
+  stroke-linejoin: round;
+}
+
+.fp-shade {
+  fill: #f2f2f2;
+}
+
+.fp-core.fp-shade {
+  fill: #efefef;
+}
+
+.fp-core.fp-top {
+  fill: #fafafa;
+}
+
+.fp-line {
+  stroke: var(--color-ink);
+  stroke-width: .8;
+}
+
+.fp-line--thin {
+  stroke: #bbb;
+  stroke-width: .6;
+}
+
+.fp-plant {
+  fill: #fff;
+  stroke: var(--color-teal);
+  stroke-width: .9;
+}
+
+.fp-route {
+  fill: none;
+  stroke: var(--color-orange);
+  stroke-width: 2;
+  stroke-dasharray: 2 7;
+  stroke-linecap: round;
+  animation: fp-route 1.2s linear infinite;
+}
+
+.fp-caption {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  fill: var(--color-label);
+}
+
+.fp-pin {
+  cursor: pointer;
+}
+
+.fp-pin__base {
+  fill: rgba(17, 17, 17, .12);
+}
+
+.fp-pin__stem {
+  stroke: var(--color-ink);
+}
+
+.fp-pin__dot {
+  fill: #fff;
+  stroke: var(--color-ink);
+  transition: fill .4s, stroke .4s;
+}
+
+.fp-pin__num {
+  font-size: 12px;
+  font-weight: 600;
+  fill: var(--color-ink);
+  transition: fill .4s;
+  pointer-events: none;
+}
+
+.fp-pin.is-active .fp-pin__dot,
+.fp-pin--clinic .fp-pin__dot {
+  fill: var(--color-teal);
+  stroke: var(--color-teal);
+}
+
+.fp-pin.is-active .fp-pin__num,
+.fp-pin--clinic .fp-pin__num {
+  fill: #fff;
+}
+
+.fp-pin--cafe.is-active .fp-pin__dot {
+  fill: var(--color-orange);
+  stroke: var(--color-orange);
+}
+
+.fp-pin__label rect {
+  fill: var(--color-teal);
+}
+
+.fp-pin__label text {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  fill: #fff;
+}
+
+/* мягкая пульсация метки клиники */
+.fp-pin--clinic .fp-pin__base {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fp-pulse 2.4s var(--ease) infinite;
+}
+
+@keyframes fp-route {
+  to { stroke-dashoffset: -18; }
+}
+
+@keyframes fp-pulse {
+  0% { transform: scale(1); opacity: 1; }
+  70% { transform: scale(2.4); opacity: 0; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fp-route,
+  .fp-pin--clinic .fp-pin__base {
+    animation: none;
+  }
 }

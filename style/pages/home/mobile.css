@@ -110,7 +110,8 @@
     margin: 2.8rem 0 0;
   }
 
-  .generations__item:nth-child(even) {
+  .generations__item--offset,
+  .generations__item--minor {
     margin-top: 0;
   }
 
@@ -140,6 +141,11 @@
     font-size: 1.2rem;
   }
 
+  .gen-card__age {
+    margin-left: .8rem;
+    font-size: 1.1rem;
+  }
+
   .gen-card__media {
     height: auto;
     aspect-ratio: 3 / 4;
@@ -164,28 +170,29 @@
     line-height: 1.45;
   }
 
-  /* ---------- directions.css — «Направления клиники» — вкладки взрослое / детское отделение ---------- */
-
-  .directions {
-    padding-bottom: 0;
+  /* уменьшенные карточки на телефоне — та же сетка, буква и видео чуть меньше */
+  .gen-card--minor .gen-card__head {
+    height: auto;
   }
 
-  .directions__title,
-  .directions__aside {
-    margin-top: 0;
+  .gen-card--minor .gen-card__letter {
+    font-size: clamp(4.8rem, 12vw, 9rem);
+    line-height: 1;
   }
 
-  .directions__tabs {
-    margin-top: 0;
+  .gen-card--minor .gen-card__letter .icon {
+    width: .72em;
+    height: .52em;
+    margin-top: .18em;
   }
 
-  .directions__list {
-    display: block;
-    margin-top: 0;
+  .gen-card--minor .gen-card__num {
+    top: 1.4rem;
   }
 
-  .directions__list .list-row__text {
-    margin-right: 1.6rem;
+  .gen-card--minor .gen-card__media {
+    height: auto;
+    aspect-ratio: 1 / 1;
   }
 
   /* ---------- centers.css — «Центры компетенций» ---------- */
@@ -243,6 +250,30 @@
     grid-column: 3;
     width: 2.2rem;
     margin-top: .8rem;
+  }
+
+  /* ---------- directions.css — «Направления клиники» — вкладки взрослое / детское отделение ---------- */
+
+  .directions {
+    padding-bottom: 0;
+  }
+
+  .directions__title,
+  .directions__aside {
+    margin-top: 0;
+  }
+
+  .directions__tabs {
+    margin-top: 0;
+  }
+
+  .directions__list {
+    display: block;
+    margin-top: 0;
+  }
+
+  .directions__list .list-row__text {
+    margin-right: 1.6rem;
   }
 
   /* ---------- stats.css — Цифры клиники ---------- */
@@ -340,34 +371,75 @@
     font-size: 1.1rem;
   }
 
-  /* ---------- tour.css — Видеотур по клинике ---------- */
+  /* ---------- tour.css — 3D-тур по этажу ---------- */
 
   .tour {
     padding: 4rem 0 0;
   }
 
-  .tour__media {
-    height: auto;
-    aspect-ratio: 16 / 9;
-    margin: 0 -2rem;
+  .tour__aside {
+    margin-top: 1.6rem;
   }
 
-  .tour__caption {
+  .tour__body {
     display: flex;
-    align-items: center;
-    gap: 1.6rem;
+    flex-direction: column-reverse;
+    min-width: 0;
+    margin-top: 2.4rem;
+  }
+
+  /* на телефоне схема крупнее экрана — листается вбок, стартует с клиники */
+  .tour__map {
+    width: calc(100% + 4rem);
+    min-width: 0;
+    margin: 0 -2rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .tour__map::-webkit-scrollbar {
+    display: none;
+  }
+
+  .floor-plan {
+    width: 76rem;
+    padding: 0 2rem;
+    transform: none;
+  }
+
+  .tour__hint {
+    position: sticky;
+    left: 2rem;
+    margin: .8rem 2rem 0;
+    font-size: 1.2rem;
+  }
+
+  .tour__legend {
+    width: 100%;
+    padding-top: 2.4rem;
+  }
+
+  .tour__zones {
     margin-top: 2rem;
-    padding-left: 0;
   }
 
-  .tour__play {
-    margin-top: 0;
+  .tour-zone {
+    grid-template-columns: 3.8rem 1fr;
+    padding: 1.6rem 0;
   }
 
-  .tour__title {
-    font-size: 2.6rem;
-    line-height: 1.2;
-    white-space: normal;
+  .tour-zone__name {
+    font-size: 1.3rem;
+  }
+
+  .tour-zone__text {
+    font-size: 1.3rem;
+    line-height: 1.9rem;
+  }
+
+  .tour__route {
+    margin-top: 2.4rem;
   }
 
   /* ---------- diagnostics.css — Диагностика ---------- */
@@ -489,61 +561,14 @@
     padding-top: 0;
   }
 
-  /* ---------- faq.css — Частые вопросы — аккордеон на <details> ---------- */
-
-  .faq {
-    padding-bottom: 0;
-  }
-
-  .faq__grid {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .faq__title {
-    margin-top: 0;
-  }
-
-  .faq__list {
-    order: 2;
-    padding-top: 2.4rem;
-  }
-
-  .faq__cta {
-    order: 3;
-    margin-top: 2.4rem;
-  }
-
-  .faq-item__question {
-    gap: 1.2rem;
-    height: auto;
-    min-height: 6.2rem;
-    padding: 1rem 0;
-    font-size: 1.5rem;
-  }
-
-  .faq-item__plus {
-    width: 1.4rem;
-    height: 1.4rem;
-    margin-right: 0;
-  }
-
-  .faq-item__plus::before,
-  .faq-item__plus::after {
-    top: .65rem;
-    width: 1.4rem;
-  }
-
-  .faq-item__answer {
-    padding: 0 0 2rem;
-    font-size: 1.4rem;
-    line-height: 1.55;
-  }
-
   /* ---------- booking.css — Запись на приём ---------- */
 
   .booking {
     padding-bottom: 0;
+  }
+
+  .banner + .booking {
+    padding-top: 4rem;
   }
 
   .booking__grid {

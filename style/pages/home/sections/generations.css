@@ -1,4 +1,5 @@
-/* «У каждого возраста свои вопросы к врачу» — карточки поколений с видео */
+/* «У каждого возраста свои вопросы к врачу» — карточки поколений с видео.
+   X, Y, Z — основные карточки; бэби-бумеры и Альфа — уменьшенные (--minor) по краям */
 
 .generations {
   padding: 6.9rem 0 3.3rem;
@@ -11,14 +12,21 @@
 
 .generations__list {
   display: grid;
-  grid-template-columns: repeat(4, 27rem);
-  column-gap: 7.7rem;
+  /* ряд начинается сразу за колонкой боковой навигации и доходит до правого поля */
+  grid-template-columns: var(--gen-minor) repeat(3, 27rem) var(--gen-minor);
+  column-gap: 7.6rem;
   align-items: start;
-  margin: 9rem 0 0 calc(var(--col) * 2 + 1.5rem);
+  margin: 9rem 0 0 calc(var(--col) + 1.5rem);
+  --gen-minor: 18rem;
 }
 
-.generations__item:nth-child(even) {
+.generations__item--offset {
   margin-top: 8.1rem;
+}
+
+/* низ видео маленькой карточки — на одной линии с низом видео X и Z */
+.generations__item--minor {
+  margin-top: 17.8rem;
 }
 
 .gen-card {
@@ -36,6 +44,8 @@
   position: absolute;
   left: 0;
   top: .2rem;
+  display: flex;
+  align-items: baseline;
   font-size: 15.3rem;
   font-weight: 300;
   line-height: 15rem;
@@ -46,6 +56,21 @@
   width: 13.8rem;
   height: 9.8rem;
   margin-top: 3.8rem;
+}
+
+.gen-card__glyph {
+  display: block;
+}
+
+/* возраст рядом с большой буквой */
+.gen-card__age {
+  margin-left: 1.4rem;
+  font-size: 1.4rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: .06em;
+  white-space: nowrap;
+  color: var(--color-text);
 }
 
 .gen-card__num {
@@ -70,6 +95,9 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: var(--focus, 50% 50%);
+  transform: scale(var(--zoom, 1));
+  transform-origin: var(--origin, 50% 50%);
   transition: transform 1.2s var(--ease);
 }
 
@@ -115,7 +143,7 @@
 }
 
 .gen-card:hover .gen-card__media video {
-  transform: scale(1.06);
+  transform: scale(calc(var(--zoom, 1) * 1.06));
 }
 
 .gen-card:hover .gen-card__media::after,
@@ -127,4 +155,56 @@
 .gen-card:hover .gen-card__letter {
   color: var(--color-teal);
   transform: translateX(.6rem);
+}
+
+/* Уменьшенная карточка (бэби-бумеры, Альфа) */
+
+.gen-card--minor {
+  min-height: 0;
+}
+
+.gen-card--minor .gen-card__head {
+  height: 9.5rem;
+}
+
+.gen-card--minor .gen-card__letter {
+  font-size: 9.5rem;
+  line-height: 9.3rem;
+}
+
+.gen-card--minor .gen-card__letter .icon {
+  width: 8.6rem;
+  height: 6.1rem;
+  margin-top: 2.4rem;
+}
+
+.gen-card--minor .gen-card__num {
+  top: 1.6rem;
+  font-size: 1.2rem;
+}
+
+.gen-card--minor .gen-card__media {
+  height: 24rem;
+}
+
+.gen-card--minor .gen-card__tag {
+  left: 1.2rem;
+  bottom: 1rem;
+  font-size: 1rem;
+  letter-spacing: .12em;
+}
+
+.gen-card--minor .dash {
+  margin-top: 1.6rem;
+}
+
+.gen-card--minor .gen-card__title {
+  font-size: 1.4rem;
+  line-height: 1.9rem;
+}
+
+.gen-card--minor .gen-card__text {
+  margin-top: 1rem;
+  font-size: 1.3rem;
+  line-height: 1.9rem;
 }

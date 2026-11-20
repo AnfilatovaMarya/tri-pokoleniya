@@ -27,9 +27,10 @@ tri-pokoleniya/
 │   └── pages/
 │       ├── home/
 │       │   ├── home.css       подключает секции по порядку и mobile.css
-│       │   ├── sections/      секции главной: hero, generations, directions, centers… (общие + десктоп)
+│       │   ├── sections/      секции главной: hero, generations, centers, directions, tour… (общие + десктоп)
 │       │   └── mobile.css     раскладка <1100px (телефоны и планшеты) для всех секций главной
 │       └── stub/stub.css      страницы-заглушки
+├── tools/floor_svg.py         генератор изометрической схемы этажа (Python 3, без зависимостей)
 ├── package.json               одна команда: сборка js/script.preview.js для просмотра с диска
 └── js/
     ├── script.js              точка входа (ES-модуль): импортирует и запускает initX()
@@ -73,7 +74,7 @@ python3 -m http.server 8080      # или: npx serve .
   раскладка <1100px — в `pages/home/mobile.css`, сгруппирована по секциям в том же порядке.
   Отдельного `tablet.css` нет: планшеты 768–1099px используют мобильную раскладку, как в макете.
 - **Без JS** страница остаётся рабочей: контент виден сразу (анимации включает класс `.js` на `<html>`),
-  FAQ на `<details>`, ссылки — обычные якоря.
+  ссылки — обычные якоря, легенда схемы этажа — обычные кнопки.
 - **Иконки** — из SVG-спрайта `assets/images/icons/ui.svg`, который встроен в начало `<body>`:
   `<svg class="icon"><use href="#arrow-right"></use></svg>`, цвет — `currentColor`.
   В шаблоне Битрикса спрайт выводится в `header.php` из файла.
@@ -113,14 +114,14 @@ Asset::getInstance()->addString('<script type="module" src="' . SITE_TEMPLATE_PA
 | header             | `bitrix:menu` (top), телефон — включаемая область | ссылки «Взрослым/Детям» с `data-tab-link` переключают вкладки |
 | mobile-menu        | `bitrix:menu` (mobile)                            | |
 | hero               | включаемые области / свойства страницы           | видео и постер — файлы |
-| generations        | `bitrix:news.list` или статичный блок             | буква, номер, видео, постер, заголовок, текст |
+| generations        | `bitrix:news.list` или статичный блок             | буква, возраст (X/Y/Z), номер, видео, постер, заголовок, текст; бэби-бумеры и Альфа — `generations__item--minor` + `gen-card--minor`; кадрирование видео — `--zoom`, `--focus`, `--origin` у `.gen-card__media` |
+| tour               | включаемая область                                | изометрическая схема 4 этажа ЦЭМ (inline SVG, условная), легенда зон: `data-floor-target` ↔ `data-floor-zone` |
 | directions         | `bitrix:news.list`, инфоблок «Направления»        | два раздела: взрослое / детское; `data-direction` = название |
 | centers            | `bitrix:news.list`, инфоблок «Центры компетенций» | название, анонс, иконка (id символа спрайта), фото превью (`data-preview`) |
 | stats              | включаемая область                                | `data-count` — число для анимации |
 | doctors            | `bitrix:news.list`, инфоблок «Врачи»              | фото, ФИО, специальность, возраст пациентов, направление; первые 4 видимы, остальные листаются |
 | diagnostics        | `bitrix:news.list`, инфоблок «Диагностика»        | |
 | symptoms           | `bitrix:news.list`, инфоблок «Симптомы»           | |
-| faq                | `bitrix:news.list`, инфоблок «Вопрос — ответ»     | разметка `<details>/<summary>` |
 | booking            | `bitrix:form.result.new` или свой ajax-обработчик | поля: `name`, `phone`, `who`, `direction`, `agree`; список направлений — из инфоблока |
 | contacts, footer   | включаемые области, `bitrix:menu` (bottom)        | |
 | modal-cem          | включаемая область                                | текст и ссылка на сайт ЦЭМ |
@@ -143,8 +144,12 @@ Asset::getInstance()->addString('<script type="module" src="' . SITE_TEMPLATE_PA
 ## Что ещё нужно сделать при интеграции
 
 - Подключить отправку формы записи.
-- Заменить демонстрационный контент: имена и фото врачей, ответы в FAQ, списки направлений.
-- Видеотур сейчас показывает `hero.mp4` — заменить на ролик тура (`#modal-video`, атрибут `data-src`).
+- Заменить демонстрационный контент: имена и фото врачей, списки направлений.
+- Схема этажа в блоке «3D-тур» условная — заменить на реальную планировку 4 этажа ЦЭМ.
+  Исходник — скрипт генерации изометрии (`tools/floor_svg.py`: `python3 tools/floor_svg.py > floor.svg`) или любой SVG
+  с теми же классами `fp-*` и атрибутами `data-floor-zone`.
+- Для карточки бэби-бумеров сейчас используется фрагмент `hero.mp4` (приближен к старшей героине) —
+  заменить на отдельный ролик `gen-boomers.mp4` и постер.
 - Ссылки мессенджеров (Messenger, Telegram, ВКонтакте), политики обработки данных, лицензий — на реальные.
 - Страницы `services.html`, `news.html`, `reviews.html` — заглушки, заменить разделами сайта.
 - Поиск в шапке (`data-search`) — подключить `bitrix:search.title` или убрать кнопку.

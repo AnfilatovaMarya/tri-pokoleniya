@@ -6,8 +6,8 @@
 
 @import url("./sections/hero.css");
 @import url("./sections/generations.css");
-@import url("./sections/directions.css");
 @import url("./sections/centers.css");
+@import url("./sections/directions.css");
 @import url("./sections/stats.css");
 @import url("./sections/doctors.css");
 @import url("./sections/tour.css");
@@ -15,7 +15,6 @@
 @import url("./sections/approach.css");
 @import url("./sections/symptoms.css");
 @import url("./sections/banner.css");
-@import url("./sections/faq.css");
 @import url("./sections/booking.css");
 @import url("./sections/map.css");
 @import url("./sections/contacts.css");

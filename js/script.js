@@ -20,7 +20,6 @@ import { initTabs } from "./components/tabs.js";
 import { initCounters } from "./components/counters.js";
 import { initDoctorsSlider } from "./components/doctors-slider.js";
 import { initModals } from "./components/modal.js";
-import { initAccordion } from "./components/accordion.js";
 import { initBookingForm } from "./components/booking-form.js";
 import { initDirectionPrefill } from "./components/direction-prefill.js";
 import { initMessenger } from "./components/messenger.js";
@@ -30,6 +29,7 @@ import { initMagnetic } from "./components/magnetic.js";
 import { initSmoothScroll } from "./components/smooth-scroll.js";
 import { initContrast } from "./components/contrast.js";
 import { initInlineSvg } from "./components/inline-svg.js";
+import { initFloorPlan } from "./components/floor-plan.js";
 
 function initApp() {
   initViewport();
@@ -45,7 +45,6 @@ function initApp() {
   initCounters();
   initDoctorsSlider();
   initModals();
-  initAccordion();
   initBookingForm();
   initDirectionPrefill();
   initMessenger();
@@ -55,6 +54,7 @@ function initApp() {
   initSmoothScroll();
   initContrast();
   initInlineSvg();
+  initFloorPlan();
 
   // Последним: анимации первого экрана и появление блоков при прокрутке
   initPageStart({ onReady: initReveal });
