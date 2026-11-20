@@ -1,0 +1,43 @@
+/*
+  Шапка секции: линия сверху, заголовок слева, поясняющий текст справа.
+  <div class="section-head">
+    <div class="section-head__line section-line" data-reveal="line"></div>
+    <h2 class="section-head__title title">…</h2>
+    <div class="section-head__aside">…</div>
+  </div>
+*/
+
+@media (min-width: 1100px) {
+  .section-head {
+    position: relative;
+    display: grid;
+    grid-template-columns: 74.3rem 1fr;
+    align-items: start;
+  }
+
+  .section-head__line {
+    grid-column: 1;
+    width: 74.5rem;
+  }
+
+  .section-head__line--full {
+    grid-column: 1 / -1;
+    width: auto;
+    margin-right: calc(var(--gutter) * -1);
+  }
+
+  .section-head__title {
+    grid-column: 1;
+  }
+
+  .section-head__aside {
+    grid-column: 2;
+    grid-row: 2;
+  }
+}
+
+@media (max-width: 1099.98px) {
+  .section-head__title {
+    margin-bottom: 2rem;
+  }
+}

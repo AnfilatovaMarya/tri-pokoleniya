@@ -1,0 +1,54 @@
+/* Цифры клиники */
+
+.stats {
+  padding: 4.8rem 0 5.4rem;
+}
+
+.stats__list {
+  display: grid;
+  grid-template-columns: 38.2rem 36.3rem 44.7rem 1fr;
+}
+
+.stats__value {
+  font-size: 15.9rem;
+  font-weight: 200;
+  line-height: 16.4rem;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+}
+
+/* Компенсация левого поля у цифр шрифта — чтобы цифра стояла ровно по линии сетки */
+.stats__value--37 { margin-left: -.6rem; }
+.stats__value--6 { margin-left: -1.1rem; }
+.stats__value--24 { margin-left: -.7rem; }
+.stats__value--2 { margin-left: -.7rem; }
+
+.stats__label {
+  margin-top: 2.4rem;
+}
+
+@media (max-width: 1099.98px) {
+  .stats {
+    padding: 4.8rem 0 1.2rem;
+  }
+
+  .stats__list {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.8rem 1.6rem;
+  }
+
+  .stats__value {
+    font-size: clamp(6.4rem, 18vw, 12rem);
+    line-height: 1;
+  }
+
+  .stats__label {
+    margin-top: 1rem;
+    gap: 1rem;
+    font-size: 1.1rem;
+  }
+
+  .stats__label .icon--arrow {
+    width: 2rem;
+  }
+}

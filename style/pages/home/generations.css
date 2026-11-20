@@ -1,0 +1,200 @@
+/* «У каждого возраста свои вопросы к врачу» — карточки поколений с видео */
+
+.generations {
+  padding: 6.9rem 0 3.3rem;
+}
+
+.generations__lead {
+  max-width: 62rem;
+  margin-top: 1.5rem;
+}
+
+.generations__list {
+  display: grid;
+  grid-template-columns: repeat(4, 27rem);
+  column-gap: 7.7rem;
+  align-items: start;
+  margin: 9rem 0 0 calc(var(--col) * 2 + 1.5rem);
+}
+
+.generations__item:nth-child(even) {
+  margin-top: 8.1rem;
+}
+
+.gen-card {
+  position: relative;
+  min-height: 68rem;
+  border-top: 1px solid #555;
+}
+
+.gen-card__head {
+  position: relative;
+  height: 15.3rem;
+}
+
+.gen-card__letter {
+  position: absolute;
+  left: 0;
+  top: .2rem;
+  font-size: 15.3rem;
+  font-weight: 300;
+  line-height: 15rem;
+  transition: color .6s, transform .8s var(--ease);
+}
+
+.gen-card__letter .icon {
+  width: 13.8rem;
+  height: 9.8rem;
+  margin-top: 3.8rem;
+}
+
+.gen-card__num {
+  position: absolute;
+  right: 0;
+  top: 2.6rem;
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  color: var(--color-teal);
+}
+
+.gen-card__media {
+  position: relative;
+  height: 36rem;
+  overflow: hidden;
+  background: #eee;
+  cursor: pointer;
+}
+
+.gen-card__media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s var(--ease);
+}
+
+.gen-card__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, .35), transparent 45%);
+  opacity: 0;
+  transition: opacity .6s;
+}
+
+.gen-card__tag {
+  position: absolute;
+  left: 1.6rem;
+  bottom: 1.4rem;
+  z-index: 2;
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: #fff;
+  opacity: 0;
+  transform: translateY(1rem);
+  transition: opacity .6s var(--ease), transform .6s var(--ease);
+}
+
+.gen-card .dash {
+  margin-top: 2.1rem;
+}
+
+.gen-card__title {
+  margin-top: .9rem;
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 2.2rem;
+}
+
+.gen-card__text {
+  margin-top: 1.5rem;
+  font-size: 1.4rem;
+  line-height: 2.1rem;
+}
+
+.gen-card:hover .gen-card__media video {
+  transform: scale(1.06);
+}
+
+.gen-card:hover .gen-card__media::after,
+.gen-card:hover .gen-card__tag {
+  opacity: 1;
+  transform: none;
+}
+
+.gen-card:hover .gen-card__letter {
+  color: var(--color-teal);
+  transform: translateX(.6rem);
+}
+
+@media (max-width: 1099.98px) {
+  .generations {
+    padding: 5.6rem 0 0;
+  }
+
+  .generations__lead {
+    margin-top: 0;
+  }
+
+  .generations__list {
+    grid-template-columns: 1fr 1fr;
+    gap: 3.4rem 1.6rem;
+    margin: 2.8rem 0 0;
+  }
+
+  .generations__item:nth-child(even) {
+    margin-top: 0;
+  }
+
+  .gen-card {
+    min-height: 0;
+  }
+
+  .gen-card__head {
+    height: auto;
+    padding-top: .8rem;
+  }
+
+  .gen-card__letter {
+    position: static;
+    font-size: clamp(6.4rem, 16vw, 12rem);
+    line-height: 1;
+  }
+
+  .gen-card__letter .icon {
+    width: .72em;
+    height: .52em;
+    margin-top: .18em;
+  }
+
+  .gen-card__num {
+    top: 1.4rem;
+    font-size: 1.2rem;
+  }
+
+  .gen-card__media {
+    height: auto;
+    aspect-ratio: 3 / 4;
+    margin-top: .8rem;
+  }
+
+  .gen-card__tag {
+    display: none;
+  }
+
+  .gen-card .dash {
+    margin-top: 1.6rem;
+  }
+
+  .gen-card__title {
+    margin-top: .8rem;
+    font-size: 1.5rem;
+  }
+
+  .gen-card__text {
+    margin-top: .4rem;
+    line-height: 1.45;
+  }
+}

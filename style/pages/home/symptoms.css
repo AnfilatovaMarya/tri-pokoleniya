@@ -1,0 +1,41 @@
+/* «Что вас беспокоит?» */
+
+.symptoms {
+  padding-bottom: 10.4rem;
+}
+
+.symptoms__line {
+  margin-right: calc(var(--gutter) * -1);
+}
+
+.symptoms__title {
+  margin-top: 4.9rem;
+}
+
+.symptoms__note {
+  margin-top: 2.6rem;
+}
+
+.symptoms__list {
+  grid-template-columns: 31rem 31rem;
+  column-gap: 11.2rem;
+  margin-top: 8.4rem;
+}
+
+@media (max-width: 1099.98px) {
+  .symptoms {
+    padding-bottom: 0;
+  }
+
+  .symptoms__line {
+    margin-right: 0;
+  }
+
+  .symptoms__title {
+    margin-top: 0;
+  }
+
+  .symptoms__list {
+    margin-top: 2.4rem;
+  }
+}

@@ -1,0 +1,77 @@
+/* Строка списка: «01  НАЗВАНИЕ  →» (направления, диагностика, симптомы) */
+
+.list-row {
+  display: flex;
+  align-items: center;
+  height: 3rem;
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.list-row__num {
+  flex: none;
+  width: 4.3rem;
+  font-weight: 500;
+  letter-spacing: .04em;
+  color: var(--color-teal);
+  transition: transform .5s var(--ease);
+}
+
+.list-row__text {
+  position: relative;
+}
+
+.list-row__text::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -.4rem;
+  height: 1px;
+  background: var(--color-teal);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform .5s var(--ease);
+}
+
+.list-row .icon--arrow {
+  width: 2rem;
+  height: 1.3rem;
+  margin-left: auto;
+}
+
+.list-row:hover .list-row__text::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.list-row:hover .icon--arrow {
+  transform: translateX(.8rem);
+  color: var(--color-teal);
+}
+
+.list-row:hover .list-row__num {
+  transform: translateX(-.4rem);
+}
+
+@media (max-width: 1099.98px) {
+  .list-row {
+    min-height: 5.2rem;
+    height: auto;
+    border-bottom: 1px solid #eee;
+    font-size: 1.3rem;
+    white-space: normal;
+  }
+
+  .list-row__num {
+    width: 3.8rem;
+  }
+
+  .list-row .icon--arrow {
+    width: 1.8rem;
+  }
+}

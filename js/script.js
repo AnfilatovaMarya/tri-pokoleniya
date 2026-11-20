@@ -1,0 +1,63 @@
+/*
+  Три поколения — точка входа скриптов (ES-модуль, подключается с type="module").
+  Каждый компонент сам находит свою разметку по data-атрибутам
+  и ничего не делает, если её нет на странице — поэтому script.js
+  можно подключать на всех страницах сайта.
+*/
+
+import { initViewport } from "./utils/viewport.js";
+import { initTypograph } from "./utils/typograph.js";
+
+import { initPageStart } from "./components/page-start.js";
+import { initReveal } from "./components/reveal.js";
+import { initHeader } from "./components/header.js";
+import { initMobileMenu } from "./components/mobile-menu.js";
+import { initSideNav } from "./components/side-nav.js";
+import { initCemBadge } from "./components/cem-badge.js";
+import { initHeroVideo } from "./components/hero-video.js";
+import { initGenerations } from "./components/generations.js";
+import { initTabs } from "./components/tabs.js";
+import { initCounters } from "./components/counters.js";
+import { initDoctorsSlider } from "./components/doctors-slider.js";
+import { initModals } from "./components/modal.js";
+import { initAccordion } from "./components/accordion.js";
+import { initBookingForm } from "./components/booking-form.js";
+import { initDirectionPrefill } from "./components/direction-prefill.js";
+import { initMessenger } from "./components/messenger.js";
+import { initCursor } from "./components/cursor.js";
+import { initParallax } from "./components/parallax.js";
+import { initMagnetic } from "./components/magnetic.js";
+import { initSmoothScroll } from "./components/smooth-scroll.js";
+import { initContrast } from "./components/contrast.js";
+import { initInlineSvg } from "./components/inline-svg.js";
+
+function initApp() {
+  initViewport();
+  initTypograph(document.body);
+
+  initHeader();
+  initMobileMenu();
+  initSideNav();
+  initCemBadge();
+  initHeroVideo();
+  initGenerations();
+  initTabs();
+  initCounters();
+  initDoctorsSlider();
+  initModals();
+  initAccordion();
+  initBookingForm();
+  initDirectionPrefill();
+  initMessenger();
+  initCursor();
+  initParallax();
+  initMagnetic();
+  initSmoothScroll();
+  initContrast();
+  initInlineSvg();
+
+  // Последним: анимации первого экрана и появление блоков при прокрутке
+  initPageStart({ onReady: initReveal });
+}
+
+initApp();

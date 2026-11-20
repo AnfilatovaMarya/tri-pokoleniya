@@ -1,0 +1,76 @@
+/* Каркас страницы: контейнер, сетка, секции */
+
+.page {
+  position: relative;
+  padding-top: var(--header-h);
+}
+
+.container {
+  position: relative;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+
+.section {
+  position: relative;
+  z-index: 1;
+}
+
+/*
+  Декоративная сетка макета: 12 вертикальных линий (поля 80px, шаг 149px).
+  Линии «прорастают» сверху вниз после загрузки страницы.
+*/
+.page-grid {
+  position: absolute;
+  inset: var(--header-h) 0 0 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--color-grid) 0 1px,
+    transparent 1px var(--col)
+  );
+  background-position: var(--gutter) 0;
+  background-size: calc(var(--col) * 11 + 1px) 100%;
+  background-repeat: no-repeat;
+  transform-origin: top;
+  transform: scaleY(0);
+  transition: transform 2.4s var(--ease);
+}
+
+.is-ready .page-grid {
+  transform: scaleY(1);
+}
+
+.no-js .page-grid {
+  transform: none;
+}
+
+@media (min-width: 1100px) {
+  /* Основная колонка контента начинается с 3-й линии сетки (378px макета) */
+  .content {
+    margin-left: calc(var(--col) * 2);
+  }
+
+  /* Горизонтальная линия над заголовком секции */
+  .section-line {
+    height: 1px;
+    background: var(--color-ink);
+  }
+}
+
+@media (max-width: 1099.98px) {
+  .page-grid {
+    display: none;
+  }
+
+  .section {
+    padding-top: 6.4rem;
+  }
+
+  .section-line {
+    height: 1px;
+    background: var(--color-ink);
+    margin-bottom: 2.8rem;
+  }
+}

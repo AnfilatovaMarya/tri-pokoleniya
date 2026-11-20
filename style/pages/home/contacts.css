@@ -1,0 +1,66 @@
+/* Адрес и контакты */
+
+.contacts {
+  padding: 7.2rem 0 7.5rem;
+}
+
+.contacts__grid {
+  display: grid;
+  grid-template-columns: calc(var(--col) * 6) 1fr;
+}
+
+.contacts__group {
+  display: grid;
+  grid-template-columns: calc(var(--col) * 2) calc(var(--col) * 2);
+  row-gap: 4.5rem;
+  align-content: start;
+}
+
+.contacts__title {
+  grid-column: 1 / -1;
+  margin-bottom: .5rem;
+}
+
+.contacts__label {
+  font-size: 1.1rem;
+}
+
+.contacts__value {
+  margin-top: 1.2rem;
+  font-size: 1.7rem;
+  line-height: 2.5rem;
+}
+
+.contacts__value a {
+  transition: color .3s;
+}
+
+.contacts__value a:hover {
+  color: var(--color-teal);
+}
+
+@media (max-width: 1099.98px) {
+  .contacts {
+    padding: 6.4rem 0 0;
+  }
+
+  .contacts__grid {
+    grid-template-columns: 1fr;
+    row-gap: 4rem;
+  }
+
+  .contacts__group {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem 1.6rem;
+  }
+
+  .contacts__title {
+    margin-bottom: 0;
+  }
+
+  .contacts__value {
+    margin-top: .6rem;
+    font-size: 1.5rem;
+    line-height: 1.6;
+  }
+}

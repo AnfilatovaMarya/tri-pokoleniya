@@ -1,0 +1,52 @@
+/* Дизайн-токены */
+
+:root {
+  /* цвета */
+  --color-ink: #111;
+  --color-text: #333;
+  --color-muted: #7a7a7a;
+  --color-label: #8b8b8b;
+  --color-teal: #2fb7c1;
+  --color-orange: #ff5b37;
+  --color-line: #cfcfcf;
+  --color-line-light: #eee;
+  --color-grid: #efefef;
+  --color-bg: #fff;
+  --color-bg-soft: #f7f7f7;
+  --gradient-cem: linear-gradient(135deg, #7189d2, #3e4fa0);
+
+  /* шрифт */
+  --font-base: "Manrope", system-ui, sans-serif;
+
+  /* анимации */
+  --ease: cubic-bezier(.22, 1, .36, 1);
+
+  /* сетка макета: поля 80px, колонка 149px */
+  --gutter: 8rem;
+  --col: 14.9rem;
+
+  /* шапка */
+  --header-h: 10rem;
+
+  /* ширина системной полосы прокрутки (выставляет js/utils/viewport.js) */
+  --scrollbar: 0px;
+}
+
+/* Десктоп: 1rem = 1/180 ширины окна → макет 1800px масштабируется пропорционально */
+@media (min-width: 1100px) {
+  html {
+    font-size: calc((100vw - var(--scrollbar)) / 180);
+  }
+}
+
+/* Планшет и телефон: 1rem = 10px */
+@media (max-width: 1099.98px) {
+  html {
+    font-size: 62.5%;
+  }
+
+  :root {
+    --gutter: 2rem;
+    --header-h: 6.4rem;
+  }
+}

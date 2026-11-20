@@ -1,0 +1,28 @@
+/* Оранжевая подсказка со значком «i» */
+
+.note {
+  display: flex;
+  gap: 1rem;
+  font-size: 1.5rem;
+  line-height: 2.1rem;
+  color: var(--color-orange);
+}
+
+.note .icon {
+  width: 2.2rem;
+  height: 2.2rem;
+  margin-top: -.1rem;
+}
+
+@media (max-width: 1099.98px) {
+  .note {
+    margin-top: 1.8rem;
+    font-size: 1.4rem;
+    line-height: 1.45;
+  }
+
+  .note .icon {
+    width: 2rem;
+    height: 2rem;
+  }
+}

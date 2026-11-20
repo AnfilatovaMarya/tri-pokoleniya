@@ -1,0 +1,72 @@
+/* Диагностика */
+
+.diagnostics {
+  padding-bottom: 13.4rem;
+}
+
+.diagnostics__line {
+  margin-right: calc(var(--gutter) * -1);
+}
+
+.diagnostics__grid,
+.symptoms__grid {
+  display: grid;
+  grid-template-columns: 59.6rem 1fr;
+}
+
+.diagnostics__title {
+  margin-top: 7rem;
+}
+
+.diagnostics__lead {
+  margin-top: 5.1rem;
+}
+
+.diagnostics__cta {
+  margin-top: 2.6rem;
+  margin-left: .1rem;
+}
+
+/* Двухколоночный список строк справа */
+.row-list {
+  display: grid;
+  grid-template-columns: 32.1rem 32.1rem;
+  column-gap: 8.3rem;
+  row-gap: 3rem;
+  align-content: start;
+}
+
+.diagnostics__list {
+  margin-top: 17.8rem;
+}
+
+@media (max-width: 1099.98px) {
+  .diagnostics {
+    padding-bottom: 0;
+  }
+
+  .diagnostics__line {
+    margin-right: 0;
+  }
+
+  .diagnostics__grid,
+  .symptoms__grid {
+    display: block;
+  }
+
+  .diagnostics__title {
+    margin-top: 0;
+  }
+
+  .diagnostics__lead {
+    margin-top: 0;
+  }
+
+  .row-list {
+    display: block;
+  }
+
+  .diagnostics__list {
+    margin-top: 2.4rem;
+  }
+}

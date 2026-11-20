@@ -1,0 +1,251 @@
+/* Форма записи */
+
+.form {
+  position: relative;
+}
+
+.form__fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.form__fieldset > legend {
+  padding: 0;
+}
+
+.form__label {
+  display: block;
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.4rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.form__control {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 4rem;
+  margin-top: .9rem;
+  border-bottom: 1px solid var(--color-line);
+  transition: border-color .4s;
+}
+
+.form__control:focus-within {
+  border-color: var(--color-ink);
+}
+
+.form__control.is-error {
+  border-color: var(--color-orange);
+}
+
+.form__input,
+.form__select {
+  width: 100%;
+  height: 100%;
+  font-size: 1.7rem;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.form__input::placeholder {
+  color: #a3a3a3;
+}
+
+.form__select {
+  padding-right: 2.4rem;
+  cursor: pointer;
+}
+
+.form__chevron {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: 1.2rem;
+  height: .7rem;
+  margin-top: -.35rem;
+  pointer-events: none;
+}
+
+/* Переключатель «Кого записываем» */
+.form__chips {
+  display: flex;
+  gap: 1rem;
+  margin-top: .8rem;
+}
+
+.form__chip {
+  position: relative;
+  cursor: pointer;
+}
+
+.form__chip input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.form__chip span {
+  display: flex;
+  align-items: center;
+  height: 3.6rem;
+  padding: 0 1.3rem;
+  border: 1px solid #d5d5d5;
+  border-radius: .2rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  transition: border-color .3s, box-shadow .3s;
+}
+
+.form__chip:hover span {
+  border-color: var(--color-ink);
+}
+
+.form__chip input:checked + span {
+  border-color: var(--color-orange);
+  box-shadow: inset 0 0 0 .05rem var(--color-orange);
+}
+
+.form__chip input:focus-visible + span {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 2px;
+}
+
+/* Чекбокс согласия */
+.form__agree {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  font-size: 1.3rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.form__agree input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.form__check {
+  position: relative;
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1px solid #555;
+  transition: background .3s, border-color .3s;
+}
+
+.form__check::after {
+  content: "";
+  position: absolute;
+  left: .4rem;
+  top: .1rem;
+  width: .4rem;
+  height: .8rem;
+  border: solid #fff;
+  border-width: 0 .15rem .15rem 0;
+  transform: rotate(45deg) scale(0);
+  transition: transform .3s var(--ease);
+}
+
+.form__agree input:checked + .form__check {
+  background: var(--color-teal);
+  border-color: var(--color-teal);
+}
+
+.form__agree input:checked + .form__check::after {
+  transform: rotate(45deg) scale(1);
+}
+
+.form__agree input:focus-visible + .form__check {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 2px;
+}
+
+.form__agree.is-error .form__check {
+  border-color: var(--color-orange);
+}
+
+/* Сообщение об успешной отправке */
+.form__success {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .6s;
+}
+
+.form.is-sent .form__success {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.form__success-title {
+  font-size: 6.4rem;
+  font-weight: 300;
+  line-height: 6.6rem;
+}
+
+.form__success-text {
+  margin-top: 2.4rem;
+  font-size: 1.8rem;
+  line-height: 2.6rem;
+  color: #444;
+}
+
+@media (max-width: 1099.98px) {
+  .form__label {
+    font-size: 1rem;
+  }
+
+  .form__control {
+    height: 4.4rem;
+  }
+
+  .form__input,
+  .form__select {
+    font-size: 1.6rem;
+  }
+
+  .form__chips {
+    flex-wrap: wrap;
+    margin-top: 1rem;
+  }
+
+  .form__chip span {
+    height: 3.8rem;
+    padding: 0 1.4rem;
+  }
+
+  .form__agree {
+    align-items: flex-start;
+    line-height: 1.4;
+  }
+
+  .form__check {
+    width: 1.6rem;
+    height: 1.6rem;
+    margin-top: .1rem;
+  }
+
+  .form__success-title {
+    font-size: 4.4rem;
+    line-height: 1.1;
+  }
+
+  .form__success-text {
+    margin-top: 1.6rem;
+    font-size: 1.6rem;
+  }
+}

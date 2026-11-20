@@ -1,0 +1,65 @@
+/* «Направления клиники» — вкладки взрослое / детское отделение */
+
+.directions {
+  padding-bottom: 4.2rem;
+}
+
+.directions__title {
+  margin-top: 4.9rem;
+}
+
+.directions__aside {
+  margin-top: 7.2rem;
+}
+
+.directions__lead {
+  max-width: 54rem;
+}
+
+.directions__note {
+  margin-top: 3.8rem;
+}
+
+.directions__tabs {
+  margin-top: 4.8rem;
+}
+
+.directions__list {
+  display: grid;
+  grid-template-columns: 44.5rem 45rem 37.5rem;
+  grid-template-rows: repeat(5, 3rem);
+  grid-auto-flow: column;
+  row-gap: 2.3rem;
+  margin-top: 5rem;
+}
+
+.js .directions__list .list-row {
+  opacity: 0;
+  transform: translateY(1.6rem);
+  transition: opacity .5s var(--ease), transform .6s var(--ease);
+}
+
+.js .directions__list.is-shown .list-row {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 1099.98px) {
+  .directions {
+    padding-bottom: 0;
+  }
+
+  .directions__title,
+  .directions__aside {
+    margin-top: 0;
+  }
+
+  .directions__tabs {
+    margin-top: 0;
+  }
+
+  .directions__list {
+    display: block;
+    margin-top: 0;
+  }
+}

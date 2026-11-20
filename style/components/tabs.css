@@ -1,0 +1,56 @@
+/* Вкладки с подвижным индикатором */
+
+.tabs__list {
+  position: relative;
+  display: flex;
+  gap: 5rem;
+  height: 4rem;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.tabs__tab {
+  height: 4rem;
+  padding-bottom: .2rem;
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  transition: color .4s;
+}
+
+.tabs__tab[aria-selected="true"] {
+  color: var(--color-teal);
+}
+
+.tabs__indicator {
+  position: absolute;
+  bottom: -.2rem;
+  height: .3rem;
+  background: var(--color-teal);
+  transition: left .6s var(--ease), width .6s var(--ease);
+}
+
+.tabs__panel[hidden] {
+  display: none;
+}
+
+@media (max-width: 1099.98px) {
+  .tabs__list {
+    gap: 2.6rem;
+    height: auto;
+    margin-top: 3.2rem;
+    overflow-x: auto;
+  }
+
+  .tabs__tab {
+    height: auto;
+    padding: 1.2rem 0;
+    font-size: 1.2rem;
+    white-space: nowrap;
+  }
+
+  .tabs__indicator {
+    bottom: 0;
+    height: .2rem;
+  }
+}

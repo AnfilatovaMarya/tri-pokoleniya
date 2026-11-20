@@ -1,0 +1,35 @@
+/* Всплывающее уведомление внизу экрана */
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 3.2rem;
+  z-index: 96;
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 1.6rem 2.6rem;
+  background: var(--color-ink);
+  color: #fff;
+  font-size: 1.4rem;
+  visibility: hidden;
+  transform: translate(-50%, calc(100% + 8rem));
+  transition: transform .6s var(--ease), visibility 0s .6s;
+}
+
+.toast.is-visible {
+  visibility: visible;
+  transform: translate(-50%, 0);
+  transition: transform .6s var(--ease), visibility 0s;
+}
+
+.toast b {
+  font-weight: 600;
+  color: var(--color-teal);
+}
+
+@media (min-width: 1100px) {
+  .toast {
+    font-size: max(1.4rem, 14px);
+  }
+}

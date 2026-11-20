@@ -1,0 +1,77 @@
+/* Видеотур по клинике */
+
+.tour {
+  padding: 4.9rem 0 6.2rem;
+}
+
+.tour__media {
+  position: relative;
+  height: 45.9rem;
+  overflow: hidden;
+  background: #eee;
+  cursor: none;
+}
+
+.tour__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.15);
+  will-change: transform;
+}
+
+.tour__caption {
+  display: grid;
+  grid-template-columns: auto auto 1fr auto;
+  column-gap: 2.4rem;
+  align-items: start;
+  margin-top: 4.4rem;
+  padding-left: .3rem;
+}
+
+.tour__play {
+  margin-top: .5rem;
+}
+
+.tour__title {
+  font-size: 4.2rem;
+  font-weight: 300;
+  line-height: 5rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.tour__more {
+  grid-column: 4;
+  margin-top: 1.4rem;
+}
+
+@media (max-width: 1099.98px) {
+  .tour {
+    padding: 4rem 0 0;
+  }
+
+  .tour__media {
+    height: auto;
+    aspect-ratio: 16 / 9;
+    margin: 0 -2rem;
+  }
+
+  .tour__caption {
+    display: flex;
+    align-items: center;
+    gap: 1.6rem;
+    margin-top: 2rem;
+    padding-left: 0;
+  }
+
+  .tour__play {
+    margin-top: 0;
+  }
+
+  .tour__title {
+    font-size: 2.6rem;
+    line-height: 1.2;
+    white-space: normal;
+  }
+}

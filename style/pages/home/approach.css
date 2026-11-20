@@ -1,0 +1,175 @@
+/* «Как мы подбираем лечение» */
+
+.approach {
+  padding-bottom: 7.8rem;
+}
+
+.approach__grid {
+  display: grid;
+  grid-template-columns: 44.8rem 1fr;
+}
+
+.approach__head {
+  grid-column: 2;
+}
+
+.approach__line {
+  margin-right: calc(var(--gutter) * -1);
+}
+
+.approach__title {
+  margin-top: 6.7rem;
+}
+
+.approach__left {
+  grid-column: 1;
+  width: 40rem;
+  margin-top: 8.2rem;
+}
+
+.approach__text {
+  font-size: 1.7rem;
+  line-height: 2.8rem;
+}
+
+.approach__photo {
+  position: relative;
+  height: 42.2rem;
+  margin-top: 8.6rem;
+  overflow: hidden;
+  background: #eee;
+}
+
+.approach__photo img {
+  width: 100%;
+  height: 120%;
+  margin-top: -10%;
+  object-fit: cover;
+  object-position: 0 50%;
+}
+
+.approach__right {
+  grid-column: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-top: 6.6rem;
+  margin-right: calc(var(--gutter) * -1);
+}
+
+.principles {
+  width: 100%;
+}
+
+.principle {
+  position: relative;
+  display: grid;
+  grid-template-columns: 15rem 1fr;
+  padding: 2.1rem 0 2.4rem;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.principle::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 1px;
+  background: var(--color-teal);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1s var(--ease);
+}
+
+.principle:hover::before {
+  transform: scaleX(1);
+}
+
+.principle__num {
+  grid-row: span 2;
+  padding-top: .2rem;
+  font-size: 1.7rem;
+  font-weight: 500;
+  color: var(--color-teal);
+}
+
+.principle__title {
+  font-size: 1.8rem;
+  font-weight: 600;
+  line-height: 2.2rem;
+}
+
+.principle__text {
+  margin-top: .3rem;
+  font-size: 1.4rem;
+  line-height: 2.1rem;
+  color: #2a2a2a;
+}
+
+.approach__cta {
+  margin-top: auto;
+}
+
+@media (max-width: 1099.98px) {
+  .approach {
+    padding-bottom: 0;
+  }
+
+  .approach__grid {
+    display: block;
+  }
+
+  .approach__line {
+    margin-right: 0;
+  }
+
+  .approach__title {
+    margin-top: 0;
+  }
+
+  .approach__left {
+    width: auto;
+    margin-top: 2rem;
+  }
+
+  .approach__text {
+    font-size: 1.6rem;
+    line-height: 1.6;
+  }
+
+  .approach__photo {
+    height: auto;
+    aspect-ratio: 3 / 4;
+    max-width: 42rem;
+    margin-top: 2.4rem;
+  }
+
+  .approach__right {
+    margin: 2.8rem 0 0;
+  }
+
+  .principle {
+    grid-template-columns: 4rem 1fr;
+    padding: 1.8rem 0;
+    border-bottom-color: #ddd;
+  }
+
+  .principle__num {
+    font-size: 1.4rem;
+  }
+
+  .principle__title {
+    font-size: 1.6rem;
+  }
+
+  .principle__text {
+    margin-top: .4rem;
+    line-height: 1.45;
+    color: #444;
+  }
+
+  .approach__cta {
+    margin-top: 2.4rem;
+  }
+}

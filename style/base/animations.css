@@ -1,0 +1,102 @@
+/*
+  Анимации появления при прокрутке.
+  Работают только при включённом JS (класс .js на <html>),
+  без JS весь контент сразу виден.
+
+  data-reveal          — плавное появление снизу
+  data-reveal="fade"   — только прозрачность
+  data-reveal="clip"   — фото «открывается» из-под белой шторки
+  data-reveal="line"   — линия вырастает слева направо
+  data-split           — заголовок построчно: каждая строка в <span class="split-line"><span>…</span></span>
+  Класс .is-visible добавляет js/components/reveal.js
+*/
+
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(4rem);
+  transition: opacity 1s var(--ease), transform 1.2s var(--ease);
+}
+
+.js [data-reveal="fade"] {
+  transform: none;
+}
+
+.js [data-reveal="clip"] {
+  opacity: 1;
+  transform: none;
+}
+
+.js [data-reveal="clip"]::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: 2;
+  background: var(--color-bg);
+  pointer-events: none;
+  transform-origin: 50% 0;
+  transition: transform 1.4s var(--ease);
+}
+
+.js [data-reveal="line"] {
+  opacity: 1;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.4s var(--ease);
+}
+
+.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.js [data-reveal="clip"].is-visible::after {
+  transform: scaleY(0);
+}
+
+.split-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: .08em;
+  margin-bottom: -.08em;
+}
+
+.split-line > span {
+  display: block;
+}
+
+@media (min-width: 1100px) {
+  .js [data-split] .split-line > span {
+    transform: translateY(110%);
+    transition: transform 1.2s var(--ease);
+  }
+
+  .js [data-split] .split-line:nth-child(2) > span {
+    transition-delay: .08s;
+  }
+
+  .js [data-split] .split-line:nth-child(3) > span {
+    transition-delay: .16s;
+  }
+
+  .js [data-split].is-visible .split-line > span {
+    transform: none;
+  }
+}
+
+@keyframes ping {
+  0% { transform: scale(1); opacity: .8; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
+
+@keyframes fade-up {
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: .01ms !important;
+    animation: none !important;
+  }
+}

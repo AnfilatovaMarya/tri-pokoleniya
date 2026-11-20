@@ -1,0 +1,52 @@
+/* Боковая навигация по разделам (только десктоп) */
+
+.side-nav {
+  position: absolute;
+  left: var(--gutter);
+  top: 103rem;
+  bottom: 0;
+  z-index: 20;
+  width: 14.9rem;
+}
+
+.side-nav__inner {
+  position: sticky;
+  top: 13rem;
+  padding: 1.1rem 0;
+  border-top: .2rem solid var(--color-teal);
+  border-bottom: .2rem solid var(--color-teal);
+  transition: top .6s var(--ease), opacity .4s;
+}
+
+.header.is-hidden ~ .page .side-nav__inner {
+  top: 3rem;
+}
+
+.side-nav.is-hidden .side-nav__inner {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.side-nav__link {
+  display: block;
+  font-size: 1.4rem;
+  line-height: 3.7rem;
+  color: #a1a1a1;
+  white-space: nowrap;
+  transition: color .3s, transform .4s var(--ease);
+}
+
+.side-nav__link:hover {
+  color: var(--color-ink);
+  transform: translateX(.4rem);
+}
+
+.side-nav__link.is-active {
+  color: var(--color-orange);
+}
+
+@media (max-width: 1099.98px) {
+  .side-nav {
+    display: none;
+  }
+}

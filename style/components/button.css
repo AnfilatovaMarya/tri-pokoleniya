@@ -1,0 +1,137 @@
+/* Кнопки: контурные, при наведении заливаются оранжевым снизу вверх */
+
+.btn {
+  position: relative;
+  z-index: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.4rem;
+  width: 29.9rem;
+  height: 5.4rem;
+  padding: 0 2rem;
+  overflow: hidden;
+  border: 1px solid var(--color-ink);
+  border-radius: .2rem;
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color .5s var(--ease), border-color .5s;
+}
+
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  background: var(--color-orange);
+  transform: translateY(101%);
+  transition: transform .6s var(--ease);
+}
+
+.btn:hover {
+  color: #fff;
+  border-color: var(--color-orange);
+}
+
+.btn:hover::before {
+  transform: none;
+}
+
+.btn .icon--arrow {
+  width: 2.2rem;
+  height: 1.4rem;
+}
+
+.btn:hover .icon--arrow {
+  transform: translateX(.6rem);
+}
+
+/* размеры */
+.btn--lg { font-size: 1.5rem; }
+.btn--header { width: 19.9rem; height: 4.8rem; }
+.btn--sm { width: 21.4rem; }
+.btn--md { width: 23.2rem; }
+.btn--form { width: 25rem; height: 5.8rem; }
+.btn--auto { width: auto; padding: 0 2.8rem; }
+
+/* Квадратная кнопка-иконка (поиск, версия для слабовидящих) */
+.icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.8rem;
+  height: 4.8rem;
+  border: 1px solid #c9cfcf;
+  border-radius: .2rem;
+  color: #a7b3b3;
+  transition: border-color .3s, color .3s;
+}
+
+.icon-btn:hover {
+  border-color: var(--color-teal);
+  color: var(--color-teal);
+}
+
+.icon-btn .icon {
+  width: 2.4rem;
+  height: 2.4rem;
+}
+
+/* Круглая кнопка «Play» */
+.play-btn {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 4.2rem;
+  height: 4.2rem;
+  border: .15rem solid var(--color-teal);
+  border-radius: 50%;
+  color: var(--color-teal);
+  transition: background .4s, color .4s;
+}
+
+.play-btn::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border: 1px solid var(--color-teal);
+  border-radius: 50%;
+  animation: ping 2.2s var(--ease) infinite;
+}
+
+.play-btn:hover {
+  background: var(--color-teal);
+  color: #fff;
+}
+
+.play-btn .icon {
+  width: 1.4rem;
+  height: 1.4rem;
+  margin-left: .2rem;
+}
+
+@media (max-width: 1099.98px) {
+  .btn {
+    width: 100%;
+    height: 5.4rem;
+    margin-top: 2.4rem;
+    font-size: 1.3rem;
+    letter-spacing: .14em;
+  }
+
+  .btn:active {
+    color: #fff;
+    border-color: var(--color-orange);
+  }
+
+  .btn:active::before {
+    transform: none;
+  }
+}
