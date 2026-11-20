@@ -45,33 +45,3 @@
   grid-column: 4;
   margin-top: 1.4rem;
 }
-
-@media (max-width: 1099.98px) {
-  .tour {
-    padding: 4rem 0 0;
-  }
-
-  .tour__media {
-    height: auto;
-    aspect-ratio: 16 / 9;
-    margin: 0 -2rem;
-  }
-
-  .tour__caption {
-    display: flex;
-    align-items: center;
-    gap: 1.6rem;
-    margin-top: 2rem;
-    padding-left: 0;
-  }
-
-  .tour__play {
-    margin-top: 0;
-  }
-
-  .tour__title {
-    font-size: 2.6rem;
-    line-height: 1.2;
-    white-space: normal;
-  }
-}

@@ -35,21 +35,7 @@
 @import url("./components/footer.css");
 
 /* pages: home */
-@import url("./pages/home/hero.css");
-@import url("./pages/home/generations.css");
-@import url("./pages/home/directions.css");
-@import url("./pages/home/centers.css");
-@import url("./pages/home/stats.css");
-@import url("./pages/home/doctors.css");
-@import url("./pages/home/tour.css");
-@import url("./pages/home/diagnostics.css");
-@import url("./pages/home/approach.css");
-@import url("./pages/home/symptoms.css");
-@import url("./pages/home/banner.css");
-@import url("./pages/home/faq.css");
-@import url("./pages/home/booking.css");
-@import url("./pages/home/map.css");
-@import url("./pages/home/contacts.css");
+@import url("./pages/home/home.css");
 
 /* utilities (последними, чтобы перекрывать) */
 @import url("./base/utilities.css");

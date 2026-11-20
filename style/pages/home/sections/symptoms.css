@@ -26,25 +26,3 @@
   column-gap: 11.2rem;
   margin-top: 8.4rem;
 }
-
-@media (max-width: 1099.98px) {
-  .symptoms__grid {
-    display: block;
-  }
-
-  .symptoms {
-    padding-bottom: 0;
-  }
-
-  .symptoms__line {
-    margin-right: 0;
-  }
-
-  .symptoms__title {
-    margin-top: 0;
-  }
-
-  .symptoms__list {
-    margin-top: 2.4rem;
-  }
-}

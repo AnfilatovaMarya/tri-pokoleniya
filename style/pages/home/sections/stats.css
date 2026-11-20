@@ -26,29 +26,3 @@
 .stats__label {
   margin-top: 2.4rem;
 }
-
-@media (max-width: 1099.98px) {
-  .stats {
-    padding: 4.8rem 0 1.2rem;
-  }
-
-  .stats__list {
-    grid-template-columns: 1fr 1fr;
-    gap: 2.8rem 1.6rem;
-  }
-
-  .stats__value {
-    font-size: clamp(6.4rem, 18vw, 12rem);
-    line-height: 1;
-  }
-
-  .stats__label {
-    margin-top: 1rem;
-    gap: 1rem;
-    font-size: 1.1rem;
-  }
-
-  .stats__label .icon--arrow {
-    width: 2rem;
-  }
-}

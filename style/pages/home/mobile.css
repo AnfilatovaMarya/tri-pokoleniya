@@ -1,0 +1,626 @@
+/*
+  Главная страница — мобильная и планшетная раскладка (ширина < 1100px).
+  Правила сгруппированы по секциям в том же порядке, что и файлы в sections/.
+  Подключается после всех секций (см. home.css), поэтому перекрывает их десктопные правила.
+
+  Отдельного tablet.css нет: планшеты (768–1099px) используют эту же раскладку.
+*/
+
+@media (max-width: 1099.98px) {
+  /* ---------- hero.css — Первый экран ---------- */
+
+  .hero {
+    height: auto;
+    padding-top: 2.8rem;
+  }
+
+  .hero .container {
+    padding-right: var(--gutter);
+  }
+
+  .hero__title {
+    padding-top: 0;
+    margin-bottom: 2.2rem;
+  }
+
+  .hero__badge {
+    position: static;
+  }
+
+  /* На телефоне порядок: текст → кнопка → видео → подписи → «Подобрать врача» */
+  .hero__body {
+    display: flex;
+    flex-direction: column;
+    margin-top: 0;
+  }
+
+  .hero__aside {
+    display: contents;
+  }
+
+  .hero__lead {
+    order: 1;
+    margin-top: 0;
+    font-size: 2rem;
+    line-height: 1.4;
+  }
+
+  .hero__cta {
+    order: 2;
+    margin: 2.2rem 0 2.6rem;
+  }
+
+  .hero__media {
+    order: 3;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    margin: 0 -2rem;
+  }
+
+  .hero__sound {
+    right: 1.4rem;
+    bottom: 1.4rem;
+    width: 4rem;
+    height: 4rem;
+  }
+
+  .hero__features {
+    order: 4;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.8rem;
+    margin-top: 2.4rem;
+  }
+
+  .hero__feature .dash {
+    margin-bottom: 1rem;
+  }
+
+  .hero__feature-text {
+    margin-top: .6rem;
+    font-size: 1.4rem;
+  }
+
+  .hero__pick {
+    order: 5;
+    width: 100%;
+    margin-top: 2.4rem;
+    font-size: 1.3rem;
+    font-weight: 600;
+  }
+
+  .hero__pick-photo {
+    width: 4.6rem;
+    height: 4.6rem;
+    margin-right: 1.4rem;
+  }
+
+  /* ---------- generations.css — «У каждого возраста свои вопросы к врачу» — карточки поколений с видео ---------- */
+
+  .generations {
+    padding: 5.6rem 0 0;
+  }
+
+  .generations__lead {
+    margin-top: 0;
+  }
+
+  .generations__list {
+    grid-template-columns: 1fr 1fr;
+    gap: 3.4rem 1.6rem;
+    margin: 2.8rem 0 0;
+  }
+
+  .generations__item:nth-child(even) {
+    margin-top: 0;
+  }
+
+  .gen-card {
+    min-height: 0;
+  }
+
+  .gen-card__head {
+    height: auto;
+    padding-top: .8rem;
+  }
+
+  .gen-card__letter {
+    position: static;
+    font-size: clamp(6.4rem, 16vw, 12rem);
+    line-height: 1;
+  }
+
+  .gen-card__letter .icon {
+    width: .72em;
+    height: .52em;
+    margin-top: .18em;
+  }
+
+  .gen-card__num {
+    top: 1.4rem;
+    font-size: 1.2rem;
+  }
+
+  .gen-card__media {
+    height: auto;
+    aspect-ratio: 3 / 4;
+    margin-top: .8rem;
+  }
+
+  .gen-card__tag {
+    display: none;
+  }
+
+  .gen-card .dash {
+    margin-top: 1.6rem;
+  }
+
+  .gen-card__title {
+    margin-top: .8rem;
+    font-size: 1.5rem;
+  }
+
+  .gen-card__text {
+    margin-top: .4rem;
+    line-height: 1.45;
+  }
+
+  /* ---------- directions.css — «Направления клиники» — вкладки взрослое / детское отделение ---------- */
+
+  .directions {
+    padding-bottom: 0;
+  }
+
+  .directions__title,
+  .directions__aside {
+    margin-top: 0;
+  }
+
+  .directions__tabs {
+    margin-top: 0;
+  }
+
+  .directions__list {
+    display: block;
+    margin-top: 0;
+  }
+
+  /* ---------- centers.css — «Центры компетенций» ---------- */
+
+  .centers {
+    padding-top: 6.4rem;
+    padding-bottom: 0;
+  }
+
+  .centers__all {
+    display: none;
+  }
+
+  .centers__lead {
+    margin-top: 0;
+  }
+
+  .centers__list {
+    margin-top: 2.8rem;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .center-row {
+    grid-template-columns: 3.6rem 1fr 2.4rem;
+    gap: .4rem 1rem;
+    align-items: start;
+    min-height: 0;
+    padding: 2rem 0;
+  }
+
+  .center-row__icon {
+    width: 3rem;
+    height: 3rem;
+    margin: .2rem 0 0;
+  }
+
+  .center-row__title {
+    font-size: 2.6rem;
+    line-height: 1.15;
+  }
+
+  .center-row__title br {
+    display: none;
+  }
+
+  .center-row__text {
+    grid-column: 2;
+    font-size: 1.4rem;
+    line-height: 1.45;
+    color: #444;
+  }
+
+  .center-row .icon--arrow {
+    grid-row: 1;
+    grid-column: 3;
+    width: 2.2rem;
+    margin-top: .8rem;
+  }
+
+  /* ---------- stats.css — Цифры клиники ---------- */
+
+  .stats {
+    padding: 4.8rem 0 1.2rem;
+  }
+
+  .stats__list {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.8rem 1.6rem;
+  }
+
+  .stats__value {
+    font-size: clamp(6.4rem, 18vw, 12rem);
+    line-height: 1;
+  }
+
+  .stats__label {
+    margin-top: 1rem;
+    gap: 1rem;
+    font-size: 1.1rem;
+  }
+
+  .stats__label .icon--arrow {
+    width: 2rem;
+  }
+
+  /* ---------- doctors.css —  ---------- */
+
+  .doctors {
+    padding-bottom: 0;
+  }
+
+  .doctors__head {
+    display: block;
+  }
+
+  .doctors__line {
+    width: auto;
+  }
+
+  .doctors__title {
+    margin-top: 0;
+    line-height: 1.02;
+  }
+
+  .doctors__slider {
+    height: auto;
+    margin: 2.8rem -2rem 0;
+  }
+
+  .doctors__track {
+    display: flex;
+    gap: 1.4rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 0 2rem .8rem;
+  }
+
+  .doctor-card,
+  .doctor-card[data-slot] {
+    position: relative;
+    left: auto;
+    flex: 0 0 72%;
+    width: auto;
+    scroll-snap-align: start;
+  }
+
+  .doctor-card[data-slot] .doctor-card__photo {
+    height: auto;
+    aspect-ratio: 3 / 4;
+  }
+
+  .doctor-card[data-slot] .doctor-card__meta {
+    position: static;
+  }
+
+  .doctor-card .dash {
+    margin: 1.6rem 0 .8rem;
+  }
+
+  .doctor-card__spec {
+    font-size: 1.1rem;
+  }
+
+  .doctor-card__name {
+    margin-top: .8rem;
+    font-size: 1.6rem;
+    font-weight: 500;
+  }
+
+  .doctor-card__book {
+    margin-top: 1rem;
+    font-size: 1.1rem;
+  }
+
+  /* ---------- tour.css — Видеотур по клинике ---------- */
+
+  .tour {
+    padding: 4rem 0 0;
+  }
+
+  .tour__media {
+    height: auto;
+    aspect-ratio: 16 / 9;
+    margin: 0 -2rem;
+  }
+
+  .tour__caption {
+    display: flex;
+    align-items: center;
+    gap: 1.6rem;
+    margin-top: 2rem;
+    padding-left: 0;
+  }
+
+  .tour__play {
+    margin-top: 0;
+  }
+
+  .tour__title {
+    font-size: 2.6rem;
+    line-height: 1.2;
+    white-space: normal;
+  }
+
+  /* ---------- diagnostics.css — Диагностика ---------- */
+
+  .diagnostics {
+    padding-bottom: 0;
+  }
+
+  .diagnostics__line {
+    margin-right: 0;
+  }
+
+  .diagnostics__grid {
+    display: block;
+  }
+
+  .diagnostics__title {
+    margin-top: 0;
+  }
+
+  .diagnostics__lead {
+    margin-top: 0;
+  }
+
+  .diagnostics__list {
+    margin-top: 2.4rem;
+  }
+
+  /* ---------- approach.css — «Как мы подбираем лечение» ---------- */
+
+  .approach {
+    padding-bottom: 0;
+  }
+
+  .approach__grid {
+    display: block;
+  }
+
+  .approach__line {
+    margin-right: 0;
+  }
+
+  .approach__title {
+    margin-top: 0;
+  }
+
+  .approach__left {
+    width: auto;
+    margin-top: 2rem;
+  }
+
+  .approach__text {
+    font-size: 1.6rem;
+    line-height: 1.6;
+  }
+
+  .approach__photo {
+    height: auto;
+    aspect-ratio: 3 / 4;
+    max-width: 42rem;
+    margin-top: 2.4rem;
+  }
+
+  .approach__right {
+    margin: 2.8rem 0 0;
+  }
+
+  .principle {
+    grid-template-columns: 4rem 1fr;
+    padding: 1.8rem 0;
+    border-bottom-color: #ddd;
+  }
+
+  .principle__num {
+    font-size: 1.4rem;
+  }
+
+  .principle__title {
+    font-size: 1.6rem;
+  }
+
+  .principle__text {
+    margin-top: .4rem;
+    line-height: 1.45;
+    color: #444;
+  }
+
+  .approach__cta {
+    margin-top: 2.4rem;
+  }
+
+  /* ---------- symptoms.css — «Что вас беспокоит?» ---------- */
+
+  .symptoms__grid {
+    display: block;
+  }
+
+  .symptoms {
+    padding-bottom: 0;
+  }
+
+  .symptoms__line {
+    margin-right: 0;
+  }
+
+  .symptoms__title {
+    margin-top: 0;
+  }
+
+  .symptoms__list {
+    margin-top: 2.4rem;
+  }
+
+  /* ---------- banner.css — Широкое фото между блоками ---------- */
+
+  .banner {
+    height: 24rem;
+    margin-top: 5.6rem;
+    padding-top: 0;
+  }
+
+  /* ---------- faq.css — Частые вопросы — аккордеон на <details> ---------- */
+
+  .faq {
+    padding-bottom: 0;
+  }
+
+  .faq__grid {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .faq__title {
+    margin-top: 0;
+  }
+
+  .faq__list {
+    order: 2;
+    padding-top: 2.4rem;
+  }
+
+  .faq__cta {
+    order: 3;
+    margin-top: 2.4rem;
+  }
+
+  .faq-item__question {
+    gap: 1.2rem;
+    height: auto;
+    min-height: 6.2rem;
+    padding: 1rem 0;
+    font-size: 1.5rem;
+  }
+
+  .faq-item__plus {
+    width: 1.4rem;
+    height: 1.4rem;
+    margin-right: 0;
+  }
+
+  .faq-item__plus::before,
+  .faq-item__plus::after {
+    top: .65rem;
+    width: 1.4rem;
+  }
+
+  .faq-item__answer {
+    padding: 0 0 2rem;
+    font-size: 1.4rem;
+    line-height: 1.55;
+  }
+
+  /* ---------- booking.css — Запись на приём ---------- */
+
+  .booking {
+    padding-bottom: 0;
+  }
+
+  .booking__grid {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .booking__right {
+    margin-top: 6.4rem;
+    margin-right: 0;
+  }
+
+  .booking__line {
+    margin-top: 0;
+  }
+
+  .booking__content {
+    padding-left: 0;
+  }
+
+  .booking__title {
+    margin: 0 0 2rem;
+  }
+
+  .booking__form {
+    display: block;
+    margin-top: 2.8rem;
+  }
+
+  .booking__form > * {
+    display: block;
+    margin-top: 2.2rem;
+  }
+
+  .booking__photo {
+    width: auto;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    margin-top: 0;
+  }
+
+  .booking__note {
+    margin-top: 1.8rem;
+  }
+
+  .booking__phone {
+    margin: 1rem 0 0;
+    font-size: 2.2rem;
+  }
+
+  /* ---------- map.css — Карта (SVG из assets/images/map.svg, встраивается js/components/map.js) ---------- */
+
+  .map {
+    height: 34rem;
+    margin-top: 5.6rem;
+    padding-top: 0;
+  }
+
+  /* ---------- contacts.css — Адрес и контакты ---------- */
+
+  .contacts {
+    padding: 6.4rem 0 0;
+  }
+
+  .contacts__grid {
+    grid-template-columns: 1fr;
+    row-gap: 4rem;
+  }
+
+  .contacts__group {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem 1.6rem;
+  }
+
+  .contacts__title {
+    margin-bottom: 0;
+  }
+
+  .contacts__value {
+    margin-top: .6rem;
+    font-size: 1.5rem;
+    line-height: 1.6;
+  }
+}

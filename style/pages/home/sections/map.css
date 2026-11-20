@@ -21,11 +21,3 @@
 .map__svg text {
   font-family: var(--font-base);
 }
-
-@media (max-width: 1099.98px) {
-  .map {
-    height: 34rem;
-    margin-top: 5.6rem;
-    padding-top: 0;
-  }
-}

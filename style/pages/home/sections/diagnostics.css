@@ -26,33 +26,6 @@
   margin-left: .1rem;
 }
 
-
 .diagnostics__list {
   margin-top: 17.8rem;
-}
-
-@media (max-width: 1099.98px) {
-  .diagnostics {
-    padding-bottom: 0;
-  }
-
-  .diagnostics__line {
-    margin-right: 0;
-  }
-
-  .diagnostics__grid {
-    display: block;
-  }
-
-  .diagnostics__title {
-    margin-top: 0;
-  }
-
-  .diagnostics__lead {
-    margin-top: 0;
-  }
-
-  .diagnostics__list {
-    margin-top: 2.4rem;
-  }
 }

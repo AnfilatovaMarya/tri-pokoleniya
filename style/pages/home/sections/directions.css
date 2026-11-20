@@ -43,23 +43,3 @@
   opacity: 1;
   transform: none;
 }
-
-@media (max-width: 1099.98px) {
-  .directions {
-    padding-bottom: 0;
-  }
-
-  .directions__title,
-  .directions__aside {
-    margin-top: 0;
-  }
-
-  .directions__tabs {
-    margin-top: 0;
-  }
-
-  .directions__list {
-    display: block;
-    margin-top: 0;
-  }
-}
