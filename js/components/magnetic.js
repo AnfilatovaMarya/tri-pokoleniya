@@ -1,6 +1,7 @@
 /* «Магнитные» кнопки: слегка тянутся за курсором (data-magnetic) */
 
-import { $$, isDesktop } from "../utils/dom.js";
+import { $$ } from "../utils/dom.js";
+import { isDesktop } from "../utils/media.js";
 
 export function initMagnetic() {
   $$("[data-magnetic]").forEach((el) => {

@@ -1,6 +1,7 @@
 /* Шапка: прячется при прокрутке вниз, возвращается при прокрутке вверх; полоса прогресса */
 
-import { $, onFrame } from "../utils/dom.js";
+import { $ } from "../utils/dom.js";
+import { onFrame } from "../utils/frame.js";
 
 export function initHeader() {
   const header = $("#header");

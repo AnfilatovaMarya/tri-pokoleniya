@@ -3,7 +3,8 @@
   когда проходит над широкими фото (элементы с data-hide-side-nav).
 */
 
-import { $, $$, onFrame } from "../utils/dom.js";
+import { $, $$ } from "../utils/dom.js";
+import { onFrame } from "../utils/frame.js";
 
 export function initSideNav() {
   const nav = $("[data-side-nav]");

@@ -1,5 +1,5 @@
 /*
-  Вкладки (направления: взрослое / детское отделение).
+  Вкладки (сейчас — направления: взрослое / детское отделение).
   Ссылки с data-tab-link="kids" в шапке тоже переключают вкладку.
 */
 
@@ -27,7 +27,8 @@ export function initTabs() {
       panels.forEach((panel) => {
         const active = panel.dataset.tabPanel === name;
         panel.hidden = !active;
-        const list = panel.querySelector(".directions__list");
+        // содержимое с data-tab-animate плавно появляется при каждом показе вкладки
+        const list = panel.querySelector("[data-tab-animate]");
         if (list) {
           list.classList.remove("is-shown");
           if (active) requestAnimationFrame(() => requestAnimationFrame(() => list.classList.add("is-shown")));
@@ -51,9 +52,9 @@ export function initTabs() {
       link.addEventListener("click", () => select(link.dataset.tabLink));
     });
 
-    // плавное появление строк при переключении
-    $$(".directions__list .list-row", root).forEach((row, i) => {
-      row.style.transitionDelay = `${(i % 15) * 30}ms`;
+    // задержка появления элементов по порядку (используется в CSS как var(--tab-delay))
+    $$("[data-tab-animate]", root).forEach((list) => {
+      [...list.children].forEach((item, i) => item.style.setProperty("--tab-delay", `${i * 30}ms`));
     });
 
     const current = tabs.find((t) => t.getAttribute("aria-selected") === "true") || tabs[0];

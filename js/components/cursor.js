@@ -5,7 +5,9 @@
   — над строками центров ([data-preview]) рядом показывается фото.
 */
 
-import { $, $$, isDesktop, onFrame } from "../utils/dom.js";
+import { $, $$ } from "../utils/dom.js";
+import { isDesktop } from "../utils/media.js";
+import { onFrame } from "../utils/frame.js";
 
 export function initCursor() {
   if (!window.matchMedia("(pointer: fine)").matches) return;

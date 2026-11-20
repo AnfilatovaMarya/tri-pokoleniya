@@ -5,7 +5,8 @@
   остальные получают data-slot="hidden" (стили для скрытых — в doctors.css при необходимости).
 */
 
-import { $, $$, isDesktop } from "../utils/dom.js";
+import { $, $$ } from "../utils/dom.js";
+import { isDesktop } from "../utils/media.js";
 
 export function initDoctorsSlider() {
   const slider = $("[data-doctors-slider]");

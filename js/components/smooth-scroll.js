@@ -1,6 +1,6 @@
 /* Плавная прокрутка к якорям с учётом фиксированной шапки */
 
-import { scrollToElement } from "../utils/dom.js";
+import { scrollToElement } from "../utils/scroll.js";
 
 export function initSmoothScroll() {
   document.addEventListener("click", (e) => {

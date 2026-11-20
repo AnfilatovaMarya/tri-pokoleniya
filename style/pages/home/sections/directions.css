@@ -37,6 +37,7 @@
   opacity: 0;
   transform: translateY(1.6rem);
   transition: opacity .5s var(--ease), transform .6s var(--ease);
+  transition-delay: var(--tab-delay, 0ms);
 }
 
 .js .directions__list.is-shown .list-row {

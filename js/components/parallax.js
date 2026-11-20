@@ -5,7 +5,9 @@
   data-parallax-zoom-out     — фото плавно отдаляется до полного кадра (широкий баннер)
 */
 
-import { $$, onFrame, reducedMotion } from "../utils/dom.js";
+import { $$ } from "../utils/dom.js";
+import { reducedMotion } from "../utils/media.js";
+import { onFrame } from "../utils/frame.js";
 
 const inView = (rect) => rect.bottom > 0 && rect.top < window.innerHeight;
 

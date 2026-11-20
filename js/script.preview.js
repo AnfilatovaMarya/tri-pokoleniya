@@ -81,34 +81,6 @@
   // js/utils/dom.js
   var $ = (selector, root = document) => root.querySelector(selector);
   var $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
-  var desktopQuery = window.matchMedia("(min-width: 1100px)");
-  var isDesktop = () => desktopQuery.matches;
-  var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  var frameCallbacks = /* @__PURE__ */ new Set();
-  var frameRunning = false;
-  function tick() {
-    frameCallbacks.forEach((cb) => cb());
-    requestAnimationFrame(tick);
-  }
-  function onFrame(callback) {
-    frameCallbacks.add(callback);
-    if (!frameRunning) {
-      frameRunning = true;
-      requestAnimationFrame(tick);
-    }
-    return () => frameCallbacks.delete(callback);
-  }
-  function headerOffset() {
-    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
-    return isDesktop() ? rem * 11 : 70;
-  }
-  function remToPx(value) {
-    return value * parseFloat(getComputedStyle(document.documentElement).fontSize);
-  }
-  function scrollToElement(target) {
-    const top = target.getBoundingClientRect().top + window.scrollY - headerOffset();
-    window.scrollTo({ top, behavior: reducedMotion.matches ? "auto" : "smooth" });
-  }
 
   // js/components/page-start.js
   function initPageStart({ onReady } = {}) {
@@ -145,6 +117,22 @@
       { rootMargin: "0px 0px -8% 0px", threshold: 0.01 }
     );
     targets.forEach((el) => observer.observe(el));
+  }
+
+  // js/utils/frame.js
+  var frameCallbacks = /* @__PURE__ */ new Set();
+  var frameRunning = false;
+  function tick() {
+    frameCallbacks.forEach((cb) => cb());
+    requestAnimationFrame(tick);
+  }
+  function onFrame(callback) {
+    frameCallbacks.add(callback);
+    if (!frameRunning) {
+      frameRunning = true;
+      requestAnimationFrame(tick);
+    }
+    return () => frameCallbacks.delete(callback);
   }
 
   // js/components/header.js
@@ -209,6 +197,14 @@
       });
       nav.classList.toggle("is-hidden", covered);
     });
+  }
+
+  // js/utils/media.js
+  var desktopQuery = window.matchMedia("(min-width: 1100px)");
+  var isDesktop = () => desktopQuery.matches;
+  var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  function remToPx(value) {
+    return value * parseFloat(getComputedStyle(document.documentElement).fontSize);
   }
 
   // js/components/cem-badge.js
@@ -282,7 +278,7 @@
         panels.forEach((panel) => {
           const active = panel.dataset.tabPanel === name;
           panel.hidden = !active;
-          const list = panel.querySelector(".directions__list");
+          const list = panel.querySelector("[data-tab-animate]");
           if (list) {
             list.classList.remove("is-shown");
             if (active) requestAnimationFrame(() => requestAnimationFrame(() => list.classList.add("is-shown")));
@@ -301,8 +297,8 @@
       $$("[data-tab-link]").forEach((link) => {
         link.addEventListener("click", () => select(link.dataset.tabLink));
       });
-      $$(".directions__list .list-row", root).forEach((row, i) => {
-        row.style.transitionDelay = `${i % 15 * 30}ms`;
+      $$("[data-tab-animate]", root).forEach((list) => {
+        [...list.children].forEach((item, i) => item.style.setProperty("--tab-delay", `${i * 30}ms`));
       });
       const current = tabs.find((t) => t.getAttribute("aria-selected") === "true") || tabs[0];
       const syncIndicator = () => moveIndicator(tabs.find((t) => t.getAttribute("aria-selected") === "true"));
@@ -661,6 +657,15 @@
         }, 800);
       });
     });
+  }
+
+  // js/utils/scroll.js
+  function headerOffset() {
+    return isDesktop() ? remToPx(11) : 70;
+  }
+  function scrollToElement(target) {
+    const top = target.getBoundingClientRect().top + window.scrollY - headerOffset();
+    window.scrollTo({ top, behavior: reducedMotion.matches ? "auto" : "smooth" });
   }
 
   // js/components/smooth-scroll.js

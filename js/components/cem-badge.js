@@ -1,6 +1,8 @@
 /* Знак «Резидент ЦЭМ»: после прокрутки закрепляется под шапкой (только синий квадрат) */
 
-import { $, isDesktop, onFrame, remToPx } from "../utils/dom.js";
+import { $ } from "../utils/dom.js";
+import { isDesktop, remToPx } from "../utils/media.js";
+import { onFrame } from "../utils/frame.js";
 
 export function initCemBadge() {
   const badge = $("[data-cem-badge]");
