@@ -12,7 +12,7 @@
   <meta property="og:site_name" content="Три поколения">
   <meta property="og:title" content="Три поколения — семейная клиника нового стандарта">
   <meta property="og:description" content="Заботимся о здоровье детей и взрослых — от профилактики до лечения.">
-  <meta property="og:image" content="assets/images/hero-poster-1600.webp">
+  <meta property="og:image" content="assets/images/home/hero-poster-1600.webp">
   <meta name="twitter:card" content="summary_large_image">
 
   <script type="application/ld+json">
@@ -35,9 +35,9 @@
   <!-- Класс .js включает анимации появления; без JS контент виден сразу -->
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
 
-  <link rel="preload" href="fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <link rel="preload" href="assets/fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" type="image/png" href="assets/images/common/favicon.png">
   <link rel="stylesheet" href="style/style.css">
   <script type="module" src="js/script.js"></script>
   <script>
@@ -56,9 +56,9 @@
 </head>
 
 <body>
-  <!-- SVG-спрайт иконок (копия style/icons/sprites/ui.svg).
+  <!-- SVG-спрайт иконок (копия assets/images/icons/ui.svg).
        Встроен в страницу, чтобы иконки работали и при открытии файла с диска.
-       В Битриксе: подключить в header.php, например file_get_contents(SITE_TEMPLATE_PATH . '/style/icons/sprites/ui.svg'). -->
+       В Битриксе: подключить в header.php, например file_get_contents(SITE_TEMPLATE_PATH . '/assets/images/icons/ui.svg'). -->
   <svg xmlns="http://www.w3.org/2000/svg" class="visually-hidden" aria-hidden="true" focusable="false">
     <symbol id="arrow-right" viewBox="0 0 26 16" fill="none" stroke="currentColor" stroke-width="1.2">
       <path d="M0 8h24.5M17.5 1l7 7-7 7"/>
@@ -164,7 +164,7 @@
   <!-- ===================== Шапка ===================== -->
   <header class="header" id="header" data-block="header">
     <a class="header__logo" href="/" aria-label="Три поколения — на главную">
-      <img src="assets/images/logo.png" alt="Три поколения — академическая клиника" width="404" height="76">
+      <img src="assets/images/common/logo.png" alt="Три поколения — академическая клиника" width="404" height="76">
     </a>
 
     <!-- Битрикс: bitrix:menu (тип «top») -->
@@ -251,7 +251,7 @@
 
           <div class="hero__body">
             <div class="hero__media" data-reveal="clip">
-              <video class="hero__video" data-hero-video src="assets/video/hero.mp4" poster="assets/images/hero-poster-1600.webp" autoplay muted loop playsinline preload="auto"></video>
+              <video class="hero__video" data-hero-video src="assets/videos/hero.mp4" poster="assets/images/home/hero-poster-1600.webp" autoplay muted loop playsinline preload="auto"></video>
               <button class="hero__sound" type="button" aria-label="Включить звук" data-sound-toggle>
                 <svg class="icon icon--sound-off"><use href="#sound-off"></use></svg>
                 <svg class="icon icon--sound-on"><use href="#sound-on"></use></svg>
@@ -282,7 +282,7 @@
               </div>
 
               <a class="hero__pick link-arrow" href="#doctors" data-reveal>
-                <img class="hero__pick-photo" src="assets/images/doctor-avatar-100.webp" alt="" width="50" height="50">
+                <img class="hero__pick-photo" src="assets/images/home/doctor-avatar-100.webp" alt="" width="50" height="50">
                 <span>Подобрать врача</span>
                 <svg class="icon icon--arrow"><use href="#arrow-right"></use></svg>
               </a>
@@ -310,7 +310,7 @@
                   <div class="gen-card__num">01</div>
                 </div>
                 <div class="gen-card__media">
-                  <video src="assets/video/gen-x.mp4" poster="assets/images/gen-x-poster-540.webp" muted loop playsinline preload="metadata"></video>
+                  <video src="assets/videos/gen-x.mp4" poster="assets/images/home/gen-x-poster-540.webp" muted loop playsinline preload="metadata"></video>
                   <span class="gen-card__tag">Поколение X</span>
                 </div>
                 <span class="dash"></span>
@@ -325,7 +325,7 @@
                   <div class="gen-card__num">02</div>
                 </div>
                 <div class="gen-card__media">
-                  <video src="assets/video/gen-y.mp4" poster="assets/images/gen-y-poster-540.webp" muted loop playsinline preload="metadata"></video>
+                  <video src="assets/videos/gen-y.mp4" poster="assets/images/home/gen-y-poster-540.webp" muted loop playsinline preload="metadata"></video>
                   <span class="gen-card__tag">Поколение Y</span>
                 </div>
                 <span class="dash"></span>
@@ -340,7 +340,7 @@
                   <div class="gen-card__num">03</div>
                 </div>
                 <div class="gen-card__media">
-                  <video src="assets/video/gen-z.mp4" poster="assets/images/gen-z-poster-540.webp" muted loop playsinline preload="metadata"></video>
+                  <video src="assets/videos/gen-z.mp4" poster="assets/images/home/gen-z-poster-540.webp" muted loop playsinline preload="metadata"></video>
                   <span class="gen-card__tag">Поколение Z</span>
                 </div>
                 <span class="dash"></span>
@@ -357,7 +357,7 @@
                   <div class="gen-card__num">04</div>
                 </div>
                 <div class="gen-card__media">
-                  <video src="assets/video/gen-alpha.mp4" poster="assets/images/gen-a-poster-540.webp" muted loop playsinline preload="metadata"></video>
+                  <video src="assets/videos/gen-alpha.mp4" poster="assets/images/home/gen-a-poster-540.webp" muted loop playsinline preload="metadata"></video>
                   <span class="gen-card__tag">Поколение Альфа</span>
                 </div>
                 <span class="dash"></span>
@@ -458,7 +458,7 @@
 
             <ul class="centers__list">
               <li data-reveal>
-                <a class="center-row" id="center-gynecology" href="#booking" data-direction="Акушерство и гинекология" data-preview="assets/images/doctor-sokolova-460.webp">
+                <a class="center-row" id="center-gynecology" href="#booking" data-direction="Акушерство и гинекология" data-preview="assets/images/home/doctor-sokolova-460.webp">
                   <svg class="center-row__icon icon"><use href="#icon-center-gynecology"></use></svg>
                   <span class="center-row__title">Гинекология</span>
                   <span class="center-row__text">Женское здоровье в любом возрасте: осмотры,<br class="only-desktop"> УЗИ, планирование и ведение беременности.</span>
@@ -466,7 +466,7 @@
                 </a>
               </li>
               <li data-reveal>
-                <a class="center-row" id="center-pediatrics" href="#booking" data-direction="Педиатрия" data-preview="assets/images/gen-a-poster-540.webp">
+                <a class="center-row" id="center-pediatrics" href="#booking" data-direction="Педиатрия" data-preview="assets/images/home/gen-a-poster-540.webp">
                   <svg class="center-row__icon icon"><use href="#icon-center-pediatrics"></use></svg>
                   <span class="center-row__title">Педиатрия</span>
                   <span class="center-row__text">Наблюдаем детей с рождения: осмотры, прививки,<br class="only-desktop"> лечение. Спокойно и без очередей.</span>
@@ -474,7 +474,7 @@
                 </a>
               </li>
               <li data-reveal>
-                <a class="center-row" id="center-ent" href="#booking" data-direction="Оториноларингология" data-preview="assets/images/booking-600.webp">
+                <a class="center-row" id="center-ent" href="#booking" data-direction="Оториноларингология" data-preview="assets/images/home/booking-600.webp">
                   <svg class="center-row__icon icon"><use href="#icon-center-ent"></use></svg>
                   <span class="center-row__title">Оторино-<br class="only-desktop">ларингология</span>
                   <span class="center-row__text">Ухо, горло, нос у детей и взрослых.<br class="only-desktop"> Бережные малоинвазивные методы.</span>
@@ -482,7 +482,7 @@
                 </a>
               </li>
               <li data-reveal>
-                <a class="center-row" id="center-surgery" href="#booking" data-direction="Хирургия" data-preview="assets/images/tour-1400.webp">
+                <a class="center-row" id="center-surgery" href="#booking" data-direction="Хирургия" data-preview="assets/images/home/tour-1400.webp">
                   <svg class="center-row__icon icon"><use href="#icon-center-surgery"></use></svg>
                   <span class="center-row__title">Хирургия<br class="only-desktop"> одного дня</span>
                   <span class="center-row__text">Плановые операции: утром операция, вечером<br class="only-desktop"> вы дома. Наблюдаем и после выписки.</span>
@@ -490,7 +490,7 @@
                 </a>
               </li>
               <li data-reveal>
-                <a class="center-row" id="center-endoscopy" href="#booking" data-direction="Гастроэнтерология" data-preview="assets/images/banner-1200.webp">
+                <a class="center-row" id="center-endoscopy" href="#booking" data-direction="Гастроэнтерология" data-preview="assets/images/home/banner-1200.webp">
                   <svg class="center-row__icon icon"><use href="#icon-center-endoscopy"></use></svg>
                   <span class="center-row__title">Эндоскопия</span>
                   <span class="center-row__text">Гастроскопия и колоноскопия — точно и без лишнего<br class="only-desktop"> дискомфорта, в медикаментозном сне.</span>
@@ -498,7 +498,7 @@
                 </a>
               </li>
               <li data-reveal>
-                <a class="center-row" id="center-pain" href="#booking" data-direction="Неврология" data-preview="assets/images/approach-400.webp">
+                <a class="center-row" id="center-pain" href="#booking" data-direction="Неврология" data-preview="assets/images/home/approach-400.webp">
                   <svg class="center-row__icon icon"><use href="#icon-center-pain"></use></svg>
                   <span class="center-row__title">Лечение боли</span>
                   <span class="center-row__text">Голова, спина, суставы. Находим причину боли,<br class="only-desktop"> а не просто глушим симптом.</span>
@@ -554,7 +554,7 @@
             <div class="doctors__track">
               <article class="doctor-card" data-slot="0">
                 <div class="doctor-card__photo">
-                  <img src="assets/images/doctor-morozov-900.webp" srcset="assets/images/doctor-morozov-460.webp 460w, assets/images/doctor-morozov-900.webp 900w" sizes="(min-width: 1100px) 25vw, 72vw" alt="Андрей Морозов" loading="lazy">
+                  <img src="assets/images/home/doctor-morozov-900.webp" srcset="assets/images/home/doctor-morozov-460.webp 460w, assets/images/home/doctor-morozov-900.webp 900w" sizes="(min-width: 1100px) 25vw, 72vw" alt="Андрей Морозов" loading="lazy">
                 </div>
                 <div class="doctor-card__meta">
                   <span class="dash"></span>
@@ -566,7 +566,7 @@
               </article>
               <article class="doctor-card" data-slot="1">
                 <div class="doctor-card__photo">
-                  <img src="assets/images/doctor-sokolova-460.webp" alt="Ирина Соколова" loading="lazy">
+                  <img src="assets/images/home/doctor-sokolova-460.webp" alt="Ирина Соколова" loading="lazy">
                 </div>
                 <div class="doctor-card__meta">
                   <span class="dash"></span>
@@ -578,7 +578,7 @@
               </article>
               <article class="doctor-card" data-slot="2">
                 <div class="doctor-card__photo">
-                  <img src="assets/images/doctor-orlov-460.webp" alt="Михаил Орлов" loading="lazy">
+                  <img src="assets/images/home/doctor-orlov-460.webp" alt="Михаил Орлов" loading="lazy">
                 </div>
                 <div class="doctor-card__meta">
                   <span class="dash"></span>
@@ -590,7 +590,7 @@
               </article>
               <article class="doctor-card" data-slot="3">
                 <div class="doctor-card__photo">
-                  <img src="assets/images/doctor-belova-460.webp" alt="Елена Белова" loading="lazy">
+                  <img src="assets/images/home/doctor-belova-460.webp" alt="Елена Белова" loading="lazy">
                 </div>
                 <div class="doctor-card__meta">
                   <span class="dash"></span>
@@ -616,7 +616,7 @@
         <div class="container">
           <div class="content">
             <div class="tour__media" data-reveal="clip" data-cursor-play data-modal-open="modal-video" role="button" tabindex="0" aria-label="Смотреть видеотур по клинике">
-              <img src="assets/images/tour-1600.webp" srcset="assets/images/tour-1400.webp 1400w, assets/images/tour-1600.webp 1600w" sizes="75vw" alt="Холл клиники «Три поколения»" loading="lazy" data-parallax-zoom>
+              <img src="assets/images/home/tour-1600.webp" srcset="assets/images/home/tour-1400.webp 1400w, assets/images/home/tour-1600.webp 1600w" sizes="75vw" alt="Холл клиники «Три поколения»" loading="lazy" data-parallax-zoom>
             </div>
             <div class="tour__caption">
               <button class="tour__play play-btn" type="button" aria-label="Смотреть видео" data-modal-open="modal-video" data-magnetic>
@@ -674,7 +674,7 @@
             <div class="approach__left">
               <p class="approach__text" data-reveal>Опираемся на опыт наших врачей и данные современных исследований. Учитываем, какое лечение вы уже проходили и как его переносили. Вместе решаем, каких изменений ждём и когда оценим результат. Например, если боль мешает спать, важно понять, стали ли вы реже просыпаться ночью.</p>
               <div class="approach__photo" data-reveal>
-                <img src="assets/images/approach-800.webp" srcset="assets/images/approach-400.webp 400w, assets/images/approach-800.webp 800w" sizes="(min-width: 1100px) 23vw, 90vw" alt="Мама с ребёнком в зоне ожидания клиники" loading="lazy" data-parallax="0.12">
+                <img src="assets/images/home/approach-800.webp" srcset="assets/images/home/approach-400.webp 400w, assets/images/home/approach-800.webp 800w" sizes="(min-width: 1100px) 23vw, 90vw" alt="Мама с ребёнком в зоне ожидания клиники" loading="lazy" data-parallax="0.12">
               </div>
             </div>
 
@@ -744,7 +744,7 @@
 
       <!-- ===================== Широкое фото ===================== -->
       <div class="section banner" data-block="banner" data-hide-side-nav>
-        <img class="banner__img" src="assets/images/banner-2700.webp" srcset="assets/images/banner-1200.webp 1200w, assets/images/banner-2700.webp 2700w" sizes="100vw" alt="Кабинет врача клиники «Три поколения»" loading="lazy" data-parallax-zoom-out>
+        <img class="banner__img" src="assets/images/home/banner-2700.webp" srcset="assets/images/home/banner-1200.webp 1200w, assets/images/home/banner-2700.webp 2700w" sizes="100vw" alt="Кабинет врача клиники «Три поколения»" loading="lazy" data-parallax-zoom-out>
       </div>
 
       <!-- ===================== Частые вопросы =====================
@@ -801,7 +801,7 @@
           <div class="booking__grid content">
             <div class="booking__left">
               <div class="booking__photo" data-reveal="clip">
-                <img src="assets/images/booking-600.webp" alt="Администратор клиники записывает пациентку на приём" loading="lazy">
+                <img src="assets/images/home/booking-600.webp" alt="Администратор клиники записывает пациентку на приём" loading="lazy">
               </div>
               <p class="booking__note note" data-reveal>
                 <svg class="icon"><use href="#info"></use></svg>
@@ -909,8 +909,8 @@
 
       <!-- ===================== Карта ===================== -->
       <div class="section map" id="map" data-block="map" data-hide-side-nav>
-        <div class="map__frame" data-inline-svg="assets/images/map.svg">
-          <img src="assets/images/map.svg" alt="Карта: ЦЭМ, Светлановский проспект, 34, Санкт-Петербург" loading="lazy">
+        <div class="map__frame" data-inline-svg="assets/images/home/map.svg">
+          <img src="assets/images/home/map.svg" alt="Карта: ЦЭМ, Светлановский проспект, 34, Санкт-Петербург" loading="lazy">
         </div>
       </div>
 
@@ -989,7 +989,7 @@
             <li><a class="footer__link" href="reviews.html">Отзывы</a></li>
           </ul>
         </nav>
-        <img class="footer__logo" src="assets/images/logo.png" alt="Три поколения" width="404" height="76" loading="lazy">
+        <img class="footer__logo" src="assets/images/common/logo.png" alt="Три поколения" width="404" height="76" loading="lazy">
       </div>
       <div class="footer__bottom">
         <div>© 2026 Три поколения. Семейная клиника нового стандарта.</div>
@@ -1048,7 +1048,7 @@
       <svg class="icon"><use href="#close"></use></svg>
     </button>
     <div class="modal__video">
-      <video data-src="assets/video/hero.mp4" playsinline loop controls preload="none"></video>
+      <video data-src="assets/videos/hero.mp4" playsinline loop controls preload="none"></video>
     </div>
     <div class="modal__caption">Видеотур по клинике «Три поколения»</div>
   </div>

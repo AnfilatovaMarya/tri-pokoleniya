@@ -61,7 +61,7 @@ python3 -m http.server 8080      # или: npx serve .
 - **Стили компонента и его мобильная версия лежат в одном файле** (блок `@media (max-width: 1099.98px)`).
 - **Без JS** страница остаётся рабочей: контент виден сразу (анимации включает класс `.js` на `<html>`),
   FAQ на `<details>`, ссылки — обычные якоря.
-- **Иконки** — из SVG-спрайта `style/icons/sprites/ui.svg`, который встроен в начало `<body>`:
+- **Иконки** — из SVG-спрайта `assets/images/icons/ui.svg`, который встроен в начало `<body>`:
   `<svg class="icon"><use href="#arrow-right"></use></svg>`, цвет — `currentColor`.
   В шаблоне Битрикса спрайт выводится в `header.php` из файла.
 - **Типограф** (`js/utils/typograph.js`) ставит неразрывные пробелы после коротких слов и перед тире —
@@ -78,7 +78,7 @@ python3 -m http.server 8080      # или: npx serve .
 - `footer.php` — от «footer.php шаблона Битрикс: начало» до конца (подвал, кнопка мессенджеров, модальные окна).
 
 Пути к файлам в шаблоне — через `SITE_TEMPLATE_PATH`. Спрайт иконок вывести в начале `<body>`:
-`<?= file_get_contents($_SERVER["DOCUMENT_ROOT"] . SITE_TEMPLATE_PATH . "/style/icons/sprites/ui.svg") ?>`.
+`<?= file_get_contents($_SERVER["DOCUMENT_ROOT"] . SITE_TEMPLATE_PATH . "/assets/images/icons/ui.svg") ?>`.
 
 Подключение стилей и скриптов:
 
