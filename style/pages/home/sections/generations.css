@@ -12,12 +12,13 @@
 
 .generations__list {
   display: grid;
-  /* X, Y, Z стоят на прежних местах (X — с col*2 + 1.5rem);
-     узкие колонки Baby Boom / Alpha прижаты к ним вплотную (--gen-minor-gap) */
+  /* ряд по центру области контента (той же, что у «Центров компетенций»);
+     узкие колонки Baby Boom / Alpha прижаты к X и Z вплотную (--gen-minor-gap) */
   grid-template-columns: var(--gen-minor) repeat(3, 27rem) var(--gen-minor);
+  justify-content: center;
   column-gap: 7.7rem;
   align-items: start;
-  margin: 9rem 0 0 calc(var(--col) * 2 + 1.5rem - var(--gen-minor) - 7.7rem);
+  margin: 9rem 0 0 calc(var(--col) * 2);
   --gen-minor: 6.4rem;
   --gen-minor-gap: 2.4rem;
 }
@@ -202,7 +203,7 @@
   line-height: 1;
   letter-spacing: .06em;
   white-space: nowrap;
-  color: var(--color-teal);
+  color: var(--color-ink);
 }
 
 .gen-card--minor:hover .gen-card__vname {
