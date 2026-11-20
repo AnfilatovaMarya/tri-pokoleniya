@@ -24,9 +24,9 @@
   margin-top: 8.1rem;
 }
 
-/* низ видео маленькой карточки — на одной линии с низом видео X и Z */
+/* маленькая карточка: верх — на линии Y, низ подписи — на линии низа видео X и Z */
 .generations__item--minor {
-  margin-top: 17.8rem;
+  margin-top: 8.1rem;
 }
 
 .gen-card {
@@ -157,7 +157,7 @@
   transform: translateX(.6rem);
 }
 
-/* Уменьшенная карточка (бэби-бумеры, Альфа) */
+/* Уменьшенная карточка (Baby Boom, Alpha): буква, номер и вертикальная подпись с возрастом */
 
 .gen-card--minor {
   min-height: 0;
@@ -183,28 +183,36 @@
   font-size: 1.2rem;
 }
 
-.gen-card--minor .gen-card__media {
-  height: 24rem;
+/* текст читается снизу вверх */
+.gen-card__vertical {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.2rem;
+  height: 33.2rem;
+  margin-top: .5rem;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
 }
 
-.gen-card--minor .gen-card__tag {
-  left: 1.2rem;
-  bottom: 1rem;
-  font-size: 1rem;
-  letter-spacing: .12em;
+.gen-card__vname {
+  font-size: 3.8rem;
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: color .6s;
 }
 
-.gen-card--minor .dash {
-  margin-top: 1.6rem;
-}
-
-.gen-card--minor .gen-card__title {
+.gen-card__vage {
   font-size: 1.4rem;
-  line-height: 1.9rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: .06em;
+  white-space: nowrap;
+  color: var(--color-teal);
 }
 
-.gen-card--minor .gen-card__text {
-  margin-top: 1rem;
-  font-size: 1.3rem;
-  line-height: 1.9rem;
+.gen-card--minor:hover .gen-card__vname {
+  color: var(--color-teal);
 }

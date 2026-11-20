@@ -301,7 +301,7 @@
           </div>
 
           <!-- X, Y, Z — основные поколения (крупные карточки, рядом с буквой — возраст);
-               бэби-бумеры и Альфа — второстепенные (gen-card--minor).
+               Baby Boom и Alpha — второстепенные (gen-card--minor): без фото, название и возраст вертикально.
                Крупность людей в видео: --zoom (увеличение), --focus (object-position),
                --origin (точка, к которой приближаем) — задаются у .gen-card__media -->
           <ul class="generations__list">
@@ -313,13 +313,10 @@
                   </div>
                   <div class="gen-card__num">01</div>
                 </div>
-                <div class="gen-card__media" style="--zoom: 1.7; --focus: 31% 50%; --origin: 50% 33%">
-                  <video src="assets/videos/hero.mp4" poster="assets/images/home/hero-poster-1600.webp" muted loop playsinline preload="metadata"></video>
-                  <span class="gen-card__tag">Бэби-бумеры</span>
+                <div class="gen-card__vertical">
+                  <h3 class="gen-card__vname" lang="en">Baby Boom</h3>
+                  <span class="gen-card__vage">62–80 лет</span>
                 </div>
-                <span class="dash"></span>
-                <h3 class="gen-card__title">Беречь здоровье и активность</h3>
-                <p class="gen-card__text">Наблюдаться у своих врачей и держать под контролем хронические состояния.</p>
               </article>
             </li>
             <li class="generations__item" data-reveal>
@@ -384,13 +381,10 @@
                   </div>
                   <div class="gen-card__num">05</div>
                 </div>
-                <div class="gen-card__media" style="--zoom: 1.8; --focus: 50% 50%; --origin: 22% 68%">
-                  <video src="assets/videos/gen-alpha.mp4" poster="assets/images/home/gen-a-poster-540.webp" muted loop playsinline preload="metadata"></video>
-                  <span class="gen-card__tag">Поколение Альфа</span>
+                <div class="gen-card__vertical">
+                  <h3 class="gen-card__vname" lang="en">Alpha</h3>
+                  <span class="gen-card__vage">0–13 лет</span>
                 </div>
-                <span class="dash"></span>
-                <h3 class="gen-card__title">Познакомиться с врачом</h3>
-                <p class="gen-card__text">Узнать, как пройдёт осмотр, и освоиться на приёме у педиатра.</p>
               </article>
             </li>
           </ul>

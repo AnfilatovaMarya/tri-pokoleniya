@@ -170,7 +170,23 @@
     line-height: 1.45;
   }
 
-  /* уменьшенные карточки на телефоне — та же сетка, буква и видео чуть меньше */
+  /* уменьшенные карточки на телефоне:
+     Baby Boom — полоса на всю ширину над X/Y (подпись горизонтально),
+     Alpha — рядом с Z, подпись вертикально на всю высоту карточки */
+  .generations__item--minor:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .generations__item--minor:last-child {
+    align-self: stretch;
+  }
+
+  .generations__item--minor:last-child .gen-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
   .gen-card--minor .gen-card__head {
     height: auto;
   }
@@ -190,9 +206,45 @@
     top: 1.4rem;
   }
 
-  .gen-card--minor .gen-card__media {
+  .gen-card__vertical {
+    flex: 1;
     height: auto;
-    aspect-ratio: 1 / 1;
+    min-height: 16rem;
+    margin-top: 1.2rem;
+  }
+
+  .gen-card__vname {
+    font-size: 3.2rem;
+  }
+
+  .gen-card__vage {
+    font-size: 1.2rem;
+  }
+
+  .generations__item--minor:first-child .gen-card__head {
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+
+  .generations__item--minor:first-child .gen-card {
+    display: flex;
+    align-items: center;
+    min-height: 0;
+    padding: .8rem 0 0 calc(clamp(4.8rem, 12vw, 9rem) * .9);
+  }
+
+  .generations__item--minor:first-child .gen-card__head {
+    width: 100%;
+  }
+
+  .generations__item--minor:first-child .gen-card__vertical {
+    flex: none;
+    align-items: baseline;
+    min-height: 0;
+    margin: 0 0 0 1.6rem;
+    writing-mode: horizontal-tb;
+    transform: none;
   }
 
   /* ---------- centers.css — «Центры компетенций» ---------- */

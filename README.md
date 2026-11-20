@@ -12,7 +12,7 @@ tri-pokoleniya/
 ├── services.html, news.html, reviews.html   временные страницы-заглушки разделов
 ├── assets/
 │   ├── fonts/                 Manrope Variable (woff2: кириллица, латиница, греческий)
-│   ├── videos/                hero.mp4, gen-x / gen-y / gen-z / gen-alpha.mp4
+│   ├── videos/                hero.mp4, gen-x / gen-y / gen-z.mp4
 │   └── images/
 │       ├── common/            logo.png, favicon.png — общие для всех страниц
 │       ├── home/              фото главной в WebP (несколько размеров для srcset), map.svg
@@ -114,7 +114,7 @@ Asset::getInstance()->addString('<script type="module" src="' . SITE_TEMPLATE_PA
 | header             | `bitrix:menu` (top), телефон — включаемая область | ссылки «Взрослым/Детям» с `data-tab-link` переключают вкладки |
 | mobile-menu        | `bitrix:menu` (mobile)                            | |
 | hero               | включаемые области / свойства страницы           | видео и постер — файлы |
-| generations        | `bitrix:news.list` или статичный блок             | буква, возраст (X/Y/Z), номер, видео, постер, заголовок, текст; бэби-бумеры и Альфа — `generations__item--minor` + `gen-card--minor`; кадрирование видео — `--zoom`, `--focus`, `--origin` у `.gen-card__media` |
+| generations        | `bitrix:news.list` или статичный блок             | буква, возраст (X/Y/Z), номер, видео, постер, заголовок, текст; Baby Boom и Alpha — `generations__item--minor` + `gen-card--minor` (без видео: буква, номер, вертикальная подпись с возрастом); кадрирование видео — `--zoom`, `--focus`, `--origin` у `.gen-card__media` |
 | tour               | включаемая область                                | изометрическая схема 4 этажа ЦЭМ (inline SVG, условная), легенда зон: `data-floor-target` ↔ `data-floor-zone` |
 | directions         | `bitrix:news.list`, инфоблок «Направления»        | два раздела: взрослое / детское; `data-direction` = название |
 | centers            | `bitrix:news.list`, инфоблок «Центры компетенций» | название, анонс, иконка (id символа спрайта), фото превью (`data-preview`) |
@@ -148,8 +148,6 @@ Asset::getInstance()->addString('<script type="module" src="' . SITE_TEMPLATE_PA
 - Схема этажа в блоке «3D-тур» условная — заменить на реальную планировку 4 этажа ЦЭМ.
   Исходник — скрипт генерации изометрии (`tools/floor_svg.py`: `python3 tools/floor_svg.py > floor.svg`) или любой SVG
   с теми же классами `fp-*` и атрибутами `data-floor-zone`.
-- Для карточки бэби-бумеров сейчас используется фрагмент `hero.mp4` (приближен к старшей героине) —
-  заменить на отдельный ролик `gen-boomers.mp4` и постер.
 - Ссылки мессенджеров (Messenger, Telegram, ВКонтакте), политики обработки данных, лицензий — на реальные.
 - Страницы `services.html`, `news.html`, `reviews.html` — заглушки, заменить разделами сайта.
 - Поиск в шапке (`data-search`) — подключить `bitrix:search.title` или убрать кнопку.
