@@ -26,11 +26,22 @@
 
 .directions__list {
   display: grid;
-  grid-template-columns: 44.5rem 45rem 37.5rem;
+  /* ширина колонки — по самому длинному названию + отступ до стрелки;
+     минимум общий для обеих вкладок, чтобы колонки не смещались при переключении.
+     Если из админки придёт название длиннее — колонка расширится сама */
+  grid-template-columns:
+    minmax(32.5rem, max-content)
+    minmax(31.5rem, max-content)
+    minmax(33.5rem, max-content);
   grid-template-rows: repeat(5, 3rem);
   grid-auto-flow: column;
+  column-gap: 9rem;
   row-gap: 2.3rem;
   margin-top: 5rem;
+}
+
+.directions__list .list-row__text {
+  margin-right: 3.2rem;
 }
 
 .js .directions__list .list-row {

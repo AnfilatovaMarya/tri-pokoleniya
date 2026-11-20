@@ -184,6 +184,10 @@
     margin-top: 0;
   }
 
+  .directions__list .list-row__text {
+    margin-right: 1.6rem;
+  }
+
   /* ---------- centers.css — «Центры компетенций» ---------- */
 
   .centers {
