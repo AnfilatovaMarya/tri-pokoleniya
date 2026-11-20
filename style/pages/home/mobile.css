@@ -590,7 +590,7 @@
     font-size: 2.2rem;
   }
 
-  /* ---------- map.css — Карта (SVG из assets/images/map.svg, встраивается js/components/map.js) ---------- */
+  /* ---------- map.css — Карта (SVG из assets/images/home/map.svg, встраивается js/components/inline-svg.js) ---------- */
 
   .map {
     height: 34rem;

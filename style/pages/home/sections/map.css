@@ -1,4 +1,4 @@
-/* Карта (SVG из assets/images/map.svg, встраивается js/components/map.js) */
+/* Карта (SVG из assets/images/home/map.svg, встраивается js/components/inline-svg.js) */
 
 .map {
   position: relative;

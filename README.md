@@ -11,22 +11,32 @@ tri-pokoleniya/
 ├── index.html                 главная (с пометками, где header.php / footer.php и какие компоненты)
 ├── services.html, news.html, reviews.html   временные страницы-заглушки разделов
 ├── assets/
-│   ├── images/                фото в WebP (несколько размеров для srcset), logo.png, favicon.png, map.svg
-│   └── video/                 hero.mp4, gen-x / gen-y / gen-z / gen-alpha.mp4
-├── fonts/                     Manrope Variable (woff2: кириллица, латиница, греческий)
+│   ├── fonts/                 Manrope Variable (woff2: кириллица, латиница, греческий)
+│   ├── videos/                hero.mp4, gen-x / gen-y / gen-z / gen-alpha.mp4
+│   └── images/
+│       ├── common/            logo.png, favicon.png — общие для всех страниц
+│       ├── home/              фото главной в WebP (несколько размеров для srcset), map.svg
+│       └── icons/ui.svg       SVG-спрайт всех иконок
 ├── style/
-│   ├── style.css              точка входа: только @import в нужном порядке
+│   ├── style.css              точка входа главной: common.css + pages/home/home.css
+│   ├── stub.css               точка входа страниц-заглушек: common.css + pages/stub/stub.css
+│   ├── common.css             общее для всех страниц: base, fonts, components, utilities
 │   ├── base/                  variables, reset, typography, layout, animations, utilities
 │   ├── fonts/fonts.css        @font-face
-│   ├── components/            переиспользуемые блоки: кнопки, шапка, меню, форма, модалки…
-│   ├── pages/home/            секции главной: hero, generations, directions, centers…
-│   └── icons/sprites/ui.svg   SVG-спрайт всех иконок
+│   ├── components/            переиспользуемые блоки: кнопки, шапка, меню, list-row, вкладки, форма, модалки…
+│   └── pages/
+│       ├── home/
+│       │   ├── home.css       подключает секции по порядку и mobile.css
+│       │   ├── sections/      секции главной: hero, generations, directions, centers… (общие + десктоп)
+│       │   └── mobile.css     раскладка <1100px (телефоны и планшеты) для всех секций главной
+│       └── stub/stub.css      страницы-заглушки
 ├── package.json               одна команда: сборка js/script.preview.js для просмотра с диска
 └── js/
     ├── script.js              точка входа (ES-модуль): импортирует и запускает initX()
     ├── script.preview.js      та же логика одним файлом — только для открытия с диска (генерируется)
     ├── components/            по файлу на компонент
-    ├── utils/                 dom, viewport, typograph, phone-mask
+    ├── utils/                 dom ($, $$), media (брейкпоинт, reduced motion), frame (общий rAF),
+    │                          scroll (отступ шапки, плавная прокрутка), viewport, typograph, phone-mask
     └── validate/              form-validation.js
 ```
 
@@ -58,7 +68,10 @@ python3 -m http.server 8080      # или: npx serve .
   (см. `style/base/variables.css`). На планшете и телефоне (<1100px) `1rem = 10px`, своя раскладка.
 - **Сетка.** Поля 80px (`--gutter`), шаг колонки 149px (`--col`). Основной контент начинается
   с 3-й линии — класс `.content`.
-- **Стили компонента и его мобильная версия лежат в одном файле** (блок `@media (max-width: 1099.98px)`).
+- **Адаптив.** Общие компоненты (`style/components/`) держат мобильную версию в своём файле
+  (блок `@media (max-width: 1099.98px)`). Секции главной: общие и десктопные правила — в `sections/`,
+  раскладка <1100px — в `pages/home/mobile.css`, сгруппирована по секциям в том же порядке.
+  Отдельного `tablet.css` нет: планшеты 768–1099px используют мобильную раскладку, как в макете.
 - **Без JS** страница остаётся рабочей: контент виден сразу (анимации включает класс `.js` на `<html>`),
   FAQ на `<details>`, ссылки — обычные якоря.
 - **Иконки** — из SVG-спрайта `assets/images/icons/ui.svg`, который встроен в начало `<body>`:
@@ -71,7 +84,7 @@ python3 -m http.server 8080      # или: npx serve .
 
 ### Шаблон сайта
 
-Рекомендуемое размещение: `/local/templates/tri_pokoleniya/`. Папки `assets/`, `fonts/`, `style/`, `js/`
+Рекомендуемое размещение: `/local/templates/tri_pokoleniya/`. Папки `assets/`, `style/`, `js/`
 копируются в шаблон как есть. В `index.html` комментариями отмечены границы:
 
 - `header.php` — от `<!DOCTYPE>` до комментария «header.php: конец» (шапка, мобильное меню, боковая навигация);
@@ -88,8 +101,10 @@ Asset::getInstance()->addCss(SITE_TEMPLATE_PATH . '/style/style.css');
 Asset::getInstance()->addString('<script type="module" src="' . SITE_TEMPLATE_PATH . '/js/script.js"></script>');
 ```
 
-`style.css` собирает файлы через `@import`. Если включено объединение CSS в Битриксе,
-можно вместо него подключить файлы по одному через `addCss` в том же порядке.
+`style.css` собирает файлы через `@import`. Для внутренних страниц подключается общий
+`style/common.css` плюс файл стилей страницы (пример — `style/stub.css`); `style.css` главной
+на внутренние страницы не подключается. Если включено объединение CSS в Битриксе,
+можно вместо точки входа подключить файлы по одному через `addCss` в том же порядке, что в `@import`.
 
 ### Компоненты и инфоблоки
 
@@ -120,7 +135,8 @@ Asset::getInstance()->addString('<script type="module" src="' . SITE_TEMPLATE_PA
 ### Как добавить новый блок
 
 1. Разметка в `index.html` (или в шаблоне компонента) с классами по БЭМ и `data-block="имя"`.
-2. Стили — новый файл в `style/pages/home/` или `style/components/`, подключить в `style/style.css`.
+2. Стили — новый файл в `style/pages/home/sections/` (подключить в `home.css`, мобильные правила — в `mobile.css`)
+   или в `style/components/` (подключить в `style/common.css`).
 3. Поведение (если нужно) — модуль в `js/components/` с функцией `initИмя()`, импорт и вызов в `js/script.js`.
    Модуль должен ничего не делать, если его разметки нет на странице.
 
