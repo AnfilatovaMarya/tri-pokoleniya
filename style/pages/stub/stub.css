@@ -1,0 +1,36 @@
+/* Временные страницы-заглушки разделов (услуги, новости, отзывы). Заменяются разделами в Битриксе. */
+
+.stub-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-h);
+  padding: 0 var(--gutter);
+  border-bottom: 1px solid #ddd;
+}
+
+.stub-header img {
+  width: 20rem;
+}
+
+.stub {
+  min-height: 70vh;
+  padding: 14rem var(--gutter) 10rem;
+}
+
+.stub__label {
+  color: var(--color-teal);
+}
+
+.stub__title {
+  margin: 1.8rem 0 2.8rem;
+}
+
+.stub__text {
+  max-width: 64rem;
+  color: #444;
+}
+
+.stub .btn {
+  margin-top: 4rem;
+}

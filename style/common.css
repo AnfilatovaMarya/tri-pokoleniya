@@ -1,0 +1,35 @@
+/*
+  Общие стили сайта: база, шрифты, компоненты, утилиты.
+  Подключаются на всех страницах через точку входа страницы
+  (style.css — главная, stub.css — страницы-заглушки).
+  Порядок подключения = порядок каскада, не менять.
+*/
+
+/* base */
+@import url("./base/variables.css");
+@import url("./fonts/fonts.css");
+@import url("./base/reset.css");
+@import url("./base/typography.css");
+@import url("./base/layout.css");
+@import url("./base/animations.css");
+
+/* components */
+@import url("./components/button.css");
+@import url("./components/links.css");
+@import url("./components/header.css");
+@import url("./components/mobile-menu.css");
+@import url("./components/side-nav.css");
+@import url("./components/section-head.css");
+@import url("./components/list-row.css");
+@import url("./components/tabs.css");
+@import url("./components/note.css");
+@import url("./components/cem-badge.css");
+@import url("./components/form.css");
+@import url("./components/modal.css");
+@import url("./components/toast.css");
+@import url("./components/messenger.css");
+@import url("./components/cursor.css");
+@import url("./components/footer.css");
+
+/* utilities (последними, чтобы перекрывать) */
+@import url("./base/utilities.css");
