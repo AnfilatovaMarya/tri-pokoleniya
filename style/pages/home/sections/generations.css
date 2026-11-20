@@ -12,21 +12,33 @@
 
 .generations__list {
   display: grid;
-  /* ряд начинается сразу за колонкой боковой навигации и доходит до правого поля */
+  /* X, Y, Z стоят на прежних местах (X — с col*2 + 1.5rem);
+     узкие колонки Baby Boom / Alpha прижаты к ним вплотную (--gen-minor-gap) */
   grid-template-columns: var(--gen-minor) repeat(3, 27rem) var(--gen-minor);
-  column-gap: 7.6rem;
+  column-gap: 7.7rem;
   align-items: start;
-  margin: 9rem 0 0 calc(var(--col) + 1.5rem);
-  --gen-minor: 18rem;
+  margin: 9rem 0 0 calc(var(--col) * 2 + 1.5rem - var(--gen-minor) - 7.7rem);
+  --gen-minor: 6.4rem;
+  --gen-minor-gap: 2.4rem;
 }
 
 .generations__item--offset {
   margin-top: 8.1rem;
 }
 
-/* маленькая карточка: верх — на линии Y, низ подписи — на линии низа видео X и Z */
+/* маленькая колонка: верх — на линии Y, низ подписи — на линии низа видео X и Z */
 .generations__item--minor {
   margin-top: 8.1rem;
+}
+
+.generations__item--minor:first-child {
+  justify-self: end;
+  margin-right: calc(var(--gen-minor-gap) - 7.7rem);
+}
+
+.generations__item--minor:last-child {
+  justify-self: start;
+  margin-left: calc(var(--gen-minor-gap) - 7.7rem);
 }
 
 .gen-card {
@@ -157,39 +169,19 @@
   transform: translateX(.6rem);
 }
 
-/* Уменьшенная карточка (Baby Boom, Alpha): буква, номер и вертикальная подпись с возрастом */
+/* Уменьшенная карточка (Baby Boom, Alpha): только название и возраст, вертикально */
 
 .gen-card--minor {
   min-height: 0;
+  border-top: 0;
 }
 
-.gen-card--minor .gen-card__head {
-  height: 9.5rem;
-}
-
-.gen-card--minor .gen-card__letter {
-  font-size: 9.5rem;
-  line-height: 9.3rem;
-}
-
-.gen-card--minor .gen-card__letter .icon {
-  width: 8.6rem;
-  height: 6.1rem;
-  margin-top: 2.4rem;
-}
-
-.gen-card--minor .gen-card__num {
-  top: 1.6rem;
-  font-size: 1.2rem;
-}
-
-/* текст читается снизу вверх */
+/* текст читается снизу вверх; низ — на линии низа видео X и Z */
 .gen-card__vertical {
   display: flex;
   align-items: flex-start;
   gap: 1.2rem;
-  height: 33.2rem;
-  margin-top: .5rem;
+  height: 43.2rem;
   writing-mode: vertical-rl;
   transform: rotate(180deg);
 }
