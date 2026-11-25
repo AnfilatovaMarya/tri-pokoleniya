@@ -9,7 +9,7 @@
 ```
 tri-pokoleniya/
 ├── index.html                 главная (с пометками, где header.php / footer.php и какие компоненты)
-├── services.html, news.html, reviews.html   временные страницы-заглушки разделов
+├── services.html, news.html, reviews.html, gallery.html   временные страницы-заглушки разделов
 ├── assets/
 │   ├── fonts/                 Manrope Variable (woff2: кириллица, латиница, греческий)
 │   ├── videos/                hero.mp4, gen-x / gen-y / gen-z.mp4
@@ -30,7 +30,6 @@ tri-pokoleniya/
 │       │   ├── sections/      секции главной: hero, generations, centers, directions, tour… (общие + десктоп)
 │       │   └── mobile.css     раскладка <1100px (телефоны и планшеты) для всех секций главной
 │       └── stub/stub.css      страницы-заглушки
-├── tools/floor_svg.py         генератор изометрической схемы этажа (Python 3, без зависимостей)
 ├── package.json               одна команда: сборка js/script.preview.js для просмотра с диска
 └── js/
     ├── script.js              точка входа (ES-модуль): импортирует и запускает initX()
@@ -115,7 +114,7 @@ Asset::getInstance()->addString('<script type="module" src="' . SITE_TEMPLATE_PA
 | mobile-menu        | `bitrix:menu` (mobile)                            | |
 | hero               | включаемые области / свойства страницы           | видео и постер — файлы |
 | generations        | `bitrix:news.list` или статичный блок             | буква, возраст (X/Y/Z), номер, видео, постер, заголовок, текст; Baby Boom и Alpha — `generations__item--minor` + `gen-card--minor` (только название и возраст вертикально; Baby Boom — у левой линии контента, Alpha — у правой); кадрирование видео — `--zoom`, `--focus`, `--origin` у `.gen-card__media` |
-| tour               | включаемая область                                | изометрическая схема 4 этажа ЦЭМ (inline SVG, условная), легенда зон: `data-floor-target` ↔ `data-floor-zone` |
+| tour               | включаемая область                                | «Посмотрите клинику изнутри»: интерактивный осмотр широкого рендера (WebGL, `js/components/interior-tour.js`), метки `data-tour-pin` с `data-u`/`data-v`, кнопка «Галерея интерьера» |
 | directions         | `bitrix:news.list`, инфоблок «Направления»        | два раздела: взрослое / детское; `data-direction` = название |
 | centers            | `bitrix:news.list`, инфоблок «Центры компетенций» | название, анонс, иконка (id символа спрайта), фото превью (`data-preview`) |
 | stats              | включаемая область                                | `data-count` — число для анимации |
@@ -145,9 +144,8 @@ Asset::getInstance()->addString('<script type="module" src="' . SITE_TEMPLATE_PA
 
 - Подключить отправку формы записи.
 - Заменить демонстрационный контент: имена и фото врачей, списки направлений.
-- Схема этажа в блоке «3D-тур» условная — заменить на реальную планировку 4 этажа ЦЭМ.
-  Исходник — скрипт генерации изометрии (`tools/floor_svg.py`: `python3 tools/floor_svg.py > floor.svg`) или любой SVG
-  с теми же классами `fp-*` и атрибутами `data-floor-zone`.
+- Блок «Посмотрите клинику изнутри» показывает ИИ-рендер ресепшена — заменить на реальное фото или 360-панораму
+  (`assets/images/home/tour-reception-*.webp`, угол обзора кадра — `data-fov`). Страница `gallery.html` — заглушка.
 - Ссылки мессенджеров (Messenger, Telegram, ВКонтакте), политики обработки данных, лицензий — на реальные.
 - Страницы `services.html`, `news.html`, `reviews.html` — заглушки, заменить разделами сайта.
 - Поиск в шапке (`data-search`) — подключить `bitrix:search.title` или убрать кнопку.

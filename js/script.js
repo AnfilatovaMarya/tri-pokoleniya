@@ -29,7 +29,7 @@ import { initMagnetic } from "./components/magnetic.js";
 import { initSmoothScroll } from "./components/smooth-scroll.js";
 import { initContrast } from "./components/contrast.js";
 import { initInlineSvg } from "./components/inline-svg.js";
-import { initFloorPlan } from "./components/floor-plan.js";
+import { initInteriorTour } from "./components/interior-tour.js";
 import { initOpticalAlign } from "./components/optical-align.js";
 
 function initApp() {
@@ -55,7 +55,7 @@ function initApp() {
   initSmoothScroll();
   initContrast();
   initInlineSvg();
-  initFloorPlan();
+  initInteriorTour();
   initOpticalAlign();
 
   // Последним: анимации первого экрана и появление блоков при прокрутке

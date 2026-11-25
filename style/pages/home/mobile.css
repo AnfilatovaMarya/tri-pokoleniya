@@ -399,7 +399,7 @@
     font-size: 1.1rem;
   }
 
-  /* ---------- tour.css — 3D-тур по этажу ---------- */
+  /* ---------- tour.css — Посмотрите клинику изнутри ---------- */
 
   .tour {
     padding: 4rem 0 0;
@@ -409,65 +409,39 @@
     margin-top: 1.6rem;
   }
 
-  .tour__body {
-    display: flex;
-    flex-direction: column-reverse;
-    min-width: 0;
+  .tour__gallery {
     margin-top: 2.4rem;
   }
 
-  /* на телефоне схема крупнее экрана — листается вбок, стартует с клиники */
-  .tour__map {
-    width: calc(100% + 4rem);
-    min-width: 0;
-    margin: 0 -2rem;
-    overflow-x: auto;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
+  .tour__viewer {
+    height: 44rem;
+    margin: 2.4rem -2rem 0;
   }
 
-  .tour__map::-webkit-scrollbar {
+  .tour__caption {
+    left: 1.2rem;
+    bottom: 1.2rem;
+    padding: .8rem 1.2rem;
+    font-size: 1.3rem;
+  }
+
+  .tour__controls {
+    right: 1.2rem;
+    bottom: 1.2rem;
+  }
+
+  .tour__ctrl[data-tour-zoom] {
     display: none;
   }
 
-  .floor-plan {
-    width: 76rem;
-    padding: 0 2rem;
-    transform: none;
-  }
-
   .tour__hint {
-    position: sticky;
-    left: 2rem;
-    margin: .8rem 2rem 0;
+    top: 1.2rem;
+    bottom: auto;
     font-size: 1.2rem;
   }
 
-  .tour__legend {
-    width: 100%;
-    padding: 2.4rem 0 0;
-  }
-
-  .tour__zones {
-    margin-top: 2rem;
-  }
-
-  .tour-zone {
-    grid-template-columns: 3.8rem 1fr;
-    padding: 1.6rem 0;
-  }
-
-  .tour-zone__name {
-    font-size: 1.3rem;
-  }
-
-  .tour-zone__text {
-    font-size: 1.3rem;
-    line-height: 1.9rem;
-  }
-
-  .tour__route {
-    margin-top: 2.4rem;
+  .tour-pin__card {
+    width: 22rem;
   }
 
   /* ---------- diagnostics.css — Диагностика ---------- */

@@ -60,6 +60,12 @@
        Встроен в страницу, чтобы иконки работали и при открытии файла с диска.
        В Битриксе: подключить в header.php, например file_get_contents(SITE_TEMPLATE_PATH . '/assets/images/icons/ui.svg'). -->
   <svg xmlns="http://www.w3.org/2000/svg" class="visually-hidden" aria-hidden="true" focusable="false">
+    <symbol id="expand" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 8V3h5M12 3h5v5M17 12v5h-5M8 17H3v-5"/>
+    </symbol>
+    <symbol id="drag" viewBox="0 0 28 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M1 8h26M6 3L1 8l5 5M22 3l5 5-5 5"/>
+    </symbol>
     <symbol id="arrow-right" viewBox="0 0 26 16" fill="none" stroke="currentColor" stroke-width="1.2">
       <path d="M0 8h24.5M17.5 1l7 7-7 7"/>
     </symbol>
@@ -225,7 +231,7 @@
         <a class="side-nav__link" href="#centers">Центры компетенций</a>
         <a class="side-nav__link" href="#directions">Направления</a>
         <a class="side-nav__link" href="#doctors">Врачи</a>
-        <a class="side-nav__link" href="#tour">3D-тур</a>
+        <a class="side-nav__link" href="#tour">Клиника изнутри</a>
         <a class="side-nav__link" href="#diagnostics">Диагностика</a>
         <a class="side-nav__link" href="#approach">Как мы лечим</a>
         <a class="side-nav__link" href="#symptoms">Симптомы</a>
@@ -622,72 +628,80 @@
         </div>
       </section>
 
-      <!-- ===================== 3D-тур по этажу =====================
-           Изометрическая схема 4 этажа ЦЭМ (условная планировка — заменить на реальную).
-           Схема сгенерирована скриптом и встроена в HTML, чтобы работали подсветка зон и шрифт сайта.
-           Зоны: data-floor-zone в SVG ↔ data-floor-target у кнопок легенды (js/components/floor-plan.js).
-           Битрикс: включаемая область. -->
+      <!-- ===================== Клиника изнутри (интерактивный осмотр интерьера) =====================
+           Широкий рендер ресепшена: посетитель «осматривается», перетаскивая изображение,
+           и открывает метки (data-tour-pin, координаты data-u / data-v — доли ширины и высоты кадра).
+           data-fov — горизонтальный угол обзора исходного кадра в градусах.
+           js/components/interior-tour.js (WebGL); без WebGL или с диска — просто фото.
+           Битрикс: включаемая область; позже — компонент с несколькими точками (ресепшен, кабинет, детская зона…). -->
       <section class="section tour" id="tour" data-block="tour">
         <div class="container">
           <div class="content">
             <div class="section-head">
               <div class="section-head__line section-line" data-reveal="line"></div>
               <h2 class="section-head__title tour__title title" data-split data-optical>
-                <span class="split-line"><span>3D-тур</span></span>
-                <span class="split-line"><span>по этажу</span></span>
+                <span class="split-line"><span>Посмотрите</span></span>
+                <span class="split-line"><span>клинику изнутри</span></span>
               </h2>
               <div class="section-head__aside tour__aside" data-reveal>
-                <p class="tour__lead text-lead">Клиника «Три поколения» — на 4 этаже Центра экспертной медицины. Рядом кафе и зоны отдыха: удобно, если пришли всей семьёй.</p>
+                <p class="tour__lead text-lead">Светлые кабинеты, удобная зона ожидания, кофе и вода для пациентов. Потяните изображение, чтобы осмотреться, и нажмите на метки — расскажем, что где.</p>
+                <a class="tour__gallery btn" href="gallery.html">Галерея интерьера</a>
               </div>
             </div>
 
-            <div class="tour__body" data-floor-plan>
-              <div class="tour__legend" data-reveal>
-                <div class="tour__floors" aria-label="4 этаж">
-                  <span class="tour__floors-label label">Этаж</span>
-                  <ol class="tour__floors-list" aria-hidden="true">
-                    <li>5</li><li class="is-current">4</li><li>3</li><li>2</li><li>1</li>
-                  </ol>
-                </div>
-                <ul class="tour__zones">
-                <li>
-                  <button class="tour-zone is-active" type="button" data-floor-target="clinic" aria-pressed="true">
-                    <span class="tour-zone__num">01</span>
-                    <span class="tour-zone__name">Клиника «Три поколения»</span>
-                    <span class="tour-zone__text">Приём взрослых и детей, ресепшен у входа</span>
-                  </button>
-                </li>
-                <li>
-                  <button class="tour-zone" type="button" data-floor-target="cafe" aria-pressed="false">
-                    <span class="tour-zone__num">02</span>
-                    <span class="tour-zone__name">Кафе</span>
-                    <span class="tour-zone__text">Кофе и перекус до или после приёма</span>
-                  </button>
-                </li>
-                <li>
-                  <button class="tour-zone" type="button" data-floor-target="lounge" aria-pressed="false">
-                    <span class="tour-zone__num">03</span>
-                    <span class="tour-zone__name">Зона отдыха</span>
-                    <span class="tour-zone__text">Диваны и тишина, пока ждёте приёма</span>
-                  </button>
-                </li>
-                <li>
-                  <button class="tour-zone" type="button" data-floor-target="kids" aria-pressed="false">
-                    <span class="tour-zone__num">04</span>
-                    <span class="tour-zone__name">Детская зона</span>
-                    <span class="tour-zone__text">Игровая для детей в двух шагах от клиники</span>
-                  </button>
-                </li>
-                </ul>
-                <a class="tour__route btn btn--sm" href="#map">Как добраться</a>
+            <div class="tour__viewer" data-interior-tour data-fov="100" data-reveal="fade">
+              <img class="tour__img" src="assets/images/home/tour-reception-2576.webp" srcset="assets/images/home/tour-reception-1600.webp 1600w, assets/images/home/tour-reception-2576.webp 2576w" sizes="(min-width: 1100px) 75vw, 100vw" alt="Ресепшен и зона ожидания клиники «Три поколения»" loading="lazy">
+              <canvas class="tour__canvas" aria-hidden="true"></canvas>
+              <div class="tour__pins">
+                  <div class="tour-pin" data-tour-pin data-u="0.16" data-v="0.62">
+                    <button class="tour-pin__dot" type="button" aria-expanded="false">01</button>
+                    <span class="tour-pin__label">Ресепшен</span>
+                    <div class="tour-pin__card">
+                      <b class="tour-pin__title">Ресепшен</b>
+                      <p>Администраторы встретят, оформят карту и подскажут, к какому врачу идти.</p>
+                      <a class="tour-pin__link" href="#booking">Записаться на приём</a>
+                    </div>
+                  </div>
+                  <div class="tour-pin" data-tour-pin data-u="0.405" data-v="0.62">
+                    <button class="tour-pin__dot" type="button" aria-expanded="false">02</button>
+                    <span class="tour-pin__label">Зона ожидания</span>
+                    <div class="tour-pin__card">
+                      <b class="tour-pin__title">Зона ожидания</b>
+                      <p>Мягкие кресла у окна — можно спокойно дождаться приёма.</p>
+                    </div>
+                  </div>
+                  <div class="tour-pin" data-tour-pin data-u="0.535" data-v="0.56">
+                    <button class="tour-pin__dot" type="button" aria-expanded="false">03</button>
+                    <span class="tour-pin__label">Кофе и вода</span>
+                    <div class="tour-pin__card">
+                      <b class="tour-pin__title">Кофе и вода</b>
+                      <p>Кофемашина и кулер для пациентов и сопровождающих.</p>
+                    </div>
+                  </div>
+                  <div class="tour-pin" data-tour-pin data-u="0.63" data-v="0.58">
+                    <button class="tour-pin__dot" type="button" aria-expanded="false">04</button>
+                    <span class="tour-pin__label">Кабинеты врачей</span>
+                    <div class="tour-pin__card">
+                      <b class="tour-pin__title">Кабинеты врачей</b>
+                      <p>По коридору — кабинеты специалистов для взрослых и детей.</p>
+                    </div>
+                  </div>
+                  <div class="tour-pin" data-tour-pin data-u="0.915" data-v="0.53">
+                    <button class="tour-pin__dot" type="button" aria-expanded="false">05</button>
+                    <span class="tour-pin__label">Витрина аптеки</span>
+                    <div class="tour-pin__card">
+                      <b class="tour-pin__title">Витрина аптеки</b>
+                      <p>Средства по назначению врача — можно купить сразу после приёма.</p>
+                    </div>
+                  </div>
               </div>
-
-              <div class="tour__map" data-reveal="fade">
-                <div class="floor-plan" data-floor-tilt>
-                  <svg class="floor-plan__svg" focusable="false" viewBox="19.4 -14 1082 786" role="img" aria-label="Схема 4 этажа ЦЭМ: клиника «Три поколения», кафе, зона отдыха и детская зона"><polygon class="fp-ghost" points="425.3,138.0 1100.8,528.0 695.5,762.0 20.0,372.0"/><polygon class="fp-side" points="20.0,294.0 695.5,684.0 695.5,699.6 20.0,309.6"/><polygon class="fp-side fp-side--dark" points="1100.8,450.0 695.5,684.0 695.5,699.6 1100.8,465.6"/><polygon class="fp-slab" points="425.3,60.0 1100.8,450.0 695.5,684.0 20.0,294.0"/><g class="fp-area" data-floor-zone="clinic"><polygon class="fp-zone fp-zone--clinic" points="425.3,60.0 718.0,229.0 549.1,326.5 256.4,157.5"/></g><polygon class="fp-zone fp-zone--center-a" points="718.0,229.0 909.4,339.5 740.5,437.0 549.1,326.5"/><polygon class="fp-zone fp-zone--center-b" points="909.4,339.5 1100.8,450.0 931.9,547.5 740.5,437.0"/><g class="fp-area" data-floor-zone="cafe"><polygon class="fp-zone fp-zone--cafe" points="188.9,196.5 357.7,294.0 188.9,391.5 20.0,294.0"/></g><g class="fp-area" data-floor-zone="lounge"><polygon class="fp-zone fp-zone--lounge" points="357.7,294.0 492.8,372.0 324.0,469.5 188.9,391.5"/></g><polygon class="fp-zone fp-zone--lifts" points="492.8,372.0 650.5,463.0 481.6,560.5 324.0,469.5"/><g class="fp-area" data-floor-zone="kids"><polygon class="fp-zone fp-zone--kids" points="650.5,463.0 864.4,586.5 695.5,684.0 481.6,560.5"/></g><polyline class="fp-route" points="546.9,392.8 571.7,378.5 369.0,261.5 398.3,244.6"/><polygon class="fp-wall" points="352.1,102.2 392.7,125.6 392.7,107.4 352.1,84.0"/><polygon class="fp-wall" points="483.8,93.8 410.7,136.1 410.7,117.8 483.8,75.6"/><polygon class="fp-wall" points="410.7,136.1 451.2,159.4 451.2,141.2 410.7,117.8"/><polygon class="fp-wall" points="542.4,127.6 469.2,169.8 469.2,151.6 542.4,109.4"/><polygon class="fp-wall" points="425.3,60.0 20.0,294.0 20.0,260.2 425.3,26.2"/><polygon class="fp-wall" points="469.2,169.8 509.7,193.2 509.7,175.1 469.2,151.6"/><polygon class="fp-wall" points="600.9,161.4 527.8,203.7 527.8,185.4 600.9,143.2"/><polygon class="fp-wall" points="256.4,157.5 369.0,222.5 369.0,204.3 256.4,139.3"/><polygon class="fp-furn" points="301.5,157.5 369.0,196.5 369.0,187.4 301.5,148.4"/><polygon class="fp-furn fp-shade" points="384.8,187.4 369.0,196.5 369.0,187.4 384.8,178.3"/><polygon class="fp-furn fp-top" points="317.2,139.3 384.8,178.3 369.0,187.4 301.5,148.4"/><polygon class="fp-wall" points="188.9,196.5 222.6,216.0 222.6,197.8 188.9,178.3"/><polygon class="fp-wall" points="527.8,203.7 568.3,227.1 568.3,208.9 527.8,185.4"/><polygon class="fp-wall" points="659.5,195.2 586.3,237.5 586.3,219.3 659.5,177.0"/><polygon class="fp-furn" points="416.3,242.0 425.3,247.2 425.3,240.7 416.3,235.5"/><polygon class="fp-furn fp-shade" points="434.3,242.0 425.3,247.2 425.3,240.7 434.3,235.5"/><polygon class="fp-furn fp-top" points="425.3,230.3 434.3,235.5 425.3,240.7 416.3,235.5"/><ellipse class="fp-plant" cx="425.3" cy="225.1" rx="11.1" ry="6.4"/><polygon class="fp-wall" points="586.3,237.5 626.8,260.9 626.8,242.7 586.3,219.3"/><polygon class="fp-wall" points="425.3,60.0 1100.8,450.0 1100.8,416.2 425.3,26.2"/><line class="fp-line" x1="166.4" y1="261.5" x2="166.4" y2="251.8"/><ellipse class="fp-furn fp-top" cx="166.4" cy="251.8" rx="12.7" ry="7.4"/><polygon class="fp-furn" points="173.1,218.6 274.4,277.1 274.4,264.1 173.1,205.6"/><polygon class="fp-furn fp-shade" points="287.9,269.3 274.4,277.1 274.4,264.1 287.9,256.3"/><polygon class="fp-furn fp-top" points="186.6,197.8 287.9,256.3 274.4,264.1 173.1,205.6"/><polygon class="fp-wall" points="718.0,229.0 549.1,326.5 549.1,308.3 718.0,210.8"/><polygon class="fp-wall" points="324.0,274.5 357.7,294.0 357.7,275.8 324.0,256.3"/><polygon class="fp-wall" points="774.3,261.5 695.5,307.0 695.5,288.8 774.3,243.3"/><polygon class="fp-furn" points="510.9,270.6 544.6,290.1 544.6,277.8 510.9,258.2"/><polygon class="fp-furn fp-shade" points="560.4,281.0 544.6,290.1 544.6,277.8 560.4,268.6"/><polygon class="fp-furn fp-top" points="526.6,249.2 560.4,268.6 544.6,277.8 510.9,258.2"/><polygon class="fp-wall" points="436.6,261.5 549.1,326.5 549.1,308.3 436.6,243.3"/><line class="fp-line" x1="104.4" y1="297.2" x2="104.4" y2="287.5"/><ellipse class="fp-furn fp-top" cx="104.4" cy="287.5" rx="12.7" ry="7.4"/><polygon class="fp-wall" points="357.7,294.0 324.0,313.5 324.0,295.3 357.7,275.8"/><polygon class="fp-wall" points="819.3,287.5 740.5,333.0 740.5,314.8 819.3,269.3"/><line class="fp-line" x1="262.1" y1="310.2" x2="262.1" y2="300.5"/><ellipse class="fp-furn fp-top" cx="262.1" cy="300.5" rx="12.7" ry="7.4"/><polygon class="fp-furn" points="540.1,313.5 549.1,318.7 549.1,312.2 540.1,307.0"/><polygon class="fp-furn fp-shade" points="558.1,313.5 549.1,318.7 549.1,312.2 558.1,307.0"/><polygon class="fp-furn fp-top" points="549.1,301.8 558.1,307.0 549.1,312.2 540.1,307.0"/><ellipse class="fp-plant" cx="549.1" cy="296.6" rx="11.1" ry="6.4"/><line class="fp-line" x1="177.6" y1="313.5" x2="177.6" y2="303.8"/><ellipse class="fp-furn fp-top" cx="177.6" cy="303.8" rx="12.7" ry="7.4"/><polygon class="fp-wall" points="639.2,274.5 830.6,385.0 830.6,366.8 639.2,256.3"/><polygon class="fp-wall" points="864.4,313.5 785.6,359.0 785.6,340.8 864.4,295.3"/><polygon class="fp-wall" points="549.1,326.5 616.7,365.5 616.7,347.3 549.1,308.3"/><line class="fp-line" x1="177.6" y1="346.0" x2="177.6" y2="336.2"/><ellipse class="fp-furn fp-top" cx="177.6" cy="336.2" rx="12.7" ry="7.4"/><polygon class="fp-wall" points="909.4,339.5 740.5,437.0 740.5,418.8 909.4,321.3"/><polygon class="fp-wall" points="960.1,368.8 881.3,414.2 881.3,396.1 960.1,350.6"/><polygon class="fp-furn" points="301.5,372.0 335.2,391.5 335.2,386.3 301.5,366.8"/><polygon class="fp-furn fp-shade" points="357.7,378.5 335.2,391.5 335.2,386.3 357.7,373.3"/><polygon class="fp-furn fp-top" points="324.0,353.8 357.7,373.3 335.2,386.3 301.5,366.8"/><polygon class="fp-furn" points="202.4,391.5 211.4,396.7 211.4,390.2 202.4,385.0"/><polygon class="fp-furn fp-shade" points="220.4,391.5 211.4,396.7 211.4,390.2 220.4,385.0"/><polygon class="fp-furn fp-top" points="211.4,379.8 220.4,385.0 211.4,390.2 202.4,385.0"/><ellipse class="fp-plant" cx="211.4" cy="374.6" rx="11.1" ry="6.4"/><polygon class="fp-wall" points="673.0,398.0 740.5,437.0 740.5,418.8 673.0,379.8"/><polygon class="fp-furn" points="345.4,410.3 361.1,419.4 361.1,410.3 345.4,401.2"/><polygon class="fp-furn fp-shade" points="428.7,380.4 361.1,419.4 361.1,410.3 428.7,371.3"/><polygon class="fp-furn fp-top" points="412.9,362.2 428.7,371.3 361.1,410.3 345.4,401.2"/><polygon class="fp-wall" points="1010.7,398.0 931.9,443.5 931.9,425.3 1010.7,379.8"/><polygon class="fp-furn" points="221.5,392.2 289.1,431.2 289.1,422.1 221.5,383.1"/><polygon class="fp-furn fp-shade" points="304.8,422.1 289.1,431.2 289.1,422.1 304.8,412.9"/><polygon class="fp-furn fp-top" points="237.3,373.9 304.8,412.9 289.1,422.1 221.5,383.1"/><polygon class="fp-wall" points="830.6,385.0 1022.0,495.5 1022.0,477.3 830.6,366.8"/><polygon class="fp-wall" points="1061.4,427.2 982.6,472.8 982.6,454.6 1061.4,409.1"/><polygon class="fp-wall" points="740.5,437.0 808.1,476.0 808.1,457.8 740.5,418.8"/><polygon class="fp-wall" points="650.5,463.0 706.8,495.5 706.8,477.3 650.5,444.8"/><polygon class="fp-core" points="324.0,469.5 414.0,521.5 414.0,487.7 324.0,435.7"/><polygon class="fp-core fp-shade" points="582.9,424.0 414.0,521.5 414.0,487.7 582.9,390.2"/><polygon class="fp-core fp-top" points="492.8,338.2 582.9,390.2 414.0,487.7 324.0,435.7"/><polygon class="fp-wall" points="864.4,508.5 931.9,547.5 931.9,529.3 864.4,490.3"/><polygon class="fp-core" points="414.0,521.5 481.6,560.5 481.6,526.7 414.0,487.7"/><polygon class="fp-core fp-shade" points="650.5,463.0 481.6,560.5 481.6,526.7 650.5,429.2"/><polygon class="fp-core fp-top" points="582.9,390.2 650.5,429.2 481.6,526.7 414.0,487.7"/><line class="fp-line fp-line--thin" x1="562.7" y1="409.7" x2="616.7" y2="440.9"/><line class="fp-line fp-line--thin" x1="546.9" y1="418.8" x2="600.9" y2="450.0"/><line class="fp-line fp-line--thin" x1="531.1" y1="427.9" x2="585.2" y2="459.1"/><line class="fp-line fp-line--thin" x1="515.4" y1="437.0" x2="569.4" y2="468.2"/><line class="fp-line fp-line--thin" x1="499.6" y1="446.1" x2="553.6" y2="477.3"/><line class="fp-line fp-line--thin" x1="483.8" y1="455.2" x2="537.9" y2="486.4"/><line class="fp-line fp-line--thin" x1="468.1" y1="464.3" x2="522.1" y2="495.5"/><line class="fp-line fp-line--thin" x1="452.3" y1="473.4" x2="506.4" y2="504.6"/><line class="fp-line fp-line--thin" x1="436.6" y1="482.5" x2="490.6" y2="513.7"/><polygon class="fp-furn" points="495.1,560.5 504.1,565.7 504.1,559.2 495.1,554.0"/><polygon class="fp-furn fp-shade" points="513.1,560.5 504.1,565.7 504.1,559.2 513.1,554.0"/><polygon class="fp-furn fp-top" points="504.1,548.8 513.1,554.0 504.1,559.2 495.1,554.0"/><ellipse class="fp-plant" cx="504.1" cy="543.6" rx="11.1" ry="6.4"/><polygon class="fp-wall" points="785.6,541.0 864.4,586.5 864.4,568.3 785.6,522.8"/><polygon class="fp-furn" points="537.9,567.0 571.7,586.5 571.7,580.0 537.9,560.5"/><polygon class="fp-furn fp-shade" points="605.4,567.0 571.7,586.5 571.7,580.0 605.4,560.5"/><polygon class="fp-furn fp-top" points="571.7,541.0 605.4,560.5 571.7,580.0 537.9,560.5"/><polygon class="fp-furn" points="832.9,586.5 841.9,591.7 841.9,585.2 832.9,580.0"/><polygon class="fp-furn fp-shade" points="850.9,586.5 841.9,591.7 841.9,585.2 850.9,580.0"/><polygon class="fp-furn fp-top" points="841.9,574.8 850.9,580.0 841.9,585.2 832.9,580.0"/><ellipse class="fp-plant" cx="841.9" cy="569.6" rx="11.1" ry="6.4"/><ellipse class="fp-furn fp-top" cx="774.3" cy="595.6" rx="17.5" ry="10.1"/><polygon class="fp-furn" points="582.9,593.0 616.7,612.5 616.7,600.8 582.9,581.3"/><polygon class="fp-furn fp-shade" points="650.5,593.0 616.7,612.5 616.7,600.8 650.5,581.3"/><polygon class="fp-furn fp-top" points="616.7,561.8 650.5,581.3 616.7,600.8 582.9,581.3"/><ellipse class="fp-furn fp-top" cx="740.5" cy="621.6" rx="17.5" ry="10.1"/><polygon class="fp-furn" points="627.9,619.0 661.7,638.5 661.7,621.6 627.9,602.1"/><polygon class="fp-furn fp-shade" points="695.5,619.0 661.7,638.5 661.7,621.6 695.5,602.1"/><polygon class="fp-furn fp-top" points="661.7,582.6 695.5,602.1 661.7,621.6 627.9,602.1"/><text class="fp-caption" x="453.4" y="412.9" text-anchor="middle">Лифты</text><text class="fp-caption" x="532.3" y="458.4" text-anchor="middle">Лестница</text><text class="fp-caption" x="689.9" y="327.1" text-anchor="middle">Центр ЦЭМ</text><text class="fp-caption" x="881.3" y="437.6" text-anchor="middle">Центр ЦЭМ</text><g class="fp-pin fp-pin--clinic" data-floor-zone="clinic"><ellipse class="fp-pin__base" cx="464.7" cy="206.2" rx="9" ry="5"/><line class="fp-pin__stem" x1="464.7" y1="206.2" x2="464.7" y2="161.4"/><circle class="fp-pin__dot" cx="464.7" cy="146.4" r="15"/><text class="fp-pin__num" x="464.7" y="150.4" text-anchor="middle">01</text><g class="fp-pin__label"><rect x="486.7" y="131.4" width="150" height="30" rx="15"/><text x="561.7" y="150.9" text-anchor="middle">ТРИ ПОКОЛЕНИЯ</text></g></g><g class="fp-pin fp-pin--cafe" data-floor-zone="cafe"><ellipse class="fp-pin__base" cx="183.2" cy="290.8" rx="9" ry="5"/><line class="fp-pin__stem" x1="183.2" y1="290.8" x2="183.2" y2="242.9"/><circle class="fp-pin__dot" cx="183.2" cy="230.9" r="12"/><text class="fp-pin__num" x="183.2" y="234.9" text-anchor="middle">02</text></g><g class="fp-pin fp-pin--lounge" data-floor-zone="lounge"><ellipse class="fp-pin__base" cx="324.0" cy="391.5" rx="9" ry="5"/><line class="fp-pin__stem" x1="324.0" y1="391.5" x2="324.0" y2="343.7"/><circle class="fp-pin__dot" cx="324.0" cy="331.7" r="12"/><text class="fp-pin__num" x="324.0" y="335.7" text-anchor="middle">03</text></g><g class="fp-pin fp-pin--kids" data-floor-zone="kids"><ellipse class="fp-pin__base" cx="684.2" cy="560.5" rx="9" ry="5"/><line class="fp-pin__stem" x1="684.2" y1="560.5" x2="684.2" y2="512.7"/><circle class="fp-pin__dot" cx="684.2" cy="500.7" r="12"/><text class="fp-pin__num" x="684.2" y="504.7" text-anchor="middle">04</text></g></svg>
-                </div>
-                <p class="tour__hint"><span class="tour__hint-line" aria-hidden="true"></span>Путь от лифтов до клиники</p>
+              <div class="tour__hint" data-tour-hint><svg class="icon"><use href="#drag"></use></svg>Потяните, чтобы осмотреться</div>
+              <div class="tour__controls">
+                <button class="tour__ctrl" type="button" data-tour-zoom="in" aria-label="Приблизить">+</button>
+                <button class="tour__ctrl" type="button" data-tour-zoom="out" aria-label="Отдалить">−</button>
+                <button class="tour__ctrl" type="button" data-tour-fullscreen aria-label="Во весь экран"><svg class="icon"><use href="#expand"></use></svg></button>
               </div>
+              <div class="tour__caption"><span class="label">4 этаж ЦЭМ</span>Ресепшен и зона ожидания</div>
             </div>
           </div>
         </div>
@@ -982,7 +996,7 @@
           <ul class="footer__list">
             <li><a class="footer__link" href="#generations">Поколения</a></li>
             <li><a class="footer__link" href="#approach">Как мы подбираем лечение</a></li>
-            <li><a class="footer__link" href="#tour">3D-тур по этажу</a></li>
+            <li><a class="footer__link" href="#tour">Клиника изнутри</a></li>
             <li><a class="footer__link" href="#modal-cem" data-modal-open="modal-cem">Резидент ЦЭМ</a></li>
           </ul>
         </nav>
