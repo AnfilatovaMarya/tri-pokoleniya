@@ -99,25 +99,25 @@
   line-height: 2.4rem;
 }
 
-.doctor-card__book {
-  display: flex;
-  width: max-content;
+.doctor-card__link {
+  display: inline-flex;
   align-items: center;
-  gap: 1rem;
-  margin-top: 1.2rem;
-  font-size: 1.2rem;
-  font-weight: 600;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: var(--color-teal);
+  gap: 1.2rem;
   transition: color .3s;
 }
 
-.doctor-card__book:hover {
+.doctor-card__link .icon {
+  flex: none;
+  width: 1.6rem;
+  height: 1.2rem;
+  transition: transform .5s var(--ease);
+}
+
+.doctor-card__link:hover {
   color: var(--color-orange);
 }
 
-.doctor-card__book:hover .icon {
+.doctor-card__link:hover .icon {
   transform: translateX(.5rem);
 }
 
