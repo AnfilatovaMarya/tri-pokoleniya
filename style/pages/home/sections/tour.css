@@ -10,8 +10,9 @@
   line-height: 8.8rem;
 }
 
+/* верх первой строки текста — на одной высоте с верхом букв заголовка */
 .tour__aside {
-  margin-top: 13.1rem;
+  margin-top: 6.8rem;
 }
 
 .tour__lead {

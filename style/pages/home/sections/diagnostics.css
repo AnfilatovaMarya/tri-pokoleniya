@@ -17,8 +17,9 @@
   margin-top: 7rem;
 }
 
+/* верх текста — на одной линии с верхом первой строки списка справа */
 .diagnostics__lead {
-  margin-top: 5.1rem;
+  margin-top: 3rem;
 }
 
 .diagnostics__cta {
