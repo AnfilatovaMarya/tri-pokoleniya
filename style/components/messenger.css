@@ -22,16 +22,54 @@
   color: var(--color-ink);
 }
 
-/* «Стеклянная сфера» помощника (js/components/ai-sphere.js) */
+/* «Живая сфера» помощника (js/components/ai-sphere.js) */
 .ai-sphere {
   width: 84px;
   height: 84px;
-  filter: drop-shadow(0 8px 14px rgba(252, 124, 98, .22));
+  filter: drop-shadow(0 8px 16px rgba(42, 170, 184, .25));
   transition: transform .6s var(--ease);
 }
 
 .ai-sphere:hover {
   transform: scale(1.06);
+}
+
+.ai-hint {
+  position: absolute;
+  right: 96px;
+  bottom: 22px;
+  padding: 12px 18px;
+  border-radius: 20px 20px 4px 20px;
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(17, 17, 17, .12);
+  color: var(--color-ink);
+  font-size: 14px;
+  line-height: 1.35;
+  white-space: nowrap;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(12px) scale(.96);
+  transform-origin: right bottom;
+  transition: opacity .4s, transform .6s var(--ease), visibility 0s .6s;
+}
+
+.ai-hint.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity .4s, transform .6s var(--ease), visibility 0s;
+}
+
+.ai-hint::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background: var(--color-teal);
+  vertical-align: 1px;
 }
 
 .ai-sphere__canvas {
@@ -163,6 +201,15 @@
   .ai-sphere {
     width: 72px;
     height: 72px;
+  }
+
+  .ai-hint {
+    right: 80px;
+    bottom: 18px;
+    max-width: calc(100vw - 120px);
+    padding: 10px 14px;
+    font-size: 13px;
+    white-space: normal;
   }
 
   .messenger__tip {

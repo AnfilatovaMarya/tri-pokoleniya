@@ -549,38 +549,53 @@
   }
 
   // js/components/ai-sphere.js
-  var SHELL = "assets/images/common/ai-sphere-shell.webp";
-  var CORE = "assets/images/common/ai-sphere-core.webp";
-  var load = (src) => new Promise((res, rej) => {
-    const img = new Image();
-    img.decoding = "async";
-    img.onload = () => res(img);
-    img.onerror = rej;
-    img.src = src;
-  });
-  var easeInOut = (k) => k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
+  var TEAL = [[42, 170, 184], [120, 214, 222], [20, 124, 140]];
+  var DEEP = [[22, 132, 154], [80, 186, 204], [10, 88, 110]];
+  var AQUA = [[86, 204, 214], [170, 236, 240], [40, 156, 172]];
+  var CORAL = [[252, 124, 98], [255, 176, 156], [220, 90, 70]];
+  var AMBER = [[252, 196, 124], [255, 222, 176], [226, 156, 84]];
+  var COLORS = [TEAL, DEEP, AQUA, TEAL, DEEP, CORAL, AQUA, TEAL, DEEP, AMBER, AQUA, TEAL, DEEP];
+  var REMIND_MIN = 12e4;
+  var REMIND_MAX = 18e4;
+  var FIRST_REMIND = 45e3;
+  var rnd = (a, b) => a + Math.random() * (b - a);
+  var rgba = (c, a) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a})`;
   function initAiSphere() {
     const toggle = $("[data-messenger-toggle]");
     const root = $("[data-messenger]");
     const canvas = $("[data-ai-sphere]", toggle || document);
+    const hint = $("[data-ai-hint]", root || document);
     if (!toggle || !root || !canvas) return;
     const ctx2 = canvas.getContext("2d");
     if (!ctx2) return;
-    let S = 0;
+    let S = 0, dpr = 1;
     function resize() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
       S = Math.round((canvas.clientWidth || 84) * dpr);
       canvas.width = canvas.height = S;
     }
     resize();
     new ResizeObserver(resize).observe(canvas);
+    const balls = Array.from({ length: 13 }, (_, i) => {
+      const a = rnd(0, Math.PI * 2), d = rnd(0, 0.55);
+      return {
+        x: Math.cos(a) * d,
+        y: Math.sin(a) * d,
+        z: rnd(-0.6, 0.6),
+        vx: rnd(-0.1, 0.1),
+        vy: rnd(-0.1, 0.1),
+        vz: rnd(-0.1, 0.1),
+        r: i < 5 ? rnd(0.24, 0.32) : rnd(0.13, 0.2),
+        col: COLORS[i],
+        seed: rnd(0, 100)
+      };
+    });
     let hover = 0, hoverT = 0, open2 = 0, openT = 0;
-    const lean = { x: 0, y: 0 }, leanT = { x: 0, y: 0 };
-    let angle = 0, last = performance.now();
-    let gesture = null;
-    let nextGesture = performance.now() + 4e3;
+    const mouse = { x: 0, y: 0, k: 0 };
+    let pulse = 0;
     toggle.addEventListener("pointerenter", () => {
       hoverT = 1;
+      kick(0.6);
     });
     toggle.addEventListener("pointerleave", () => {
       hoverT = 0;
@@ -589,82 +604,205 @@
       if (e.pointerType !== "mouse") return;
       const r = toggle.getBoundingClientRect();
       const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
-      const d = Math.hypot(dx, dy), k = d < 360 ? 1 - d / 360 : 0;
-      leanT.x = d ? dx / d * k : 0;
-      leanT.y = d ? dy / d * k : 0;
+      const d = Math.hypot(dx, dy);
+      mouse.k = d < 420 ? 1 - d / 420 : 0;
+      mouse.x = d ? dx / d : 0;
+      mouse.y = d ? dy / d : 0;
     }, { passive: true });
+    toggle.addEventListener("pointerdown", () => {
+      pulse = 1;
+      kick(1);
+    });
     new MutationObserver(() => {
       openT = root.classList.contains("is-open") ? 1 : 0;
+      if (openT) hideHint();
     }).observe(root, { attributes: true, attributeFilter: ["class"] });
-    Promise.all([load(SHELL), load(CORE)]).then(([shell, core]) => {
-      function draw(now) {
-        const dt = Math.min(0.05, (now - last) / 1e3);
-        last = now;
-        const t = now / 1e3;
-        hover += (hoverT - hover) * 0.1;
-        open2 += (openT - open2) * 0.12;
-        lean.x += (leanT.x - lean.x) * 0.06;
-        lean.y += (leanT.y - lean.y) * 0.06;
-        if (!gesture && !openT && now > nextGesture) {
-          gesture = { kind: Math.random() < 0.6 ? "spin" : "breath", t0: now };
-          nextGesture = now + 7e3 + Math.random() * 5e3;
+    function kick(power) {
+      balls.forEach((b) => {
+        b.vx += rnd(-1, 1) * power;
+        b.vy += rnd(-1, 1) * power;
+        b.vz += rnd(-1, 1) * power * 0.6;
+      });
+    }
+    let hintTimer = 0;
+    function hideHint() {
+      hint == null ? void 0 : hint.classList.remove("is-visible");
+      clearTimeout(hintTimer);
+    }
+    function remind() {
+      if (!openT && !document.hidden) {
+        pulse = 1;
+        kick(1.4);
+        if (hint) {
+          hint.classList.add("is-visible");
+          clearTimeout(hintTimer);
+          hintTimer = setTimeout(hideHint, 5e3);
         }
-        let spin = 0, breath = 0;
-        if (gesture) {
-          const k = Math.min(1, (now - gesture.t0) / 1e3 / (gesture.kind === "spin" ? 1.4 : 1.2));
-          if (gesture.kind === "spin") spin = easeInOut(k) * (Math.PI / 3);
-          else breath = Math.sin(k * Math.PI);
-          if (k >= 1) {
-            if (gesture.kind === "spin") angle += Math.PI / 3;
-            gesture = null;
-            spin = 0;
+      }
+      setTimeout(remind, rnd(REMIND_MIN, REMIND_MAX));
+    }
+    hint == null ? void 0 : hint.addEventListener("click", () => {
+      hideHint();
+      toggle.click();
+    });
+    function step(dt, t) {
+      const excite = 1 + hover * 1.2;
+      for (const b of balls) {
+        b.vx += Math.sin(t * 0.7 + b.seed) * 0.35 * dt * excite;
+        b.vy += Math.cos(t * 0.6 + b.seed * 1.3) * 0.35 * dt * excite;
+        b.vz += Math.sin(t * 0.5 + b.seed * 0.7) * 0.25 * dt;
+        const pull = 0.5 + open2 * 4;
+        b.vx -= b.x * pull * dt;
+        b.vy -= b.y * pull * dt;
+        b.vz -= b.z * pull * dt;
+        b.vx += mouse.x * mouse.k * 1.1 * dt;
+        b.vy += mouse.y * mouse.k * 1.1 * dt;
+      }
+      for (let i = 0; i < balls.length; i++) {
+        for (let j = i + 1; j < balls.length; j++) {
+          const a = balls[i], b = balls[j];
+          const dx = b.x - a.x, dy = b.y - a.y, dz = b.z - a.z;
+          const d = Math.hypot(dx, dy, dz) || 1e-3;
+          const min = (a.r + b.r) * (1 - open2 * 0.5);
+          if (d < min) {
+            const f = (min - d) / d * 6 * dt;
+            a.vx -= dx * f;
+            a.vy -= dy * f;
+            a.vz -= dz * f;
+            b.vx += dx * f;
+            b.vy += dy * f;
+            b.vz += dz * f;
           }
         }
-        angle += dt * (0.18 + hover * 0.55);
-        const c = S / 2;
-        ctx2.setTransform(1, 0, 0, 1, 0, 0);
-        ctx2.clearRect(0, 0, S, S);
-        ctx2.drawImage(shell, 0, 0, S, S);
-        const scale = (1 + 0.025 * Math.sin(t * 1.2) + breath * 0.06 + hover * 0.03) * (1 - open2 * 0.25);
-        ctx2.save();
-        ctx2.beginPath();
-        ctx2.arc(c, c, S * 0.47, 0, Math.PI * 2);
-        ctx2.clip();
-        ctx2.globalAlpha = 1 - open2 * 0.75;
-        ctx2.translate(c + lean.x * S * 0.03, c + lean.y * S * 0.03);
-        ctx2.rotate(angle + spin);
-        ctx2.scale(scale, scale);
-        ctx2.drawImage(core, -S / 2, -S / 2, S, S);
-        ctx2.restore();
-        ctx2.save();
-        ctx2.translate(c - S * 0.17, c - S * 0.22);
-        ctx2.rotate(-0.6);
-        const hl = ctx2.createRadialGradient(0, 0, 0, 0, 0, S * 0.22);
-        hl.addColorStop(0, `rgba(255,255,255,${0.55 + hover * 0.2})`);
-        hl.addColorStop(1, "rgba(255,255,255,0)");
-        ctx2.fillStyle = hl;
-        ctx2.beginPath();
-        ctx2.ellipse(0, 0, S * 0.22, S * 0.1, 0, 0, Math.PI * 2);
-        ctx2.fill();
-        ctx2.restore();
-        ctx2.beginPath();
-        ctx2.arc(c, c, S * 0.485, Math.PI * 0.95, Math.PI * 1.55);
-        ctx2.lineWidth = S * 8e-3;
-        ctx2.lineCap = "round";
-        ctx2.strokeStyle = "rgba(255,255,255,0.8)";
-        ctx2.stroke();
       }
-      if (reducedMotion.matches) {
-        draw(performance.now());
-        return;
+      const damp = Math.pow(0.35, dt);
+      for (const b of balls) {
+        b.vx *= damp;
+        b.vy *= damp;
+        b.vz *= damp;
+        b.x += b.vx * dt;
+        b.y += b.vy * dt;
+        b.z += b.vz * dt;
+        const lim = 1 - b.r * 0.25;
+        const d = Math.hypot(b.x, b.y, b.z);
+        if (d > lim) {
+          const nx = b.x / d, ny = b.y / d, nz = b.z / d;
+          b.x = nx * lim;
+          b.y = ny * lim;
+          b.z = nz * lim;
+          const vn = b.vx * nx + b.vy * ny + b.vz * nz;
+          if (vn > 0) {
+            b.vx -= 1.6 * vn * nx;
+            b.vy -= 1.6 * vn * ny;
+            b.vz -= 1.6 * vn * nz;
+          }
+        }
       }
-      const loop = (now) => {
-        if (!document.hidden) draw(now);
-        requestAnimationFrame(loop);
-      };
+    }
+    function drawBall(x, y, r, col, blur, alpha) {
+      const [base, light, dark] = col;
+      const g = ctx2.createRadialGradient(x - r * 0.3, y - r * 0.35, r * 0.1, x, y, r * (1 + blur));
+      const edge = 1 / (1 + blur);
+      g.addColorStop(0, rgba(light, alpha));
+      g.addColorStop(0.55 * edge, rgba(base, alpha));
+      g.addColorStop(0.88 * edge, rgba(dark, alpha));
+      g.addColorStop(edge, rgba(dark, alpha * (blur > 0.05 ? 0.75 : 1)));
+      g.addColorStop(1, rgba(dark, 0));
+      ctx2.fillStyle = g;
+      ctx2.beginPath();
+      ctx2.arc(x, y, r * (1 + blur), 0, Math.PI * 2);
+      ctx2.fill();
+    }
+    function draw(t) {
+      const c = S / 2;
+      const breath = 1 + Math.sin(t * 1.3) * 0.015 + pulse * 0.06;
+      const R = S * 0.42 * breath;
+      ctx2.setTransform(1, 0, 0, 1, 0, 0);
+      ctx2.clearRect(0, 0, S, S);
+      const glow = ctx2.createRadialGradient(c, c, R * 0.85, c, c, R * 1.22);
+      glow.addColorStop(0, rgba(COLORS[0][0], 0.22 + hover * 0.12 + pulse * 0.25));
+      glow.addColorStop(1, rgba(COLORS[0][0], 0));
+      ctx2.fillStyle = glow;
+      ctx2.fillRect(0, 0, S, S);
+      ctx2.beginPath();
+      ctx2.arc(c, c, R, 0, Math.PI * 2);
+      const body = ctx2.createRadialGradient(c - R * 0.3, c - R * 0.35, 0, c, c, R);
+      body.addColorStop(0, "rgba(255,255,255,0.97)");
+      body.addColorStop(0.75, "rgba(244,251,252,0.95)");
+      body.addColorStop(1, "rgba(214,240,243,0.95)");
+      ctx2.fillStyle = body;
+      ctx2.fill();
+      ctx2.save();
+      ctx2.beginPath();
+      ctx2.arc(c, c, R * 0.985, 0, Math.PI * 2);
+      ctx2.clip();
+      const fade = 1 - open2 * 0.65;
+      [...balls].sort((a, b) => a.z - b.z).forEach((b) => {
+        const persp = 1 + b.z * 0.18;
+        const x = c + b.x * R * persp, y = c + b.y * R * persp;
+        const r = b.r * R * persp;
+        const blur = Math.min(0.9, Math.abs(b.z - 0.05) * 0.9);
+        const alpha = (0.95 - Math.max(0, -b.z) * 0.25) * fade;
+        drawBall(x, y, r, b.col, blur, alpha);
+      });
+      ctx2.restore();
+      const rim = ctx2.createRadialGradient(c, c, R * 0.72, c, c, R);
+      rim.addColorStop(0, "rgba(255,255,255,0)");
+      rim.addColorStop(0.85, "rgba(255,255,255,0.35)");
+      rim.addColorStop(1, "rgba(255,255,255,0.75)");
+      ctx2.fillStyle = rim;
+      ctx2.beginPath();
+      ctx2.arc(c, c, R, 0, Math.PI * 2);
+      ctx2.fill();
+      ctx2.beginPath();
+      ctx2.arc(c, c, R - dpr * 0.5, 0, Math.PI * 2);
+      const edge = ctx2.createLinearGradient(c - R, c - R, c + R, c + R);
+      edge.addColorStop(0, "rgba(150,226,232,0.9)");
+      edge.addColorStop(0.5, "rgba(42,170,184,0.6)");
+      edge.addColorStop(0.8, "rgba(252,196,124,0.5)");
+      edge.addColorStop(1, "rgba(150,226,232,0.9)");
+      ctx2.lineWidth = dpr * 1.2;
+      ctx2.strokeStyle = edge;
+      ctx2.stroke();
+      ctx2.save();
+      ctx2.translate(c - R * 0.38, c - R * 0.5);
+      ctx2.rotate(-0.6);
+      const hl = ctx2.createRadialGradient(0, 0, 0, 0, 0, R * 0.4);
+      hl.addColorStop(0, "rgba(255,255,255,0.9)");
+      hl.addColorStop(1, "rgba(255,255,255,0)");
+      ctx2.fillStyle = hl;
+      ctx2.beginPath();
+      ctx2.ellipse(0, 0, R * 0.4, R * 0.18, 0, 0, Math.PI * 2);
+      ctx2.fill();
+      ctx2.restore();
+      ctx2.beginPath();
+      ctx2.arc(c, c, R * 0.87, Math.PI * 0.2, Math.PI * 0.75);
+      ctx2.lineWidth = dpr * 1.4;
+      ctx2.lineCap = "round";
+      ctx2.strokeStyle = "rgba(255,255,255,0.7)";
+      ctx2.stroke();
+    }
+    if (reducedMotion.matches) {
+      for (let i = 0; i < 120; i++) step(1 / 60, i / 60);
+      draw(0);
+      return;
+    }
+    let last = performance.now();
+    function loop(now) {
+      const dt = Math.min(0.05, (now - last) / 1e3);
+      last = now;
+      if (!document.hidden) {
+        hover += (hoverT - hover) * 0.08;
+        open2 += (openT - open2) * 0.1;
+        pulse *= Math.pow(0.15, dt);
+        mouse.k *= Math.pow(0.6, dt);
+        step(dt, now / 1e3);
+        draw(now / 1e3);
+      }
       requestAnimationFrame(loop);
-    }).catch(() => {
-    });
+    }
+    requestAnimationFrame(loop);
+    setTimeout(remind, FIRST_REMIND);
   }
 
   // js/components/cursor.js
@@ -1229,7 +1367,7 @@ void main(){
       let index = 0;
       let loaded = false;
       const pad = (n) => String(n).padStart(2, "0");
-      const load2 = () => {
+      const load = () => {
         if (loaded) return;
         loaded = true;
         $$("img[data-src]", root).forEach((img) => {
@@ -1251,7 +1389,7 @@ void main(){
       };
       document.addEventListener("click", (e) => {
         if (modal && e.target.closest(`[data-modal-open="${modal.id}"]`)) {
-          load2();
+          load();
           show(0);
         }
       });
