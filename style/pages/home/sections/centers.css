@@ -88,7 +88,6 @@
 }
 
 .center-row__title {
-  margin-left: -.2rem; /* боковой отступ глифа: буква касается линии */
   font-size: 4.2rem;
   font-weight: 300;
   line-height: 5rem;

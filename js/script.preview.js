@@ -786,6 +786,42 @@
     });
   }
 
+  // js/components/optical-align.js
+  var SELECTOR = "[data-optical]";
+  var GAP = 0.5;
+  var ctx = document.createElement("canvas").getContext("2d");
+  function bearing(el, char) {
+    const cs = getComputedStyle(el);
+    ctx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    const m = ctx.measureText(char);
+    return -m.actualBoundingBoxLeft;
+  }
+  function lines(title) {
+    const split = $$(".split-line", title);
+    return split.length ? split : [title];
+  }
+  function apply() {
+    const on = desktopQuery.matches;
+    $$(SELECTOR).forEach((title) => {
+      lines(title).forEach((line) => {
+        line.style.marginLeft = "";
+        if (!on) return;
+        const char = line.textContent.trim().charAt(0);
+        if (!char) return;
+        const shift = GAP - bearing(line, char);
+        if (Math.abs(shift) > 0.3) line.style.marginLeft = `${shift.toFixed(2)}px`;
+      });
+    });
+  }
+  function initOpticalAlign() {
+    var _a, _b;
+    if (!$$(SELECTOR).length) return;
+    const run = () => requestAnimationFrame(apply);
+    ((_b = (_a = document.fonts) == null ? void 0 : _a.ready) != null ? _b : Promise.resolve()).then(run);
+    desktopQuery.addEventListener("change", run);
+    window.addEventListener("resize", run);
+  }
+
   // js/script.js
   function initApp() {
     initViewport();
@@ -810,6 +846,7 @@
     initContrast();
     initInlineSvg();
     initFloorPlan();
+    initOpticalAlign();
     initPageStart({ onReady: initReveal });
   }
   initApp();

@@ -8,8 +8,10 @@
   margin-top: 4.9rem;
 }
 
+/* линии над заголовком нет — текст стоит в одном ряду с заголовком, по центру его высоты */
 .directions__aside {
-  margin-top: 7.2rem;
+  grid-row: 1;
+  align-self: center;
 }
 
 .directions__lead {
