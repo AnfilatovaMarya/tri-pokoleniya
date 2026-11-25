@@ -204,9 +204,15 @@
   // js/components/cem-badge.js
   function initCemBadge() {
     const badge = $("[data-cem-badge]");
-    if (!badge) return;
+    const mini = $("[data-cem-mini]");
+    if (!badge || !mini) return;
+    let shown = false;
     onFrame(() => {
-      badge.classList.toggle("is-stuck", isDesktop() && window.scrollY >= remToPx(8.3));
+      const gone = isDesktop() && badge.getBoundingClientRect().bottom <= $("#header").offsetHeight;
+      if (gone === shown) return;
+      shown = gone;
+      mini.classList.toggle("is-visible", gone);
+      mini.tabIndex = gone ? 0 : -1;
     });
   }
 

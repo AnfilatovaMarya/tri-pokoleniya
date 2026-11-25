@@ -2,9 +2,8 @@
   Знак «Резидент ЦЭМ».
   Десктоп: текстовая часть — ровно одна ячейка сетки (от линии до линии),
   синий квадрат — от последней линии до края экрана.
-  При прокрутке (класс .is-stuck из js/components/cem-badge.js) текстовая часть
-  сворачивается, а квадрат уменьшается (60% от исходного) и закрепляется
-  под шапкой у правого края экрана.
+  При прокрутке большой знак уходит вместе с первым экраном, а в правом верхнем
+  углу появляется маленький квадрат .cem-mini (60% от исходного, в шапке).
 */
 
 .cem-badge {
@@ -62,28 +61,45 @@
 
   .cem-badge__mark {
     width: var(--cem-size);
-    transition: width .5s var(--ease), height .5s var(--ease), font-size .5s var(--ease), filter .3s;
   }
+}
 
-  .cem-badge.is-stuck {
-    position: fixed;
-    top: var(--header-h);
+/* Маленький знак в правом верхнем углу (внутри шапки, js/components/cem-badge.js) */
+.cem-mini {
+  display: none;
+}
+
+@media (min-width: 1100px) {
+  .cem-mini {
+    position: absolute;
+    top: 0;
     right: 0;
-    z-index: 45;
-    height: auto;
-  }
-
-  .cem-badge.is-stuck .cem-badge__mark {
-    width: calc(var(--cem-size) * .6);
-    height: calc(var(--cem-size) * .6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: calc((var(--gutter) + 1px) * .6);
+    height: calc((var(--gutter) + 1px) * .6);
+    background: var(--gradient-cem);
+    color: #fff;
     font-size: 1.26rem;
+    font-weight: 600;
+    letter-spacing: .02em;
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(.6);
+    transform-origin: top right;
+    transition: opacity .4s, transform .5s var(--ease), visibility 0s .5s, filter .3s;
   }
 
-  .cem-badge.is-stuck .cem-badge__text {
-    width: 0;
-    padding-left: 0;
-    padding-right: 0;
-    opacity: 0;
+  .cem-mini.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity .4s, transform .5s var(--ease), visibility 0s, filter .3s;
+  }
+
+  .cem-mini:hover {
+    filter: brightness(1.12);
   }
 }
 
