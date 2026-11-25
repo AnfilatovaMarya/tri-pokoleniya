@@ -549,12 +549,15 @@
   }
 
   // js/components/ai-sphere.js
-  var TEAL = [[42, 170, 184], [120, 214, 222], [20, 124, 140]];
-  var DEEP = [[22, 132, 154], [80, 186, 204], [10, 88, 110]];
-  var AQUA = [[86, 204, 214], [170, 236, 240], [40, 156, 172]];
-  var CORAL = [[252, 124, 98], [255, 176, 156], [220, 90, 70]];
-  var AMBER = [[252, 196, 124], [255, 222, 176], [226, 156, 84]];
-  var COLORS = [TEAL, DEEP, AQUA, TEAL, DEEP, CORAL, AQUA, TEAL, DEEP, AMBER, AQUA, TEAL, DEEP];
+  var TEAL = [[110, 206, 214], [200, 240, 243], [62, 170, 182]];
+  var AQUA = [[150, 224, 228], [222, 247, 248], [96, 192, 200]];
+  var MINT = [[168, 230, 222], [230, 250, 246], [112, 196, 186]];
+  var CORAL = [[255, 160, 138], [255, 214, 202], [242, 120, 96]];
+  var PEACH = [[255, 190, 160], [255, 228, 212], [246, 152, 118]];
+  var AMBER = [[255, 212, 140], [255, 238, 204], [244, 176, 90]];
+  var SUN = [[255, 226, 150], [255, 244, 214], [246, 196, 96]];
+  var DIGITAL = /* @__PURE__ */ new Set([TEAL, AQUA, MINT]);
+  var COLORS = [TEAL, PEACH, AQUA, AMBER, CORAL, TEAL, SUN, MINT, PEACH, AQUA, AMBER, TEAL, CORAL];
   var REMIND_MIN = 12e4;
   var REMIND_MAX = 18e4;
   var FIRST_REMIND = 45e3;
@@ -587,6 +590,7 @@
         vz: rnd(-0.1, 0.1),
         r: i < 5 ? rnd(0.24, 0.32) : rnd(0.13, 0.2),
         col: COLORS[i],
+        digital: DIGITAL.has(COLORS[i]),
         seed: rnd(0, 100)
       };
     });
@@ -713,6 +717,37 @@
       ctx2.arc(x, y, r * (1 + blur), 0, Math.PI * 2);
       ctx2.fill();
     }
+    function drawGrid(x, y, r, blur, alpha) {
+      const step2 = r * 0.17, base = r * 0.022;
+      ctx2.save();
+      ctx2.beginPath();
+      ctx2.arc(x, y, r * 0.97, 0, Math.PI * 2);
+      ctx2.clip();
+      for (let gy = -r; gy <= r; gy += step2) {
+        for (let gx = -r; gx <= r; gx += step2) {
+          const d = Math.hypot(gx, gy) / r;
+          if (d > 0.95) continue;
+          const k = Math.sqrt(1 - d * d);
+          const size = base * (0.45 + 0.75 * k) * (1 + blur * 0.8);
+          if (size < 0.25) continue;
+          ctx2.fillStyle = `rgba(255,255,255,${(0.85 - blur * 0.45) * alpha * (0.35 + 0.65 * k)})`;
+          ctx2.beginPath();
+          ctx2.arc(x + gx * (0.75 + 0.25 * k), y + gy * (0.75 + 0.25 * k), size, 0, Math.PI * 2);
+          ctx2.fill();
+        }
+      }
+      ctx2.restore();
+    }
+    function softStroke(path, style, width, alpha) {
+      for (let i = 4; i >= 0; i--) {
+        ctx2.globalAlpha = alpha * (i === 0 ? 0.55 : 0.12);
+        ctx2.lineWidth = width * (1 + i * 1.6);
+        ctx2.strokeStyle = style;
+        path();
+        ctx2.stroke();
+      }
+      ctx2.globalAlpha = 1;
+    }
     function draw(t) {
       const c = S / 2;
       const breath = 1 + Math.sin(t * 1.3) * 0.015 + pulse * 0.06;
@@ -720,16 +755,17 @@
       ctx2.setTransform(1, 0, 0, 1, 0, 0);
       ctx2.clearRect(0, 0, S, S);
       const glow = ctx2.createRadialGradient(c, c, R * 0.85, c, c, R * 1.22);
-      glow.addColorStop(0, rgba(COLORS[0][0], 0.22 + hover * 0.12 + pulse * 0.25));
-      glow.addColorStop(1, rgba(COLORS[0][0], 0));
+      glow.addColorStop(0, rgba(PEACH[0], 0.26 + hover * 0.12 + pulse * 0.25));
+      glow.addColorStop(0.5, rgba(TEAL[0], 0.14 + pulse * 0.12));
+      glow.addColorStop(1, rgba(TEAL[0], 0));
       ctx2.fillStyle = glow;
       ctx2.fillRect(0, 0, S, S);
       ctx2.beginPath();
       ctx2.arc(c, c, R, 0, Math.PI * 2);
       const body = ctx2.createRadialGradient(c - R * 0.3, c - R * 0.35, 0, c, c, R);
       body.addColorStop(0, "rgba(255,255,255,0.97)");
-      body.addColorStop(0.75, "rgba(244,251,252,0.95)");
-      body.addColorStop(1, "rgba(214,240,243,0.95)");
+      body.addColorStop(0.75, "rgba(250,252,252,0.97)");
+      body.addColorStop(1, "rgba(232,244,245,0.97)");
       ctx2.fillStyle = body;
       ctx2.fill();
       ctx2.save();
@@ -744,6 +780,7 @@
         const blur = Math.min(0.9, Math.abs(b.z - 0.05) * 0.9);
         const alpha = (0.95 - Math.max(0, -b.z) * 0.25) * fade;
         drawBall(x, y, r, b.col, blur, alpha);
+        if (b.digital) drawGrid(x, y, r, blur, alpha);
       });
       ctx2.restore();
       const rim = ctx2.createRadialGradient(c, c, R * 0.72, c, c, R);
@@ -754,16 +791,15 @@
       ctx2.beginPath();
       ctx2.arc(c, c, R, 0, Math.PI * 2);
       ctx2.fill();
-      ctx2.beginPath();
-      ctx2.arc(c, c, R - dpr * 0.5, 0, Math.PI * 2);
       const edge = ctx2.createLinearGradient(c - R, c - R, c + R, c + R);
-      edge.addColorStop(0, "rgba(150,226,232,0.9)");
-      edge.addColorStop(0.5, "rgba(42,170,184,0.6)");
-      edge.addColorStop(0.8, "rgba(252,196,124,0.5)");
-      edge.addColorStop(1, "rgba(150,226,232,0.9)");
-      ctx2.lineWidth = dpr * 1.2;
-      ctx2.strokeStyle = edge;
-      ctx2.stroke();
+      edge.addColorStop(0, "rgba(150,226,232,1)");
+      edge.addColorStop(0.5, "rgba(255,190,160,1)");
+      edge.addColorStop(0.8, "rgba(252,210,140,1)");
+      edge.addColorStop(1, "rgba(150,226,232,1)");
+      softStroke(() => {
+        ctx2.beginPath();
+        ctx2.arc(c, c, R - dpr, 0, Math.PI * 2);
+      }, edge, dpr * 1, 0.85);
       ctx2.save();
       ctx2.translate(c - R * 0.38, c - R * 0.5);
       ctx2.rotate(-0.6);
@@ -775,12 +811,11 @@
       ctx2.ellipse(0, 0, R * 0.4, R * 0.18, 0, 0, Math.PI * 2);
       ctx2.fill();
       ctx2.restore();
-      ctx2.beginPath();
-      ctx2.arc(c, c, R * 0.87, Math.PI * 0.2, Math.PI * 0.75);
-      ctx2.lineWidth = dpr * 1.4;
       ctx2.lineCap = "round";
-      ctx2.strokeStyle = "rgba(255,255,255,0.7)";
-      ctx2.stroke();
+      softStroke(() => {
+        ctx2.beginPath();
+        ctx2.arc(c, c, R * 0.86, Math.PI * 0.22, Math.PI * 0.72);
+      }, "#fff", dpr * 1.3, 0.9);
     }
     if (reducedMotion.matches) {
       for (let i = 0; i < 120; i++) step(1 / 60, i / 60);

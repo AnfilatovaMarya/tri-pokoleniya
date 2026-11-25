@@ -1,7 +1,8 @@
 /*
   «Живая сфера» помощника — кнопка в правом нижнем углу.
-  Стеклянный шар, внутри — мягкие объёмные шарики фирменных цветов (больше бирюзового,
-  немного кораллового и песочного), которые плавают в трёх измерениях с физикой:
+  Стеклянный шар, внутри — мягкие объёмные шарики светлых фирменных цветов (бирюзовые
+  и тёплые поровну; на бирюзовых — «цифровая» сетка мелких белых точек),
+  которые плавают в трёх измерениях с физикой:
   — шарики отталкиваются друг от друга и от стенок, слегка тянутся к центру,
     дальние и ближние размыты (глубина резкости), средние — чёткие;
   — шар «дышит» (оболочка мягко пульсирует, шарики плавают);
@@ -17,13 +18,16 @@ import { $ } from "../utils/dom.js";
 import { reducedMotion } from "../utils/media.js";
 
 // цвета: [основной, светлый, тёмный]
-const TEAL = [[42, 170, 184], [120, 214, 222], [20, 124, 140]];
-const DEEP = [[22, 132, 154], [80, 186, 204], [10, 88, 110]];
-const AQUA = [[86, 204, 214], [170, 236, 240], [40, 156, 172]];
-const CORAL = [[252, 124, 98], [255, 176, 156], [220, 90, 70]];
-const AMBER = [[252, 196, 124], [255, 222, 176], [226, 156, 84]];
-// 13 шариков: 11 бирюзовых оттенков, по одному коралловому и песочному
-const COLORS = [TEAL, DEEP, AQUA, TEAL, DEEP, CORAL, AQUA, TEAL, DEEP, AMBER, AQUA, TEAL, DEEP];
+// светлая палитра: бирюзовые и тёплые поровну; [основной, светлый, тёмный]
+const TEAL = [[110, 206, 214], [200, 240, 243], [62, 170, 182]];
+const AQUA = [[150, 224, 228], [222, 247, 248], [96, 192, 200]];
+const MINT = [[168, 230, 222], [230, 250, 246], [112, 196, 186]];
+const CORAL = [[255, 160, 138], [255, 214, 202], [242, 120, 96]];
+const PEACH = [[255, 190, 160], [255, 228, 212], [246, 152, 118]];
+const AMBER = [[255, 212, 140], [255, 238, 204], [244, 176, 90]];
+const SUN = [[255, 226, 150], [255, 244, 214], [246, 196, 96]];
+const DIGITAL = new Set([TEAL, AQUA, MINT]); // на этих шариках — сетка белых точек
+const COLORS = [TEAL, PEACH, AQUA, AMBER, CORAL, TEAL, SUN, MINT, PEACH, AQUA, AMBER, TEAL, CORAL];
 
 const REMIND_MIN = 120000; // 2 мин
 const REMIND_MAX = 180000; // 3 мин
@@ -58,6 +62,7 @@ export function initAiSphere() {
       vx: rnd(-0.1, 0.1), vy: rnd(-0.1, 0.1), vz: rnd(-0.1, 0.1),
       r: i < 5 ? rnd(0.24, 0.32) : rnd(0.13, 0.2),
       col: COLORS[i],
+      digital: DIGITAL.has(COLORS[i]),
       seed: rnd(0, 100),
     };
   });
@@ -176,6 +181,41 @@ export function initAiSphere() {
     ctx.fill();
   }
 
+  // ровная сетка белых точек, «натянутая» на шарик: к краю точки мельче и прозрачнее
+  function drawGrid(x, y, r, blur, alpha) {
+    const step = r * 0.17, base = r * 0.022;
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(x, y, r * 0.97, 0, Math.PI * 2);
+    ctx.clip();
+    for (let gy = -r; gy <= r; gy += step) {
+      for (let gx = -r; gx <= r; gx += step) {
+        const d = Math.hypot(gx, gy) / r;
+        if (d > 0.95) continue;
+        const k = Math.sqrt(1 - d * d);
+        const size = base * (0.45 + 0.75 * k) * (1 + blur * 0.8);
+        if (size < 0.25) continue;
+        ctx.fillStyle = `rgba(255,255,255,${(0.85 - blur * 0.45) * alpha * (0.35 + 0.65 * k)})`;
+        ctx.beginPath();
+        ctx.arc(x + gx * (0.75 + 0.25 * k), y + gy * (0.75 + 0.25 * k), size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    ctx.restore();
+  }
+
+  // размытая линия: несколько проходов с растущей толщиной и падающей прозрачностью
+  function softStroke(path, style, width, alpha) {
+    for (let i = 4; i >= 0; i--) {
+      ctx.globalAlpha = alpha * (i === 0 ? 0.55 : 0.12);
+      ctx.lineWidth = width * (1 + i * 1.6);
+      ctx.strokeStyle = style;
+      path();
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  }
+
   function draw(t) {
     const c = S / 2;
     const breath = 1 + Math.sin(t * 1.3) * 0.015 + pulse * 0.06;
@@ -186,8 +226,9 @@ export function initAiSphere() {
 
     // свечение вокруг
     const glow = ctx.createRadialGradient(c, c, R * 0.85, c, c, R * 1.22);
-    glow.addColorStop(0, rgba(COLORS[0][0], 0.22 + hover * 0.12 + pulse * 0.25));
-    glow.addColorStop(1, rgba(COLORS[0][0], 0));
+    glow.addColorStop(0, rgba(PEACH[0], 0.26 + hover * 0.12 + pulse * 0.25));
+    glow.addColorStop(0.5, rgba(TEAL[0], 0.14 + pulse * 0.12));
+    glow.addColorStop(1, rgba(TEAL[0], 0));
     ctx.fillStyle = glow;
     ctx.fillRect(0, 0, S, S);
 
@@ -196,8 +237,8 @@ export function initAiSphere() {
     ctx.arc(c, c, R, 0, Math.PI * 2);
     const body = ctx.createRadialGradient(c - R * 0.3, c - R * 0.35, 0, c, c, R);
     body.addColorStop(0, "rgba(255,255,255,0.97)");
-    body.addColorStop(0.75, "rgba(244,251,252,0.95)");
-    body.addColorStop(1, "rgba(214,240,243,0.95)");
+    body.addColorStop(0.75, "rgba(250,252,252,0.97)");
+    body.addColorStop(1, "rgba(232,244,245,0.97)");
     ctx.fillStyle = body;
     ctx.fill();
 
@@ -214,6 +255,7 @@ export function initAiSphere() {
       const blur = Math.min(0.9, Math.abs(b.z - 0.05) * 0.9); // глубина резкости
       const alpha = (0.95 - Math.max(0, -b.z) * 0.25) * fade;
       drawBall(x, y, r, b.col, blur, alpha);
+      if (b.digital) drawGrid(x, y, r, blur, alpha);
     });
     ctx.restore();
 
@@ -227,16 +269,12 @@ export function initAiSphere() {
     ctx.arc(c, c, R, 0, Math.PI * 2);
     ctx.fill();
 
-    ctx.beginPath();
-    ctx.arc(c, c, R - dpr * 0.5, 0, Math.PI * 2);
     const edge = ctx.createLinearGradient(c - R, c - R, c + R, c + R);
-    edge.addColorStop(0, "rgba(150,226,232,0.9)");
-    edge.addColorStop(0.5, "rgba(42,170,184,0.6)");
-    edge.addColorStop(0.8, "rgba(252,196,124,0.5)");
-    edge.addColorStop(1, "rgba(150,226,232,0.9)");
-    ctx.lineWidth = dpr * 1.2;
-    ctx.strokeStyle = edge;
-    ctx.stroke();
+    edge.addColorStop(0, "rgba(150,226,232,1)");
+    edge.addColorStop(0.5, "rgba(255,190,160,1)");
+    edge.addColorStop(0.8, "rgba(252,210,140,1)");
+    edge.addColorStop(1, "rgba(150,226,232,1)");
+    softStroke(() => { ctx.beginPath(); ctx.arc(c, c, R - dpr, 0, Math.PI * 2); }, edge, dpr * 1, 0.85);
 
     ctx.save();
     ctx.translate(c - R * 0.38, c - R * 0.5);
@@ -250,12 +288,9 @@ export function initAiSphere() {
     ctx.fill();
     ctx.restore();
 
-    ctx.beginPath();
-    ctx.arc(c, c, R * 0.87, Math.PI * 0.2, Math.PI * 0.75);
-    ctx.lineWidth = dpr * 1.4;
+    // нижний отражённый блик — размытый
     ctx.lineCap = "round";
-    ctx.strokeStyle = "rgba(255,255,255,0.7)";
-    ctx.stroke();
+    softStroke(() => { ctx.beginPath(); ctx.arc(c, c, R * 0.86, Math.PI * 0.22, Math.PI * 0.72); }, "#fff", dpr * 1.3, 0.9);
   }
 
   if (reducedMotion.matches) {
