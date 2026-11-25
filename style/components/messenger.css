@@ -22,42 +22,28 @@
   color: var(--color-ink);
 }
 
-/* «Живое облако» помощника (js/components/ai-cloud.js) */
-.ai-cloud {
+/* «Живая клетка» помощника (js/components/ai-cell.js) */
+.ai-cell {
   width: 84px;
   height: 84px;
-}
-
-/* мягкое светлое пятно под облаком — читается и на фото, и на белом */
-.ai-cloud::before {
-  content: "";
-  position: absolute;
-  inset: 6px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 255, 255, .95) 35%, rgba(255, 255, 255, .7) 60%, rgba(255, 255, 255, 0) 72%);
+  filter: drop-shadow(0 6px 14px rgba(42, 170, 184, .22));
   transition: transform .6s var(--ease);
 }
 
-.ai-cloud__svg {
-  position: relative;
+.ai-cell:hover {
+  transform: scale(1.06);
+}
+
+.ai-cell__canvas {
+  display: block;
   width: 100%;
   height: 100%;
-  overflow: visible;
-  filter: drop-shadow(0 4px 10px rgba(42, 170, 184, .28));
 }
 
-.ai-cloud__star {
-  stroke-width: .22;
-  stroke-linejoin: round;
-}
-
-.ai-cloud:hover::before {
-  transform: scale(1.12);
-}
-
-.ai-cloud:focus-visible {
+.ai-cell:focus-visible {
   outline: 2px solid var(--color-teal);
   outline-offset: 2px;
+  border-radius: 50%;
 }
 
 .messenger__toggle .icon {
@@ -68,6 +54,7 @@
 }
 
 .messenger__icon-close {
+  color: var(--color-ink);
   opacity: 0;
   transform: rotate(-90deg) scale(.6);
 }
@@ -173,7 +160,7 @@
     bottom: 16px;
   }
 
-  .ai-cloud {
+  .ai-cell {
     width: 72px;
     height: 72px;
   }

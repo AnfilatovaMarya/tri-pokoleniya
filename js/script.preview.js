@@ -548,54 +548,65 @@
     });
   }
 
-  // js/components/ai-cloud.js
-  var NS = "http://www.w3.org/2000/svg";
-  var STAR = "M0,-1 C0.14,-0.14 0.14,-0.14 1,0 C0.14,0.14 0.14,0.14 0,1 C-0.14,0.14 -0.14,0.14 -1,0 C-0.14,-0.14 -0.14,-0.14 0,-1Z";
-  var TEAL = "#2aaab8";
-  var CORAL = "#fc7c62";
-  var AMBER = "#fcc47c";
-  var STARS = [
-    { x: 0, y: -2, r: 15, c: TEAL },
-    { x: -16, y: 9, r: 10, c: CORAL },
-    { x: 15, y: 11, r: 9, c: AMBER },
-    { x: -5, y: 20, r: 6, c: TEAL },
-    { x: 19, y: -12, r: 7, c: CORAL },
-    { x: -18, y: -12, r: 6.5, c: AMBER },
-    { x: 5, y: -22, r: 4.5, c: TEAL },
-    { x: -27, y: 1, r: 4, c: TEAL },
-    { x: 27, y: 1, r: 4, c: CORAL },
-    { x: 9, y: 24, r: 3.5, c: AMBER }
-  ];
-  function initAiCloud() {
+  // js/components/ai-cell.js
+  var TEAL = [42, 170, 184];
+  var CORAL = [252, 124, 98];
+  var AMBER = [252, 196, 124];
+  var rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+  var rand = (a, b) => a + Math.random() * (b - a);
+  function initAiCell() {
     const toggle = $("[data-messenger-toggle]");
-    const svg = $("[data-ai-cloud]", toggle || document);
     const root = $("[data-messenger]");
-    if (!toggle || !svg || !root) return;
-    const stars = STARS.map((s, i) => {
-      const el = document.createElementNS(NS, "path");
-      el.setAttribute("d", STAR);
-      el.setAttribute("fill", s.c);
-      el.setAttribute("stroke", s.c);
-      el.setAttribute("class", "ai-cloud__star");
-      svg.appendChild(el);
+    const canvas = $("[data-ai-cell]", toggle || document);
+    if (!toggle || !root || !canvas) return;
+    const ctx2 = canvas.getContext("2d");
+    if (!ctx2) return;
+    let W = 0, H = 0, R = 0;
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 3);
+      const size = canvas.clientWidth || 84;
+      canvas.width = Math.round(size * dpr);
+      canvas.height = Math.round(size * dpr);
+      ctx2.setTransform(dpr, 0, 0, dpr, 0, 0);
+      W = H = size;
+      R = size * 0.4;
+    }
+    resize();
+    new ResizeObserver(resize).observe(canvas);
+    const palette = [TEAL, CORAL, AMBER];
+    const stars = Array.from({ length: 30 }, (_, i) => {
+      const inNucleus = i < 14;
       return {
-        ...s,
-        el,
-        i,
-        p: Math.random() * Math.PI * 2,
-        // фаза
-        f: 0.6 + Math.random() * 0.6,
-        // частота «плавания»
-        ring: i / STARS.length * Math.PI * 2,
-        // место в кольце (открытое меню)
-        pulse: 0
+        inNucleus,
+        a: rand(0, Math.PI * 2),
+        // угол на орбите
+        d: inNucleus ? rand(0.05, 0.32) : rand(0.45, 0.8),
+        // расстояние от центра ядра / клетки
+        sp: rand(0.15, 0.45) * (Math.random() < 0.5 ? -1 : 1),
+        // скорость
+        s: inNucleus ? rand(0.035, 0.07) : rand(0.03, 0.06),
+        // размер
+        c: inNucleus ? Math.random() < 0.5 ? [255, 255, 255] : AMBER : palette[i % 3],
+        p: rand(0, Math.PI * 2)
       };
     });
-    let hover = 0, hoverT = 0;
-    let open2 = 0, openT = 0;
-    let lean = { x: 0, y: 0 }, leanT = { x: 0, y: 0 };
+    const organelles = Array.from({ length: 4 }, (_, i) => ({
+      a: i / 4 * Math.PI * 2 + rand(-0.3, 0.3),
+      d: rand(0.55, 0.72),
+      sp: rand(0.05, 0.12),
+      rot: rand(0, Math.PI),
+      c: [TEAL, AMBER, CORAL, TEAL][i],
+      len: rand(0.14, 0.2)
+    }));
+    const blobs = [
+      { c: TEAL, a: 0, sp: 0.23, d: 0.35 },
+      { c: AMBER, a: 2.1, sp: -0.19, d: 0.4 },
+      { c: CORAL, a: 4.2, sp: 0.15, d: 0.3 }
+    ];
+    let hover = 0, hoverT = 0, open2 = 0, openT = 0;
+    const lean = { x: 0, y: 0 }, leanT = { x: 0, y: 0 };
     let gesture = null;
-    let nextGesture = performance.now() + 4e3;
+    let nextGesture = performance.now() + 3500;
     toggle.addEventListener("pointerenter", () => {
       hoverT = 1;
     });
@@ -608,70 +619,168 @@
       const dx = e.clientX - (r.left + r.width / 2);
       const dy = e.clientY - (r.top + r.height / 2);
       const d = Math.hypot(dx, dy);
-      const k = d < 320 ? (1 - d / 320) * 5 : 0;
-      leanT = d ? { x: dx / d * k, y: dy / d * k } : { x: 0, y: 0 };
+      const k = d < 360 ? 1 - d / 360 : 0;
+      leanT.x = d ? dx / d * k : 0;
+      leanT.y = d ? dy / d * k : 0;
     }, { passive: true });
     new MutationObserver(() => {
       openT = root.classList.contains("is-open") ? 1 : 0;
     }).observe(root, { attributes: true, attributeFilter: ["class"] });
-    const ease = (x) => x < 0.5 ? 2 * x * x : 1 - (-2 * x + 2) ** 2 / 2;
-    function startGesture(now) {
-      const kinds = ["twinkle", "swirl", "hop"];
-      gesture = { kind: kinds[Math.floor(Math.random() * kinds.length)], t0: now };
-      nextGesture = now + 7e3 + Math.random() * 5e3;
+    function star(x, y, s, rot) {
+      const k = 0.16;
+      ctx2.save();
+      ctx2.translate(x, y);
+      ctx2.rotate(rot);
+      ctx2.beginPath();
+      ctx2.moveTo(0, -s);
+      ctx2.bezierCurveTo(s * k, -s * k, s * k, -s * k, s, 0);
+      ctx2.bezierCurveTo(s * k, s * k, s * k, s * k, 0, s);
+      ctx2.bezierCurveTo(-s * k, s * k, -s * k, s * k, -s, 0);
+      ctx2.bezierCurveTo(-s * k, -s * k, -s * k, -s * k, 0, -s);
+      ctx2.closePath();
+      ctx2.fill();
+      ctx2.lineJoin = "round";
+      ctx2.lineWidth = s * 0.25;
+      ctx2.stroke();
+      ctx2.restore();
     }
-    function frame(now) {
+    function wobblyPath(cx, cy, r, t, amp, seed) {
+      ctx2.beginPath();
+      const n = 72;
+      for (let i = 0; i <= n; i++) {
+        const a = i / n * Math.PI * 2;
+        const rr = r * (1 + amp * Math.sin(3 * a + t * 0.9 + seed) + amp * 0.6 * Math.sin(5 * a - t * 1.3 + seed * 2) + amp * 0.4 * Math.sin(2 * a + t * 0.5));
+        const x = cx + Math.cos(a) * rr, y = cy + Math.sin(a) * rr;
+        if (i) ctx2.lineTo(x, y);
+        else ctx2.moveTo(x, y);
+      }
+      ctx2.closePath();
+    }
+    function draw(now) {
       const t = now / 1e3;
-      hover += (hoverT - hover) * 0.12;
+      hover += (hoverT - hover) * 0.1;
       open2 += (openT - open2) * 0.12;
-      lean.x += (leanT.x - lean.x) * 0.08;
-      lean.y += (leanT.y - lean.y) * 0.08;
-      if (!gesture && !openT && now > nextGesture) startGesture(now);
-      let swirl = 0, hop = 0;
+      lean.x += (leanT.x - lean.x) * 0.06;
+      lean.y += (leanT.y - lean.y) * 0.06;
+      if (!gesture && !openT && now > nextGesture) {
+        gesture = { kind: ["breath", "sparkle", "stretch"][Math.floor(Math.random() * 3)], t0: now };
+        nextGesture = now + 6500 + Math.random() * 5e3;
+      }
+      let breath = 0, sparkle = 0, stretch = 0;
       if (gesture) {
         const g = (now - gesture.t0) / 1e3;
-        if (gesture.kind === "swirl") {
-          const k = Math.min(1, g / 1.6);
-          swirl = ease(k) * Math.PI * 2;
-          if (k >= 1) gesture = null;
-        } else if (gesture.kind === "hop") {
-          const k = Math.min(1, g / 0.9);
-          hop = Math.sin(k * Math.PI) * -6;
-          if (k >= 1) gesture = null;
-        } else {
-          stars.forEach((s) => {
-            const local = g - s.i * 0.07;
-            s.pulse = local > 0 && local < 0.5 ? Math.sin(local / 0.5 * Math.PI) : 0;
-          });
-          if (g > 0.5 + stars.length * 0.07) gesture = null;
-        }
+        const dur = gesture.kind === "stretch" ? 1.8 : 1.1;
+        const k = Math.sin(Math.min(1, g / dur) * Math.PI);
+        if (gesture.kind === "breath") breath = k;
+        if (gesture.kind === "sparkle") sparkle = k;
+        if (gesture.kind === "stretch") stretch = k;
+        if (g > dur) gesture = null;
       }
-      const spread = 1 + hover * 0.14;
-      stars.forEach((s) => {
-        const fx = Math.sin(t * s.f + s.p) * 1.8;
-        const fy = Math.cos(t * s.f * 0.8 + s.p) * 1.8;
-        let x = s.x * spread + fx + lean.x * (0.6 + s.r / 20);
-        let y = s.y * spread + fy + lean.y * (0.6 + s.r / 20) + hop * (1 - s.r / 30);
-        if (swirl && s.i) {
-          const c = Math.cos(swirl), sn = Math.sin(swirl);
-          [x, y] = [x * c - y * sn, x * sn + y * c];
-        }
-        const a = s.ring + t * 0.6;
-        const rx = Math.cos(a) * 26, ry = Math.sin(a) * 26;
-        x = x + (rx - x) * open2;
-        y = y + (ry - y) * open2;
-        const twinkle = 1 + Math.sin(t * 1.7 + s.p * 2) * 0.08 + s.pulse * 0.4;
-        const size = s.r * twinkle * (1 - open2 * 0.45) * (1 + hover * 0.06);
-        const rot = Math.sin(t * 0.7 + s.p) * 14 + s.pulse * 45 + open2 * 45;
-        s.el.setAttribute("transform", `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${rot.toFixed(1)}) scale(${size.toFixed(2)})`);
+      const speed = 1 + hover * 0.8;
+      const cx = W / 2, cy = H / 2;
+      const Rm = R * (1 + 0.035 * Math.sin(t * 1.4) + breath * 0.06 + hover * 0.04);
+      const inner = 1 - open2 * 0.65;
+      ctx2.clearRect(0, 0, W, H);
+      const glow = ctx2.createRadialGradient(cx, cy, Rm * 0.8, cx, cy, Rm * 1.25);
+      glow.addColorStop(0, rgba(TEAL, 0.16 + hover * 0.1));
+      glow.addColorStop(1, rgba(TEAL, 0));
+      ctx2.fillStyle = glow;
+      ctx2.fillRect(0, 0, W, H);
+      wobblyPath(cx, cy, Rm, t * speed, 0.014, 0);
+      const body = ctx2.createRadialGradient(cx - Rm * 0.35, cy - Rm * 0.4, Rm * 0.1, cx, cy, Rm * 1.05);
+      body.addColorStop(0, "rgba(255,255,255,0.96)");
+      body.addColorStop(0.6, "rgba(236,248,249,0.86)");
+      body.addColorStop(1, rgba(TEAL, 0.32));
+      ctx2.fillStyle = body;
+      ctx2.fill();
+      ctx2.save();
+      ctx2.clip();
+      blobs.forEach((b) => {
+        const a = b.a + t * b.sp * speed;
+        const x = cx + Math.cos(a) * Rm * b.d, y = cy + Math.sin(a) * Rm * b.d;
+        const g = ctx2.createRadialGradient(x, y, 0, x, y, Rm * 0.75);
+        g.addColorStop(0, rgba(b.c, 0.3 * inner));
+        g.addColorStop(1, rgba(b.c, 0));
+        ctx2.fillStyle = g;
+        ctx2.fillRect(0, 0, W, H);
       });
-      requestAnimationFrame(frame);
+      organelles.forEach((o) => {
+        const a = o.a + t * o.sp * speed;
+        const x = cx + Math.cos(a) * Rm * o.d, y = cy + Math.sin(a) * Rm * o.d;
+        ctx2.save();
+        ctx2.translate(x, y);
+        ctx2.rotate(o.rot + t * 0.3);
+        ctx2.beginPath();
+        ctx2.ellipse(0, 0, Rm * o.len, Rm * o.len * 0.42, 0, 0, Math.PI * 2);
+        ctx2.fillStyle = rgba(o.c, 0.28 * inner);
+        ctx2.strokeStyle = rgba(o.c, 0.65 * inner);
+        ctx2.lineWidth = 0.8;
+        ctx2.fill();
+        ctx2.stroke();
+        ctx2.restore();
+      });
+      const nx = cx + Rm * (0.06 + lean.x * 0.14) + Math.sin(t * 0.6) * Rm * 0.04;
+      const ny = cy + Rm * (0.04 + lean.y * 0.14) + Math.cos(t * 0.5) * Rm * 0.04;
+      const Rn = Rm * (0.42 + hover * 0.04 + breath * 0.03);
+      ctx2.save();
+      ctx2.translate(nx, ny);
+      ctx2.scale(1 + stretch * 0.16, 1 - stretch * 0.1);
+      wobblyPath(0, 0, Rn, t * speed * 1.3, 0.04, 1.7);
+      const core = ctx2.createRadialGradient(-Rn * 0.25, -Rn * 0.3, Rn * 0.05, 0, 0, Rn);
+      core.addColorStop(0, rgba(AMBER, 0.95 * inner + 0.05));
+      core.addColorStop(0.5, rgba(CORAL, 0.85 * inner + 0.05));
+      core.addColorStop(1, rgba(TEAL, 0.8 * inner + 0.05));
+      ctx2.fillStyle = core;
+      ctx2.fill();
+      ctx2.lineWidth = 1;
+      ctx2.strokeStyle = `rgba(255,255,255,${0.7 * inner})`;
+      ctx2.stroke();
+      const nl = ctx2.createRadialGradient(Rn * 0.15, Rn * 0.12, 0, Rn * 0.15, Rn * 0.12, Rn * 0.38);
+      nl.addColorStop(0, rgba(CORAL, 0.75 * inner));
+      nl.addColorStop(1, rgba(CORAL, 0));
+      ctx2.fillStyle = nl;
+      ctx2.beginPath();
+      ctx2.arc(Rn * 0.15, Rn * 0.12, Rn * 0.38, 0, Math.PI * 2);
+      ctx2.fill();
+      ctx2.restore();
+      stars.forEach((s) => {
+        const a = s.a + t * s.sp * speed;
+        const ox = s.inNucleus ? nx : cx, oy = s.inNucleus ? ny : cy;
+        const dist = (s.inNucleus ? Rn / 0.42 : Rm) * s.d * (1 + Math.sin(t * 0.8 + s.p) * 0.06);
+        const x = ox + Math.cos(a) * dist, y = oy + Math.sin(a) * dist;
+        const tw = 0.55 + 0.45 * Math.sin(t * 2.3 * speed + s.p) + sparkle * 0.6;
+        const size = Rm * s.s * (0.8 + tw * 0.5 + sparkle * 0.5);
+        const alpha = Math.min(1, 0.35 + tw * 0.6) * inner;
+        ctx2.fillStyle = rgba(s.c, alpha);
+        ctx2.strokeStyle = rgba(s.c, alpha);
+        star(x, y, size, a * 0.5 + t * 0.4);
+      });
+      ctx2.restore();
+      wobblyPath(cx, cy, Rm, t * speed, 0.014, 0);
+      ctx2.lineWidth = 1.4;
+      ctx2.strokeStyle = rgba(TEAL, 0.55 + hover * 0.2);
+      ctx2.stroke();
+      wobblyPath(cx, cy, Rm * 0.93, t * speed, 0.014, 0.4);
+      ctx2.lineWidth = 1;
+      ctx2.strokeStyle = "rgba(255,255,255,0.75)";
+      ctx2.stroke();
+      const hl = ctx2.createRadialGradient(cx - Rm * 0.42, cy - Rm * 0.48, 0, cx - Rm * 0.42, cy - Rm * 0.48, Rm * 0.42);
+      hl.addColorStop(0, "rgba(255,255,255,0.9)");
+      hl.addColorStop(1, "rgba(255,255,255,0)");
+      ctx2.fillStyle = hl;
+      ctx2.beginPath();
+      ctx2.ellipse(cx - Rm * 0.42, cy - Rm * 0.48, Rm * 0.42, Rm * 0.26, -0.6, 0, Math.PI * 2);
+      ctx2.fill();
     }
     if (reducedMotion.matches) {
-      stars.forEach((s) => s.el.setAttribute("transform", `translate(${s.x} ${s.y}) scale(${s.r})`));
+      draw(0);
       return;
     }
-    requestAnimationFrame(frame);
+    const loop = (now) => {
+      draw(now);
+      requestAnimationFrame(loop);
+    };
+    requestAnimationFrame(loop);
   }
 
   // js/components/cursor.js
@@ -1337,7 +1446,7 @@ void main(){
     initBookingForm();
     initDirectionPrefill();
     initMessenger();
-    initAiCloud();
+    initAiCell();
     initCursor();
     initParallax();
     initMagnetic();

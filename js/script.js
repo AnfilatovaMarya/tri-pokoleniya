@@ -23,7 +23,7 @@ import { initModals } from "./components/modal.js";
 import { initBookingForm } from "./components/booking-form.js";
 import { initDirectionPrefill } from "./components/direction-prefill.js";
 import { initMessenger } from "./components/messenger.js";
-import { initAiCloud } from "./components/ai-cloud.js";
+import { initAiCell } from "./components/ai-cell.js";
 import { initCursor } from "./components/cursor.js";
 import { initParallax } from "./components/parallax.js";
 import { initMagnetic } from "./components/magnetic.js";
@@ -51,7 +51,7 @@ function initApp() {
   initBookingForm();
   initDirectionPrefill();
   initMessenger();
-  initAiCloud();
+  initAiCell();
   initCursor();
   initParallax();
   initMagnetic();
