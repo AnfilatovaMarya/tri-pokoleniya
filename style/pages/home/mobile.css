@@ -405,6 +405,11 @@
     padding: 4rem 0 0;
   }
 
+  .tour__title {
+    margin-top: 0;
+    line-height: 1.02;
+  }
+
   .tour__aside {
     margin-top: 1.6rem;
   }

@@ -4,8 +4,14 @@
   padding: 4.9rem 0 8rem;
 }
 
+/* отступ от линии до заголовка — как у «Врачей» */
+.tour__title {
+  margin-top: 5.9rem;
+  line-height: 8.8rem;
+}
+
 .tour__aside {
-  margin-top: 7.2rem;
+  margin-top: 13.1rem;
 }
 
 .tour__lead {
