@@ -176,6 +176,7 @@
   .generations__item:nth-child(n) {
     grid-column: auto;
     justify-self: stretch;
+    width: auto;
   }
 
   .generations__item--minor:first-child {

@@ -113,7 +113,7 @@ Asset::getInstance()->addString('<script type="module" src="' . SITE_TEMPLATE_PA
 | header             | `bitrix:menu` (top), телефон — включаемая область | ссылки «Взрослым/Детям» с `data-tab-link` переключают вкладки |
 | mobile-menu        | `bitrix:menu` (mobile)                            | |
 | hero               | включаемые области / свойства страницы           | видео и постер — файлы |
-| generations        | `bitrix:news.list` или статичный блок             | буква, возраст (X/Y/Z), номер, видео, постер, заголовок, текст; Baby Boom и Alpha — `generations__item--minor` + `gen-card--minor` (только название и возраст вертикально; Baby Boom — у левой линии контента, Alpha — у правой); кадрирование видео — `--zoom`, `--focus`, `--origin` у `.gen-card__media` |
+| generations        | `bitrix:news.list` или статичный блок             | буква, возраст (X/Y/Z), номер, видео, постер, заголовок, текст; Baby Boom и Alpha — `generations__item--minor` + `gen-card--minor` (только название и возраст вертикально; Baby Boom — у левой линии контента, Alpha — у правой; X и Z — ровно по две ячейки сетки, Y — по центру между ними); кадрирование видео — `--zoom`, `--focus`, `--origin` у `.gen-card__media` |
 | tour               | включаемая область                                | «Посмотрите клинику изнутри»: интерактивный осмотр широкого рендера (WebGL, `js/components/interior-tour.js`), метки `data-tour-pin` с `data-u`/`data-v`, кнопка «Галерея интерьера» |
 | directions         | `bitrix:news.list`, инфоблок «Направления»        | два раздела: взрослое / детское; `data-direction` = название |
 | centers            | `bitrix:news.list`, инфоблок «Центры компетенций» | название, анонс, иконка (id символа спрайта), фото превью (`data-preview`) |

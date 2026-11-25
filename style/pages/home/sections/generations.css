@@ -12,12 +12,13 @@
 
 .generations__list {
   display: grid;
-  /* X, Y, Z — по центру области контента (той же, что у «Центров компетенций»);
-     Baby Boom — у левой линии контента, Alpha — у правой (между ними — гибкие поля) */
-  grid-template-columns: var(--gen-minor) 1fr 27rem 7.7rem 27rem 7.7rem 27rem 1fr var(--gen-minor);
+  /* 9 ячеек сетки от 3-й линии до последней.
+     X — от 4-й до 6-й линии, Z — от 9-й до 11-й, Y — по центру между ними;
+     Baby Boom — у левой линии контента, Alpha — у правой */
+  grid-template-columns: repeat(9, var(--col));
   align-items: start;
   margin: 9rem 0 0 calc(var(--col) * 2);
-  --gen-minor: 3.8rem; /* толщина вертикальной подписи */
+  --gen-card: calc(var(--col) * 2 + 1px); /* карточка — от линии до линии */
 }
 
 .generations__item--offset {
@@ -30,9 +31,9 @@
 }
 
 .generations__item:nth-child(1) { grid-column: 1; justify-self: start; }
-.generations__item:nth-child(2) { grid-column: 3; }
-.generations__item:nth-child(3) { grid-column: 5; }
-.generations__item:nth-child(4) { grid-column: 7; }
+.generations__item:nth-child(2) { grid-column: 2 / 4; width: var(--gen-card); }
+.generations__item:nth-child(3) { grid-column: 4 / 7; justify-self: center; width: var(--gen-card); }
+.generations__item:nth-child(4) { grid-column: 7 / 9; width: var(--gen-card); }
 .generations__item:nth-child(5) { grid-column: 9; justify-self: end; }
 
 .gen-card {
