@@ -19,45 +19,57 @@
   width: 64px;
   height: 64px;
   border-radius: 50%;
-  background: var(--color-teal);
-  color: #fff;
-  box-shadow: 0 10px 30px rgba(47, 183, 193, .35);
-  transition: transform .5s var(--ease);
+  color: var(--color-ink);
 }
 
-.messenger__toggle::before {
+/* «Живое облако» помощника (js/components/ai-cloud.js) */
+.ai-cloud {
+  width: 84px;
+  height: 84px;
+}
+
+/* мягкое светлое пятно под облаком — читается и на фото, и на белом */
+.ai-cloud::before {
   content: "";
   position: absolute;
-  inset: 0;
-  border: 1px solid var(--color-teal);
+  inset: 6px;
   border-radius: 50%;
-  animation: ping 2.4s var(--ease) infinite;
+  background: radial-gradient(circle, rgba(255, 255, 255, .95) 35%, rgba(255, 255, 255, .7) 60%, rgba(255, 255, 255, 0) 72%);
+  transition: transform .6s var(--ease);
 }
 
-.messenger__toggle:hover {
-  transform: scale(1.07);
+.ai-cloud__svg {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 4px 10px rgba(42, 170, 184, .28));
+}
+
+.ai-cloud__star {
+  stroke-width: .22;
+  stroke-linejoin: round;
+}
+
+.ai-cloud:hover::before {
+  transform: scale(1.12);
+}
+
+.ai-cloud:focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 2px;
 }
 
 .messenger__toggle .icon {
   position: absolute;
-  width: 28px;
-  height: 28px;
+  width: 22px;
+  height: 22px;
   transition: transform .5s var(--ease), opacity .3s;
 }
 
 .messenger__icon-close {
   opacity: 0;
-  transform: rotate(-90deg);
-}
-
-.messenger.is-open .messenger__toggle::before {
-  animation: none;
-  opacity: 0;
-}
-
-.messenger.is-open .messenger__icon-open {
-  opacity: 0;
-  transform: rotate(90deg);
+  transform: rotate(-90deg) scale(.6);
 }
 
 .messenger.is-open .messenger__icon-close {
@@ -99,12 +111,34 @@
   transform: none;
 }
 
-.messenger.is-open .messenger__link:nth-child(1) { transition-delay: .15s; }
-.messenger.is-open .messenger__link:nth-child(2) { transition-delay: .1s; }
-.messenger.is-open .messenger__link:nth-child(3) { transition-delay: .05s; }
+.messenger.is-open .messenger__link:nth-child(1) { transition-delay: .2s; }
+.messenger.is-open .messenger__link:nth-child(2) { transition-delay: .15s; }
+.messenger.is-open .messenger__link:nth-child(3) { transition-delay: .1s; }
+.messenger.is-open .messenger__link:nth-child(4) { transition-delay: .05s; }
 
 .messenger__link:hover {
   transform: scale(1.1);
+}
+
+.messenger__link--voice {
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, #2aaab8 0%, #2aaab8 35%, #fc7c62 75%, #fcc47c 100%);
+}
+
+.messenger__link--voice .icon {
+  width: 28px;
+  height: 28px;
+}
+
+/* лёгкая пульсация: «помощник слушает» */
+.messenger.is-open .messenger__link--voice::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border: 1px solid #2aaab8;
+  border-radius: 50%;
+  animation: ping 2.4s var(--ease) infinite;
 }
 
 .messenger__link--whatsapp { background: #25d366; }
@@ -139,9 +173,9 @@
     bottom: 16px;
   }
 
-  .messenger__toggle {
-    width: 56px;
-    height: 56px;
+  .ai-cloud {
+    width: 72px;
+    height: 72px;
   }
 
   .messenger__tip {

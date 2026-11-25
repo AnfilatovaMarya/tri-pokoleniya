@@ -108,6 +108,9 @@
     <symbol id="close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
       <path d="M6 6l12 12M18 6L6 18"/>
     </symbol>
+    <symbol id="mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M9 21h6"/>
+    </symbol>
     <symbol id="message" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
       <path d="M4 5.5h16v10.5H9.5L5.5 19.5V16H4z"/>
       <path d="M8 9.5h8M8 12.5h5" stroke-linecap="round"/>
@@ -1039,6 +1042,11 @@
   <!-- Кнопка мессенджеров. Ссылки — в настройках сайта (включаемая область) -->
   <div class="messenger" data-messenger>
     <div class="messenger__list" id="messenger-list">
+      <!-- Голосовой помощник по клинике (пока только визуально) -->
+      <button class="messenger__link messenger__link--voice" type="button" aria-label="Голосовой помощник" data-voice-assistant>
+        <span class="messenger__tip">Голосовой помощник</span>
+        <svg class="icon"><use href="#mic"></use></svg>
+      </button>
       <a class="messenger__link messenger__link--whatsapp" href="https://wa.me/78009876656" target="_blank" rel="noopener" aria-label="WhatsApp">
         <span class="messenger__tip">WhatsApp</span>
         <svg class="icon"><use href="#whatsapp"></use></svg>
@@ -1056,8 +1064,9 @@
         <svg class="icon"><use href="#vk"></use></svg>
       </a>
     </div>
-    <button class="messenger__toggle" type="button" aria-label="Написать нам" aria-controls="messenger-list" aria-expanded="false" data-messenger-toggle>
-      <svg class="icon messenger__icon-open"><use href="#message"></use></svg>
+    <!-- «Живое облако» помощника: звёзды рисует js/components/ai-cloud.js -->
+    <button class="messenger__toggle ai-cloud" type="button" aria-label="Помощник клиники и мессенджеры" aria-controls="messenger-list" aria-expanded="false" data-messenger-toggle>
+      <svg class="ai-cloud__svg" viewBox="-40 -40 80 80" aria-hidden="true" data-ai-cloud></svg>
       <svg class="icon messenger__icon-close"><use href="#close"></use></svg>
     </button>
   </div>

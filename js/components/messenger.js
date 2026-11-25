@@ -1,6 +1,8 @@
-/* Кнопка мессенджеров: открывает список, закрывается кликом мимо или Esc */
+/* Кнопка помощника («живое облако»): открывает голосового помощника и мессенджеры,
+   закрывается кликом мимо или Esc */
 
 import { $ } from "../utils/dom.js";
+import { showToast } from "./toast.js";
 
 export function initMessenger() {
   const root = $("[data-messenger]");
@@ -21,5 +23,10 @@ export function initMessenger() {
   });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") setOpen(false);
+  });
+
+  // голосовой помощник — пока только визуально
+  $("[data-voice-assistant]", root)?.addEventListener("click", () => {
+    showToast("Голосовой помощник скоро появится — он поможет записаться к врачу и найти нужное на сайте", 4200);
   });
 }
