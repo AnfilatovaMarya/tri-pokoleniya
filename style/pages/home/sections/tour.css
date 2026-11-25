@@ -24,8 +24,17 @@
   margin-top: 5.6rem;
   overflow: hidden;
   background: var(--color-bg-soft);
+  touch-action: pan-y; /* вертикальный свайп — прокрутка страницы, горизонтальный — осмотр */
   user-select: none;
   -webkit-user-select: none;
+}
+
+.tour__viewer.is-live {
+  cursor: grab;
+}
+
+.tour__viewer.is-dragging {
+  cursor: grabbing;
 }
 
 .tour__img,
@@ -42,17 +51,22 @@
 
 .tour__canvas {
   opacity: 0;
-  cursor: grab;
-  touch-action: pan-y;
+  pointer-events: none;
   transition: opacity .8s var(--ease);
 }
 
-.tour__viewer.is-live .tour__canvas {
+.tour__viewer.is-gl .tour__canvas {
   opacity: 1;
 }
 
-.tour__viewer.is-dragging .tour__canvas {
-  cursor: grabbing;
+/* плоский режим (без WebGL): картинка двигается и масштабируется целиком */
+.tour__viewer.is-flat .tour__img {
+  right: auto;
+  bottom: auto;
+  max-width: none;
+  object-fit: fill;
+  will-change: transform;
+  pointer-events: none;
 }
 
 /* в полноэкранном режиме */

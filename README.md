@@ -9,7 +9,7 @@
 ```
 tri-pokoleniya/
 ├── index.html                 главная (с пометками, где header.php / footer.php и какие компоненты)
-├── services.html, news.html, reviews.html, gallery.html   временные страницы-заглушки разделов
+├── services.html, news.html, reviews.html   временные страницы-заглушки разделов
 ├── assets/
 │   ├── fonts/                 Manrope Variable (woff2: кириллица, латиница, греческий)
 │   ├── videos/                hero.mp4, gen-x / gen-y / gen-z.mp4
@@ -145,7 +145,7 @@ Asset::getInstance()->addString('<script type="module" src="' . SITE_TEMPLATE_PA
 - Подключить отправку формы записи.
 - Заменить демонстрационный контент: имена и фото врачей, списки направлений.
 - Блок «Посмотрите клинику изнутри» показывает ИИ-рендер ресепшена — заменить на реальное фото или 360-панораму
-  (`assets/images/home/tour-reception-*.webp`, угол обзора кадра — `data-fov`). Страница `gallery.html` — заглушка.
+  (`assets/images/home/tour-reception-*.webp`, угол обзора кадра — `data-fov`). Галерея интерьера — всплывающее окно `#modal-gallery`.
 - Ссылки мессенджеров (Messenger, Telegram, ВКонтакте), политики обработки данных, лицензий — на реальные.
 - Страницы `services.html`, `news.html`, `reviews.html` — заглушки, заменить разделами сайта.
 - Поиск в шапке (`data-search`) — подключить `bitrix:search.title` или убрать кнопку.

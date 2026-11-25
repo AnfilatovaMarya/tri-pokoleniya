@@ -730,194 +730,314 @@ void main(){
   if(d.z<=0.||uv.x<0.||uv.x>1.||uv.y<0.||uv.y>1.){gl_FragColor=vec4(.97,.97,.97,1.);return;}
   gl_FragColor=texture2D(img,uv);
 }`;
-  var FOV_START = 62 * Math.PI / 180;
-  var FOV_MIN = 26 * Math.PI / 180;
   function initInteriorTour() {
     $$("[data-interior-tour]").forEach(setup);
   }
   function setup(root) {
     const img = $(".tour__img", root);
     const canvas = $(".tour__canvas", root);
-    if (!img || !canvas || location.protocol === "file:") return;
-    const gl = canvas.getContext("webgl", { antialias: false, preserveDrawingBuffer: false });
-    if (!gl) return;
-    const srcFov = (parseFloat(root.dataset.fov) || 100) * Math.PI / 180;
-    const tanH = Math.tan(srcFov / 2);
-    let tanV = tanH / 2;
-    const shader = (type, src) => {
-      const sh = gl.createShader(type);
-      gl.shaderSource(sh, src);
-      gl.compileShader(sh);
-      return sh;
-    };
-    const prog = gl.createProgram();
-    gl.attachShader(prog, shader(gl.VERTEX_SHADER, VERT));
-    gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, FRAG));
-    gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
-    gl.useProgram(prog);
-    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-    const loc = gl.getAttribLocation(prog, "p");
-    gl.enableVertexAttribArray(loc);
-    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    const u = (n) => gl.getUniformLocation(prog, n);
-    const cam = { yaw: 0, pitch: 0, fov: FOV_START };
-    const target = { yaw: 0, pitch: 0, fov: FOV_START };
-    let fovMax = FOV_START;
-    let ready = false;
-    let touched = false;
-    let visible = false;
-    const t0 = performance.now();
-    const aspect = () => canvas.width / Math.max(1, canvas.height);
-    const viewDir = (ax, ay, s) => {
-      const tf = Math.tan(s.fov / 2);
-      let x = ax * tf * aspect(), y = ay * tf, z = 1;
-      const l = Math.hypot(x, y, z);
-      x /= l;
-      y /= l;
-      z /= l;
-      const cp = Math.cos(s.pitch), sp = Math.sin(s.pitch);
-      [y, z] = [y * cp + z * sp, -y * sp + z * cp];
-      const cy = Math.cos(s.yaw), sy = Math.sin(s.yaw);
-      [x, z] = [x * cy + z * sy, -x * sy + z * cy];
-      return [x, y, z];
-    };
-    const fits = (s) => {
-      for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1], [0, 1], [0, -1], [1, 0], [-1, 0]]) {
-        const [x, y, z] = viewDir(a, b, s);
-        if (z <= 0) return false;
-        const uu = 0.5 + x / z / (2 * tanH);
-        const vv = 0.5 - y / z / (2 * tanV);
-        if (uu < -1e-3 || uu > 1.001 || vv < -1e-3 || vv > 1.001) return false;
-      }
-      return true;
-    };
-    const computeFovMax = () => {
-      const s = { yaw: 0, pitch: 0, fov: 1.6 };
-      for (let i = 0; i < 80 && !fits(s); i++) s.fov *= 0.97;
-      fovMax = s.fov;
-    };
-    const clampTarget = () => {
-      target.fov = Math.min(fovMax, Math.max(FOV_MIN, target.fov));
-      const s = { ...target };
-      for (let i = 0; i < 60 && !fits(s); i++) {
-        s.yaw *= 0.93;
-        s.pitch *= 0.93;
-      }
-      target.yaw = s.yaw;
-      target.pitch = s.pitch;
-    };
+    if (!img) return;
+    const hint = $("[data-tour-hint]", root);
     const pins = $$("[data-tour-pin]", root).map((el) => ({
       el,
       u: parseFloat(el.dataset.u),
       v: parseFloat(el.dataset.v),
       btn: $(".tour-pin__dot", el)
     }));
-    const closePins = (except) => pins.forEach((p) => {
-      if (p === except) return;
-      p.el.classList.remove("is-open");
-      p.btn.setAttribute("aria-expanded", "false");
-    });
-    pins.forEach((p) => {
-      p.btn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        const open2 = !p.el.classList.contains("is-open");
-        closePins(p);
-        p.el.classList.toggle("is-open", open2);
-        p.btn.setAttribute("aria-expanded", String(open2));
-        stopIdle();
-      });
-    });
-    root.addEventListener("click", (e) => {
-      if (!e.target.closest("[data-tour-pin]")) closePins();
-    });
-    const project = (uu, vv) => {
-      let x = (uu - 0.5) * 2 * tanH, y = -(vv - 0.5) * 2 * tanV, z = 1;
-      const cy = Math.cos(-cam.yaw), sy = Math.sin(-cam.yaw);
-      [x, z] = [x * cy + z * sy, -x * sy + z * cy];
-      const cp = Math.cos(-cam.pitch), sp = Math.sin(-cam.pitch);
-      [y, z] = [y * cp + z * sp, -y * sp + z * cp];
-      if (z <= 0) return null;
-      const tf = Math.tan(cam.fov / 2);
-      return [(x / z / (tf * aspect()) + 1) / 2, (1 - y / z / tf) / 2];
+    let mode = null;
+    let touched = false;
+    let visible = false;
+    const t0 = performance.now();
+    const W = () => root.clientWidth;
+    const H = () => root.clientHeight;
+    const flat = {
+      zoom: 1,
+      tz: 1,
+      x: 0,
+      tx: 0,
+      y: 0,
+      ty: 0,
+      size() {
+        const a = (img.naturalWidth || 2) / (img.naturalHeight || 1);
+        let bw = H() * a, bh = H();
+        if (bw < W() * 1.15) {
+          bw = W() * 1.15;
+          bh = bw / a;
+        }
+        return [bw * this.zoom, bh * this.zoom];
+      },
+      clamp() {
+        this.tz = Math.min(3, Math.max(1, this.tz));
+        const a = (img.naturalWidth || 2) / (img.naturalHeight || 1);
+        let bw = H() * a, bh = H();
+        if (bw < W() * 1.15) {
+          bw = W() * 1.15;
+          bh = bw / a;
+        }
+        const dw = bw * this.tz, dh = bh * this.tz;
+        this.tx = Math.min(0, Math.max(W() - dw, this.tx));
+        this.ty = Math.min(0, Math.max(H() - dh, this.ty));
+      },
+      center() {
+        const [dw, dh] = this.size();
+        this.x = this.tx = (W() - dw) / 2;
+        this.y = this.ty = (H() - dh) / 2;
+        this.clamp();
+      },
+      drag(dx, dy, start) {
+        this.tx = start.x + dx;
+        this.ty = start.y + dy;
+        this.clamp();
+      },
+      zoomBy(k) {
+        const cx = W() / 2, cy = H() / 2;
+        const nz = Math.min(3, Math.max(1, this.tz * k));
+        const r = nz / this.tz;
+        this.tx = cx - (cx - this.tx) * r;
+        this.ty = cy - (cy - this.ty) * r;
+        this.tz = nz;
+        this.clamp();
+      },
+      idle(now) {
+        const [dw] = this.size();
+        const range = W() - dw;
+        this.tx = range / 2 + Math.sin((now - t0) / 4200) * range * 0.35;
+        this.clamp();
+      },
+      start() {
+        return { x: this.tx, y: this.ty };
+      },
+      render() {
+        this.zoom += (this.tz - this.zoom) * 0.12;
+        this.x += (this.tx - this.x) * 0.12;
+        this.y += (this.ty - this.y) * 0.12;
+        const [dw, dh] = this.size();
+        img.style.width = `${dw}px`;
+        img.style.height = `${dh}px`;
+        img.style.transform = `translate3d(${this.x}px, ${this.y}px, 0)`;
+        return (u, v) => [(this.x + u * dw) / W(), (this.y + v * dh) / H()];
+      }
     };
-    const tex = gl.createTexture();
-    const source = new Image();
-    source.decoding = "async";
-    source.onload = () => {
-      tanV = tanH / (source.naturalWidth / source.naturalHeight);
-      gl.bindTexture(gl.TEXTURE_2D, tex);
+    const FOV_MIN = 26 * Math.PI / 180;
+    const srcFov = (parseFloat(root.dataset.fov) || 100) * Math.PI / 180;
+    const tanH = Math.tan(srcFov / 2);
+    let tanV = tanH / 2;
+    let gl = null, uni = null;
+    const glv = {
+      cam: { yaw: 0, pitch: 0, fov: 1 },
+      tgt: { yaw: 0, pitch: 0, fov: 1 },
+      fovMax: 1,
+      aspect: () => canvas.width / Math.max(1, canvas.height),
+      dir(ax, ay, s) {
+        const tf = Math.tan(s.fov / 2);
+        let x = ax * tf * this.aspect(), y = ay * tf, z = 1;
+        const l = Math.hypot(x, y, z);
+        x /= l;
+        y /= l;
+        z /= l;
+        const cp = Math.cos(s.pitch), sp = Math.sin(s.pitch);
+        [y, z] = [y * cp + z * sp, -y * sp + z * cp];
+        const cy = Math.cos(s.yaw), sy = Math.sin(s.yaw);
+        [x, z] = [x * cy + z * sy, -x * sy + z * cy];
+        return [x, y, z];
+      },
+      fits(s) {
+        for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1], [0, 1], [0, -1], [1, 0], [-1, 0]]) {
+          const [x, y, z] = this.dir(a, b, s);
+          if (z <= 0) return false;
+          const uu = 0.5 + x / z / (2 * tanH);
+          const vv = 0.5 - y / z / (2 * tanV);
+          if (uu < -1e-3 || uu > 1.001 || vv < -1e-3 || vv > 1.001) return false;
+        }
+        return true;
+      },
+      clamp() {
+        this.tgt.fov = Math.min(this.fovMax, Math.max(FOV_MIN, this.tgt.fov));
+        const s = { ...this.tgt };
+        for (let i = 0; i < 60 && !this.fits(s); i++) {
+          s.yaw *= 0.93;
+          s.pitch *= 0.93;
+        }
+        this.tgt.yaw = s.yaw;
+        this.tgt.pitch = s.pitch;
+      },
+      resize() {
+        const r = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(W() * r);
+        canvas.height = Math.round(H() * r);
+        gl.viewport(0, 0, canvas.width, canvas.height);
+        const s = { yaw: 0, pitch: 0, fov: 1.6 };
+        for (let i = 0; i < 80 && !this.fits(s); i++) s.fov *= 0.97;
+        this.fovMax = s.fov;
+        this.clamp();
+      },
+      center() {
+        this.resize();
+        this.cam.fov = this.tgt.fov = this.fovMax;
+      },
+      drag(dx, dy, start) {
+        const k = this.cam.fov / H();
+        this.tgt.yaw = start.yaw - dx * k;
+        this.tgt.pitch = start.pitch + dy * k;
+        this.clamp();
+      },
+      zoomBy(k) {
+        this.tgt.fov /= k;
+        this.clamp();
+      },
+      idle(now) {
+        this.tgt.yaw = Math.sin((now - t0) / 4200) * 0.4;
+        this.clamp();
+      },
+      start() {
+        return { yaw: this.tgt.yaw, pitch: this.tgt.pitch };
+      },
+      render() {
+        const c = this.cam, t = this.tgt;
+        c.yaw += (t.yaw - c.yaw) * 0.08;
+        c.pitch += (t.pitch - c.pitch) * 0.08;
+        c.fov += (t.fov - c.fov) * 0.1;
+        gl.uniform1f(uni.yaw, c.yaw);
+        gl.uniform1f(uni.pitch, c.pitch);
+        gl.uniform1f(uni.tf, Math.tan(c.fov / 2));
+        gl.uniform1f(uni.asp, this.aspect());
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        return (uu, vv) => {
+          let x = (uu - 0.5) * 2 * tanH, y = -(vv - 0.5) * 2 * tanV, z = 1;
+          const cy = Math.cos(-c.yaw), sy = Math.sin(-c.yaw);
+          [x, z] = [x * cy + z * sy, -x * sy + z * cy];
+          const cp = Math.cos(-c.pitch), sp = Math.sin(-c.pitch);
+          [y, z] = [y * cp + z * sp, -y * sp + z * cp];
+          if (z <= 0) return null;
+          const tf = Math.tan(c.fov / 2);
+          return [(x / z / (tf * this.aspect()) + 1) / 2, (1 - y / z / tf) / 2];
+        };
+      }
+    };
+    function tryWebGL(source) {
+      if (!canvas) return false;
       try {
+        gl = canvas.getContext("webgl", { antialias: false });
+        if (!gl) return false;
+        const sh = (type, src) => {
+          const o = gl.createShader(type);
+          gl.shaderSource(o, src);
+          gl.compileShader(o);
+          return o;
+        };
+        const prog = gl.createProgram();
+        gl.attachShader(prog, sh(gl.VERTEX_SHADER, VERT));
+        gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FRAG));
+        gl.linkProgram(prog);
+        if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return false;
+        gl.useProgram(prog);
+        gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+        const loc = gl.getAttribLocation(prog, "p");
+        gl.enableVertexAttribArray(loc);
+        gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+        uni = {};
+        ["yaw", "pitch", "tf", "asp", "tanH", "tanV"].forEach((n) => {
+          uni[n] = gl.getUniformLocation(prog, n);
+        });
+        gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, source);
+        if (gl.getError() !== gl.NO_ERROR) return false;
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        tanV = tanH / (source.naturalWidth / source.naturalHeight);
+        gl.uniform1f(uni.tanH, tanH);
+        gl.uniform1f(uni.tanV, tanV);
+        return true;
       } catch {
+        return false;
+      }
+    }
+    function startFlat() {
+      mode = "flat";
+      root.classList.add("is-live", "is-flat");
+      flat.center();
+      pinsReady();
+    }
+    function startGL() {
+      mode = "gl";
+      root.classList.add("is-live", "is-gl");
+      glv.center();
+      pinsReady();
+    }
+    const ctrl = () => mode === "gl" ? glv : flat;
+    const srcs = (img.getAttribute("srcset") || "").split(",").map((x) => x.trim().split(/\s+/)[0]).filter(Boolean);
+    const bestSrc = srcs[srcs.length - 1] || img.currentSrc || img.src;
+    function boot() {
+      if (location.protocol === "file:" || !canvas) {
+        whenLoaded(img, startFlat);
         return;
       }
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-      gl.uniform1f(u("tanH"), tanH);
-      gl.uniform1f(u("tanV"), tanV);
-      resize();
-      target.fov = cam.fov = fovMax;
-      ready = true;
-      root.classList.add("is-live");
-    };
-    const sources = (img.getAttribute("srcset") || "").split(",").map((x) => x.trim().split(/\s+/)[0]).filter(Boolean);
-    source.src = sources[sources.length - 1] || img.currentSrc || img.src;
-    function resize() {
-      const r = Math.min(window.devicePixelRatio || 1, 2);
-      const w = root.clientWidth, h = root.clientHeight;
-      canvas.width = Math.round(w * r);
-      canvas.height = Math.round(h * r);
-      gl.viewport(0, 0, canvas.width, canvas.height);
-      computeFovMax();
-      clampTarget();
+      const source = new Image();
+      source.crossOrigin = "anonymous";
+      source.onload = () => tryWebGL(source) ? startGL() : startFlat();
+      source.onerror = () => whenLoaded(img, startFlat);
+      source.src = new URL(bestSrc, document.baseURI).href;
     }
-    new ResizeObserver(() => {
-      if (ready) resize();
-    }).observe(root);
+    let booted = false;
     new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;
+      if (visible && !booted) {
+        booted = true;
+        if (img.loading === "lazy") img.loading = "eager";
+        boot();
+      }
       if (visible) requestAnimationFrame(frame);
-    }, { rootMargin: "100px" }).observe(root);
+    }, { rootMargin: "300px" }).observe(root);
+    new ResizeObserver(() => {
+      if (mode === "gl") glv.resize();
+      if (mode === "flat") flat.clamp();
+    }).observe(root);
     function frame(now) {
       if (!visible) return;
-      if (ready) {
-        if (!touched && !reducedMotion.matches) {
-          target.yaw = Math.sin((now - t0) / 4200) * 0.4;
-          clampTarget();
-        }
-        cam.yaw += (target.yaw - cam.yaw) * 0.08;
-        cam.pitch += (target.pitch - cam.pitch) * 0.08;
-        cam.fov += (target.fov - cam.fov) * 0.1;
-        gl.uniform1f(u("yaw"), cam.yaw);
-        gl.uniform1f(u("pitch"), cam.pitch);
-        gl.uniform1f(u("tf"), Math.tan(cam.fov / 2));
-        gl.uniform1f(u("asp"), aspect());
-        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      if (mode) {
+        if (!touched && !reducedMotion.matches) ctrl().idle(now);
+        const project = ctrl().render();
         pins.forEach((p) => {
           const q = project(p.u, p.v);
-          const show = q && q[0] > 0.03 && q[0] < 0.97 && q[1] > 0.06 && q[1] < 0.94;
+          const show = q && q[0] > 0.03 && q[0] < 0.97 && q[1] > 0.06 && q[1] < 0.92;
           p.el.classList.toggle("is-out", !show);
-          if (show) p.el.style.transform = `translate(${q[0] * root.clientWidth}px, ${q[1] * root.clientHeight}px)`;
+          if (show) p.el.style.transform = `translate(${q[0] * W()}px, ${q[1] * H()}px)`;
         });
       }
       requestAnimationFrame(frame);
     }
-    const hint = $("[data-tour-hint]", root);
+    function pinsReady() {
+      const closeAll = (except) => pins.forEach((p) => {
+        if (p === except) return;
+        p.el.classList.remove("is-open");
+        p.btn.setAttribute("aria-expanded", "false");
+      });
+      pins.forEach((p) => p.btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const open2 = !p.el.classList.contains("is-open");
+        closeAll(p);
+        p.el.classList.toggle("is-open", open2);
+        p.btn.setAttribute("aria-expanded", String(open2));
+        stopIdle();
+      }));
+      root.addEventListener("click", (e) => {
+        if (!e.target.closest("[data-tour-pin]")) closeAll();
+      });
+    }
     function stopIdle() {
       touched = true;
       hint == null ? void 0 : hint.classList.add("is-hidden");
     }
+    const surface = $(".tour__surface", root) || root;
     let drag = null;
-    canvas.addEventListener("pointerdown", (e) => {
-      if (!ready) return;
-      drag = { x: e.clientX, y: e.clientY, yaw: target.yaw, pitch: target.pitch, id: e.pointerId, moved: false };
-      stopIdle();
+    surface.addEventListener("pointerdown", (e) => {
+      if (!mode || e.target.closest("button, a, .tour-pin__card")) return;
+      drag = { x: e.clientX, y: e.clientY, id: e.pointerId, moved: false, start: ctrl().start() };
     });
-    canvas.addEventListener("pointermove", (e) => {
+    surface.addEventListener("pointermove", (e) => {
       if (!drag || e.pointerId !== drag.id) return;
       const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
       if (!drag.moved) {
@@ -927,37 +1047,111 @@ void main(){
         }
         if (Math.hypot(dx, dy) < 4) return;
         drag.moved = true;
-        canvas.setPointerCapture(e.pointerId);
+        stopIdle();
+        try {
+          surface.setPointerCapture(e.pointerId);
+        } catch {
+        }
         root.classList.add("is-dragging");
       }
-      const k = cam.fov / root.clientHeight;
-      target.yaw = drag.yaw - dx * k;
-      target.pitch = drag.pitch + dy * k;
-      clampTarget();
+      e.preventDefault();
+      ctrl().drag(dx, dy, drag.start);
     });
     const end = () => {
       drag = null;
       root.classList.remove("is-dragging");
     };
-    canvas.addEventListener("pointerup", end);
-    canvas.addEventListener("pointercancel", end);
+    surface.addEventListener("pointerup", end);
+    surface.addEventListener("pointercancel", end);
+    surface.addEventListener("dragstart", (e) => e.preventDefault());
     $$("[data-tour-zoom]", root).forEach((b) => b.addEventListener("click", (e) => {
       e.stopPropagation();
+      if (!mode) return;
       stopIdle();
-      target.fov *= b.dataset.tourZoom === "in" ? 0.8 : 1.25;
-      clampTarget();
+      ctrl().zoomBy(b.dataset.tourZoom === "in" ? 1.25 : 0.8);
     }));
     const fs = $("[data-tour-fullscreen]", root);
-    if (fs && root.requestFullscreen) {
+    const canFs = root.requestFullscreen || root.webkitRequestFullscreen;
+    if (fs && canFs) {
       fs.addEventListener("click", (e) => {
         e.stopPropagation();
-        if (document.fullscreenElement) document.exitFullscreen();
-        else root.requestFullscreen().catch(() => {
-        });
+        if (document.fullscreenElement || document.webkitFullscreenElement) {
+          (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+        } else {
+          const p = canFs.call(root);
+          if (p && p.catch) p.catch(() => {
+          });
+        }
       });
     } else if (fs) {
       fs.hidden = true;
     }
+  }
+  function whenLoaded(img, cb) {
+    if (img.complete && img.naturalWidth) cb();
+    else img.addEventListener("load", cb, { once: true });
+  }
+
+  // js/components/gallery.js
+  function initGallery() {
+    $$("[data-gallery]").forEach((root) => {
+      var _a, _b;
+      const modal = root.closest("[data-modal]");
+      const slides = $$("[data-gallery-slide]", root);
+      const thumbs = $$("[data-gallery-thumb]", root);
+      const count = $("[data-gallery-count]", root);
+      const title = $("[data-gallery-title]", root);
+      const text = $("[data-gallery-text]", root);
+      const total = slides.length;
+      let index = 0;
+      let loaded = false;
+      const pad = (n) => String(n).padStart(2, "0");
+      const load = () => {
+        if (loaded) return;
+        loaded = true;
+        $$("img[data-src]", root).forEach((img) => {
+          img.src = img.dataset.src;
+        });
+      };
+      const show = (i) => {
+        var _a2, _b2, _c;
+        index = (i + total) % total;
+        slides.forEach((s, k) => {
+          s.classList.toggle("is-active", k === index);
+          s.setAttribute("aria-hidden", String(k !== index));
+        });
+        thumbs.forEach((t, k) => t.classList.toggle("is-active", k === index));
+        (_a2 = thumbs[index]) == null ? void 0 : _a2.scrollIntoView({ block: "nearest", inline: "nearest" });
+        count.textContent = `${pad(index + 1)} / ${pad(total)}`;
+        title.textContent = ((_b2 = thumbs[index]) == null ? void 0 : _b2.dataset.title) || "";
+        text.textContent = ((_c = thumbs[index]) == null ? void 0 : _c.dataset.text) || "";
+      };
+      document.addEventListener("click", (e) => {
+        if (modal && e.target.closest(`[data-modal-open="${modal.id}"]`)) {
+          load();
+          show(0);
+        }
+      });
+      (_a = $("[data-gallery-prev]", root)) == null ? void 0 : _a.addEventListener("click", () => show(index - 1));
+      (_b = $("[data-gallery-next]", root)) == null ? void 0 : _b.addEventListener("click", () => show(index + 1));
+      thumbs.forEach((t, k) => t.addEventListener("click", () => show(k)));
+      document.addEventListener("keydown", (e) => {
+        if (!(modal == null ? void 0 : modal.classList.contains("is-open"))) return;
+        if (e.key === "ArrowLeft") show(index - 1);
+        if (e.key === "ArrowRight") show(index + 1);
+      });
+      const stage = $("[data-gallery-stage]", root);
+      let sx = null;
+      stage == null ? void 0 : stage.addEventListener("pointerdown", (e) => {
+        sx = e.clientX;
+      });
+      stage == null ? void 0 : stage.addEventListener("pointerup", (e) => {
+        if (sx === null) return;
+        const dx = e.clientX - sx;
+        sx = null;
+        if (Math.abs(dx) > 40) show(index + (dx < 0 ? 1 : -1));
+      });
+    });
   }
 
   // js/components/optical-align.js
@@ -1020,6 +1214,7 @@ void main(){
     initContrast();
     initInlineSvg();
     initInteriorTour();
+    initGallery();
     initOpticalAlign();
     initPageStart({ onReady: initReveal });
   }

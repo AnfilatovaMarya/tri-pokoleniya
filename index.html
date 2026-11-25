@@ -645,7 +645,7 @@
               </h2>
               <div class="section-head__aside tour__aside" data-reveal>
                 <p class="tour__lead text-lead">Светлые кабинеты, удобная зона ожидания, кофе и вода для пациентов. Потяните изображение, чтобы осмотреться, и нажмите на метки — расскажем, что где.</p>
-                <a class="tour__gallery btn" href="gallery.html">Галерея интерьера</a>
+                <button class="tour__gallery btn" type="button" data-modal-open="modal-gallery" aria-haspopup="dialog">Галерея интерьера</button>
               </div>
             </div>
 
@@ -1055,6 +1055,54 @@
   </div>
 
   <!-- Окно «О Центре экспертной медицины» -->
+  <!-- Галерея интерьера: открывается кнопкой «Галерея интерьера» (js/components/gallery.js).
+       Фото — assets/images/gallery/*-1600.webp, миниатюры — *-thumb.webp; подгружаются при первом открытии.
+       Битрикс: инфоблок «Галерея» (фото, название, подпись). -->
+  <div class="modal modal--gallery" id="modal-gallery" role="dialog" aria-modal="true" aria-labelledby="gallery-title" data-modal>
+    <div class="gallery" data-gallery>
+      <button class="modal__close gallery__close" type="button" aria-label="Закрыть" data-modal-close>
+        <svg class="icon"><use href="#close"></use></svg>
+      </button>
+      <div class="gallery__stage" data-gallery-stage>
+        <figure class="gallery__slide is-active" data-gallery-slide aria-hidden="false">
+          <img data-src="assets/images/gallery/reception-1600.webp" alt="Ресепшен">
+        </figure>
+        <figure class="gallery__slide" data-gallery-slide aria-hidden="true">
+          <img data-src="assets/images/gallery/waiting-1600.webp" alt="Зона ожидания">
+        </figure>
+        <figure class="gallery__slide" data-gallery-slide aria-hidden="true">
+          <img data-src="assets/images/gallery/corridor-1600.webp" alt="Коридор у кабинетов">
+        </figure>
+        <figure class="gallery__slide" data-gallery-slide aria-hidden="true">
+          <img data-src="assets/images/gallery/kids-1600.webp" alt="Детская игровая">
+        </figure>
+        <figure class="gallery__slide" data-gallery-slide aria-hidden="true">
+          <img data-src="assets/images/gallery/restroom-1600.webp" alt="Санузел с душем">
+        </figure>
+        <figure class="gallery__slide" data-gallery-slide aria-hidden="true">
+          <img data-src="assets/images/gallery/staff-1600.webp" alt="Рабочая зона персонала">
+        </figure>
+        <button class="gallery__nav gallery__nav--prev" type="button" aria-label="Предыдущее фото" data-gallery-prev><svg class="icon"><use href="#chevron-left"></use></svg></button>
+        <button class="gallery__nav gallery__nav--next" type="button" aria-label="Следующее фото" data-gallery-next><svg class="icon"><use href="#chevron-right"></use></svg></button>
+      </div>
+      <div class="gallery__bar">
+        <div class="gallery__caption">
+          <span class="gallery__count label" data-gallery-count>01 / 06</span>
+          <h2 class="gallery__title" id="gallery-title" data-gallery-title>Ресепшен</h2>
+          <p class="gallery__text" data-gallery-text>Встречаем пациентов, оформляем карту и записываем к врачу</p>
+        </div>
+        <ul class="gallery__thumbs">
+          <li><button class="gallery__thumb is-active" type="button" data-gallery-thumb data-title="Ресепшен" data-text="Встречаем пациентов, оформляем карту и записываем к врачу" aria-label="Ресепшен"><img data-src="assets/images/gallery/reception-thumb.webp" alt=""></button></li>
+          <li><button class="gallery__thumb" type="button" data-gallery-thumb data-title="Зона ожидания" data-text="Мягкие кресла и зелень — можно спокойно дождаться приёма" aria-label="Зона ожидания"><img data-src="assets/images/gallery/waiting-thumb.webp" alt=""></button></li>
+          <li><button class="gallery__thumb" type="button" data-gallery-thumb data-title="Коридор у кабинетов" data-text="Кресла у дверей кабинетов и навигация по этажу" aria-label="Коридор у кабинетов"><img data-src="assets/images/gallery/corridor-thumb.webp" alt=""></button></li>
+          <li><button class="gallery__thumb" type="button" data-gallery-thumb data-title="Детская игровая" data-text="Яркая комната с игрушками и книгами для маленьких пациентов" aria-label="Детская игровая"><img data-src="assets/images/gallery/kids-thumb.webp" alt=""></button></li>
+          <li><button class="gallery__thumb" type="button" data-gallery-thumb data-title="Санузел с душем" data-text="Просторный санузел с душевой кабиной" aria-label="Санузел с душем"><img data-src="assets/images/gallery/restroom-thumb.webp" alt=""></button></li>
+          <li><button class="gallery__thumb" type="button" data-gallery-thumb data-title="Рабочая зона персонала" data-text="Администраторы и врачи готовят документы и назначения" aria-label="Рабочая зона персонала"><img data-src="assets/images/gallery/staff-thumb.webp" alt=""></button></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
   <div class="modal" id="modal-cem" role="dialog" aria-modal="true" aria-labelledby="modal-cem-title" data-modal>
     <div class="modal__dialog">
       <button class="modal__close" type="button" aria-label="Закрыть" data-modal-close>

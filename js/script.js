@@ -30,6 +30,7 @@ import { initSmoothScroll } from "./components/smooth-scroll.js";
 import { initContrast } from "./components/contrast.js";
 import { initInlineSvg } from "./components/inline-svg.js";
 import { initInteriorTour } from "./components/interior-tour.js";
+import { initGallery } from "./components/gallery.js";
 import { initOpticalAlign } from "./components/optical-align.js";
 
 function initApp() {
@@ -56,6 +57,7 @@ function initApp() {
   initContrast();
   initInlineSvg();
   initInteriorTour();
+  initGallery();
   initOpticalAlign();
 
   // Последним: анимации первого экрана и появление блоков при прокрутке
