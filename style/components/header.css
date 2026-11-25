@@ -16,9 +16,6 @@
   transition: transform .6s var(--ease);
 }
 
-.header.is-hidden {
-  transform: translateY(-100%);
-}
 
 .header__logo {
   flex: none;

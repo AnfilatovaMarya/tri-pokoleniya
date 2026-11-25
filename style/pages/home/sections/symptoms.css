@@ -22,7 +22,7 @@
 }
 
 .symptoms__list {
-  grid-template-columns: 31rem 31rem;
-  column-gap: 11.2rem;
+  grid-template-columns: calc(var(--col) * 2) calc(var(--col) * 2);
+  column-gap: var(--col);
   margin-top: 8.4rem;
 }

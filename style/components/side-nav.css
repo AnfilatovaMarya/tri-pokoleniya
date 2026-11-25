@@ -18,10 +18,6 @@
   transition: top .6s var(--ease), opacity .4s;
 }
 
-.header.is-hidden ~ .page .side-nav__inner {
-  top: 3rem;
-}
-
 .side-nav.is-hidden .side-nav__inner {
   opacity: 0;
   pointer-events: none;

@@ -6,7 +6,7 @@
 
 .approach__grid {
   display: grid;
-  grid-template-columns: 44.8rem 1fr;
+  grid-template-columns: calc(var(--col) * 3) 1fr;
 }
 
 .approach__head {
@@ -64,7 +64,7 @@
 .principle {
   position: relative;
   display: grid;
-  grid-template-columns: 15rem 1fr;
+  grid-template-columns: var(--col) 1fr;
   padding: 2.1rem 0 2.4rem;
   border-bottom: 1px solid var(--color-line);
 }

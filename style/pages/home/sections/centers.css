@@ -7,14 +7,14 @@
 
 .centers__all {
   position: absolute;
-  top: -2.6rem;
-  left: 127.6rem;
+  top: -3.2rem;
+  left: calc(var(--gutter) + var(--col) * 8); /* круг — от линии до линии через одну */
   z-index: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 28.6rem;
-  height: 28.6rem;
+  width: calc(var(--col) * 2 + 1px);
+  height: calc(var(--col) * 2 + 1px);
   overflow: hidden;
   border: 1px solid var(--color-ink);
   border-radius: 50%;
@@ -59,7 +59,7 @@
 .center-row {
   position: relative;
   display: grid;
-  grid-template-columns: 14.6rem 44.8rem 1fr 2.7rem;
+  grid-template-columns: var(--col) calc(var(--col) * 3) 1fr 2.7rem;
   align-items: center;
   min-height: 13rem;
   padding: 3rem 0;
@@ -83,11 +83,12 @@
 .center-row__icon {
   width: 6.2rem;
   height: 6.2rem;
-  margin-left: -.8rem;
+  /* рисунок иконки прижат к линии через viewBox символа (icon-center-*) */
   transition: transform .7s var(--ease);
 }
 
 .center-row__title {
+  margin-left: -.2rem; /* боковой отступ глифа: буква касается линии */
   font-size: 4.2rem;
   font-weight: 300;
   line-height: 5rem;

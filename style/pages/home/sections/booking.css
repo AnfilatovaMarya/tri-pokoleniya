@@ -4,11 +4,6 @@
   padding-bottom: 11.6rem;
 }
 
-/* после широкого фото — воздух перед формой */
-.banner + .booking {
-  padding-top: 8rem;
-}
-
 .booking__grid {
   display: grid;
   grid-template-columns: 67.5rem 1fr;
@@ -16,7 +11,7 @@
 
 .booking__photo {
   position: relative;
-  width: 59.8rem;
+  width: calc(var(--col) * 4 + 1px);
   height: 48.6rem;
   margin-top: 3rem;
   overflow: hidden;

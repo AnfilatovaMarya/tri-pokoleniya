@@ -119,8 +119,9 @@ zone_svg = "".join(f'<g class="fp-area" data-floor-zone="{n}">{zone_floor(n)}</g
 
 xs=[P(x,y,z)[0] for x in (0,W) for y in (0,D) for z in (0,-6,2.6)]
 ys=[P(x,y,z)[1] for x in (0,W) for y in (0,D) for z in (0,-6,2.6)]
-vb=(min(xs)-10, min(ys)-40, max(xs)-min(xs)+20, max(ys)-min(ys)+50)
-svg = (f'<svg class="floor-plan__svg" viewBox="{vb[0]:.0f} {vb[1]:.0f} {vb[2]:.0f} {vb[3]:.0f}" role="img" '
+# по горизонтали — вплотную к рисунку (+пол-линии), чтобы схема касалась линий сетки
+vb=(min(xs)-0.6, min(ys)-40, max(xs)-min(xs)+1.2, max(ys)-min(ys)+50)
+svg = (f'<svg class="floor-plan__svg" viewBox="{vb[0]:.1f} {vb[1]:.0f} {vb[2]:.0f} {vb[3]:.0f}" role="img" '
        f'aria-label="Схема 4 этажа ЦЭМ: клиника «Три поколения», кафе, зона отдыха и детская зона">'
        + "".join(out) + zone_svg + route_svg + body + captions + pins_svg + "</svg>")
 print(svg)

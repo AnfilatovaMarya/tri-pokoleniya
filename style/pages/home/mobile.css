@@ -445,7 +445,7 @@
 
   .tour__legend {
     width: 100%;
-    padding-top: 2.4rem;
+    padding: 2.4rem 0 0;
   }
 
   .tour__zones {
@@ -589,14 +589,14 @@
     padding-top: 0;
   }
 
+  .banner + .section {
+    padding-top: 4rem;
+  }
+
   /* ---------- booking.css — Запись на приём ---------- */
 
   .booking {
     padding-bottom: 0;
-  }
-
-  .banner + .booking {
-    padding-top: 4rem;
   }
 
   .booking__grid {

@@ -21,7 +21,8 @@
 
 .hero__body {
   display: grid;
-  grid-template-columns: 99.2rem 1fr;
+  /* правая колонка — ровно от 8-й линии сетки */
+  grid-template-columns: calc(var(--col) * 7 - 5.2rem) 1fr;
   column-gap: 5.2rem;
   margin-top: 4.9rem;
 }
@@ -96,7 +97,7 @@
 .hero__features {
   order: 2;
   display: grid;
-  grid-template-columns: 28rem 30rem;
+  grid-template-columns: calc(var(--col) * 2 - 1.9rem) 30rem;
   column-gap: 1.9rem;
   margin-top: 3.9rem;
 }
@@ -116,7 +117,7 @@
 
 .hero__pick {
   order: 4;
-  width: 29.9rem;
+  width: calc(var(--col) * 2 + 1px); /* от линии до линии */
   height: 5rem;
   margin-top: 2.6rem;
   gap: 0;

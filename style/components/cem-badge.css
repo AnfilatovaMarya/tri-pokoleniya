@@ -1,7 +1,10 @@
 /*
   Знак «Резидент ЦЭМ».
+  Десктоп: текстовая часть — ровно одна ячейка сетки (от линии до линии),
+  синий квадрат — от последней линии до края экрана.
   При прокрутке (класс .is-stuck из js/components/cem-badge.js) текстовая часть
-  сворачивается, а синий квадрат закрепляется под шапкой справа.
+  сворачивается, а квадрат уменьшается вдвое и закрепляется под шапкой,
+  левым краем на той же линии.
 */
 
 .cem-badge {
@@ -48,12 +51,33 @@
 }
 
 @media (min-width: 1100px) {
+  .cem-badge {
+    --cem-size: calc(var(--gutter) + 1px);
+    height: var(--cem-size);
+  }
+
+  .cem-badge__text {
+    width: var(--col);
+  }
+
+  .cem-badge__mark {
+    width: var(--cem-size);
+    transition: width .5s var(--ease), height .5s var(--ease), font-size .5s var(--ease), filter .3s;
+  }
+
   .cem-badge.is-stuck {
     position: fixed;
     top: var(--header-h);
-    right: 0;
+    left: calc(var(--gutter) + var(--col) * 11);
+    right: auto;
     z-index: 45;
-    transition: top .6s var(--ease);
+    height: auto;
+  }
+
+  .cem-badge.is-stuck .cem-badge__mark {
+    width: calc(var(--cem-size) / 2);
+    height: calc(var(--cem-size) / 2);
+    font-size: 1.05rem;
   }
 
   .cem-badge.is-stuck .cem-badge__text {
@@ -61,10 +85,6 @@
     padding-left: 0;
     padding-right: 0;
     opacity: 0;
-  }
-
-  .header.is-hidden ~ .page .cem-badge.is-stuck {
-    top: 0;
   }
 }
 

@@ -14,8 +14,8 @@
 
 .tour__body {
   display: grid;
-  grid-template-columns: 36rem 1fr;
-  column-gap: 6rem;
+  /* легенда — три ячейки сетки, схема — от 6-й линии до последней */
+  grid-template-columns: calc(var(--col) * 3) 1fr;
   align-items: start;
   margin-top: 4.8rem;
 }
@@ -23,7 +23,7 @@
 /* ---------- Легенда ---------- */
 
 .tour__legend {
-  padding-top: 2rem;
+  padding: 2rem 6rem 0 0;
 }
 
 .tour__floors {
