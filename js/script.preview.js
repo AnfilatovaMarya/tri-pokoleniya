@@ -549,37 +549,16 @@
   }
 
   // js/components/ai-sphere.js
-  function neck(x1, y1, r1, x2, y2, r2, v = 0.5, handle = 2.4) {
-    const d = Math.hypot(x2 - x1, y2 - y1);
-    if (d > (r1 + r2) * 1.9 || d <= Math.abs(r1 - r2)) return null;
-    let u1 = 0, u2 = 0;
-    if (d < r1 + r2) {
-      u1 = Math.acos((r1 * r1 + d * d - r2 * r2) / (2 * r1 * d));
-      u2 = Math.acos((r2 * r2 + d * d - r1 * r1) / (2 * r2 * d));
-    }
-    const ab = Math.atan2(y2 - y1, x2 - x1);
-    const spread = Math.acos((r1 - r2) / d);
-    const a1 = ab + u1 + (spread - u1) * v, a2 = ab - u1 - (spread - u1) * v;
-    const a3 = ab + Math.PI - u2 - (Math.PI - u2 - spread) * v, a4 = ab - Math.PI + u2 + (Math.PI - u2 - spread) * v;
-    const pt = (x, y, a, r) => [x + Math.cos(a) * r, y + Math.sin(a) * r];
-    const p1 = pt(x1, y1, a1, r1), p2 = pt(x1, y1, a2, r1), p3 = pt(x2, y2, a3, r2), p4 = pt(x2, y2, a4, r2);
-    const tot = r1 + r2;
-    const d2 = Math.min(v * handle, Math.hypot(p3[0] - p1[0], p3[1] - p1[1]) / tot) * Math.min(1, d * 2 / tot);
-    const h1 = pt(p1[0], p1[1], a1 - Math.PI / 2, r1 * d2), h2 = pt(p2[0], p2[1], a2 + Math.PI / 2, r1 * d2);
-    const h3 = pt(p3[0], p3[1], a3 + Math.PI / 2, r2 * d2), h4 = pt(p4[0], p4[1], a4 - Math.PI / 2, r2 * d2);
-    return [p1, h1, h3, p3, p4, h4, h2, p2];
-  }
-  function buildNodes() {
-    const nodes = [{ d: 0, a: 0, r: 0.17, k: 0 }];
-    for (let i = 0; i < 4; i++) nodes.push({ d: 0.44, a: i / 4 * Math.PI * 2, r: 0.1, k: 0.06, ph: i * 1.3 });
-    for (let i = 0; i < 8; i++) {
-      const pair = Math.floor(i / 2);
-      const side = i % 2 ? 1 : -1;
-      nodes.push({ d: 0.62, a: pair / 4 * Math.PI * 2 + Math.PI / 4, side, r: 0.08, k: 0, pair, ring: true, ph: pair * 1.7 });
-    }
-    for (let i = 0; i < 8; i++) nodes.push({ d: 0.86, a: i / 8 * Math.PI * 2 + Math.PI / 8, r: 0.045, k: 0.025, ph: i * 0.9 });
-    return nodes;
-  }
+  var SHELL = "assets/images/common/ai-sphere-shell.webp";
+  var CORE = "assets/images/common/ai-sphere-core.webp";
+  var load = (src) => new Promise((res, rej) => {
+    const img = new Image();
+    img.decoding = "async";
+    img.onload = () => res(img);
+    img.onerror = rej;
+    img.src = src;
+  });
+  var easeInOut = (k) => k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
   function initAiSphere() {
     const toggle = $("[data-messenger-toggle]");
     const root = $("[data-messenger]");
@@ -587,23 +566,19 @@
     if (!toggle || !root || !canvas) return;
     const ctx2 = canvas.getContext("2d");
     if (!ctx2) return;
-    let S = 0, dpr = 1;
-    const layer = document.createElement("canvas");
-    const lctx = layer.getContext("2d");
+    let S = 0;
     function resize() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const css = canvas.clientWidth || 84;
-      S = Math.round(css * dpr);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      S = Math.round((canvas.clientWidth || 84) * dpr);
       canvas.width = canvas.height = S;
-      layer.width = layer.height = S;
     }
     resize();
     new ResizeObserver(resize).observe(canvas);
-    const nodes = buildNodes();
     let hover = 0, hoverT = 0, open2 = 0, openT = 0;
     const lean = { x: 0, y: 0 }, leanT = { x: 0, y: 0 };
+    let angle = 0, last = performance.now();
     let gesture = null;
-    let nextGesture = performance.now() + 3500;
+    let nextGesture = performance.now() + 4e3;
     toggle.addEventListener("pointerenter", () => {
       hoverT = 1;
     });
@@ -621,179 +596,75 @@
     new MutationObserver(() => {
       openT = root.classList.contains("is-open") ? 1 : 0;
     }).observe(root, { attributes: true, attributeFilter: ["class"] });
-    let spin = 0, last = performance.now();
-    const links = [];
-    for (let i = 1; i <= 4; i++) links.push([0, i]);
-    for (let p = 0; p < 4; p++) links.push([5 + p * 2, 6 + p * 2]);
-    function drawBonds(P, c, R) {
-      const g = lctx;
-      g.clearRect(0, 0, S, S);
-      const ang = performance.now() / 4e3;
-      const gx = Math.cos(ang) * R * 0.75, gy = Math.sin(ang) * R * 0.75;
-      const grad = g.createLinearGradient(c - gx, c - gy, c + gx, c + gy);
-      grad.addColorStop(0, "rgb(42,170,184)");
-      grad.addColorStop(0.45, "rgb(140,214,222)");
-      grad.addColorStop(0.62, "rgb(255,190,170)");
-      grad.addColorStop(0.82, "rgb(252,124,98)");
-      grad.addColorStop(1, "rgb(252,196,124)");
-      g.fillStyle = grad;
-      P.forEach((p) => {
-        g.beginPath();
-        g.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        g.fill();
-      });
-      links.forEach(([i, j]) => {
-        const a = P[i], b = P[j];
-        const k = neck(a.x, a.y, a.r, b.x, b.y, b.r);
-        if (!k) return;
-        const [p1, h1, h3, p3, p4, h4, h2, p2] = k;
-        g.beginPath();
-        g.moveTo(p1[0], p1[1]);
-        g.bezierCurveTo(h1[0], h1[1], h3[0], h3[1], p3[0], p3[1]);
-        g.lineTo(p4[0], p4[1]);
-        g.bezierCurveTo(h4[0], h4[1], h2[0], h2[1], p2[0], p2[1]);
-        g.closePath();
-        g.fill();
-        g.beginPath();
-        g.moveTo(a.x, a.y);
-        g.lineTo(b.x, b.y);
-        g.lineWidth = Math.min(a.r, b.r) * 0.6;
-        g.strokeStyle = grad;
-        g.stroke();
-      });
-      P.forEach((p) => {
-        const hx = p.x - p.r * 0.35, hy = p.y - p.r * 0.38;
-        const hg = g.createRadialGradient(hx, hy, 0, hx, hy, p.r * 0.95);
-        hg.addColorStop(0, "rgba(255,255,255,0.6)");
-        hg.addColorStop(1, "rgba(255,255,255,0)");
-        g.fillStyle = hg;
-        g.beginPath();
-        g.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        g.fill();
-      });
-      ctx2.globalAlpha = 1 - open2 * 0.7;
-      ctx2.drawImage(layer, 0, 0);
-      ctx2.globalAlpha = 1;
-    }
-    function draw(now) {
-      const dt = Math.min(0.05, (now - last) / 1e3);
-      last = now;
-      const t = now / 1e3;
-      hover += (hoverT - hover) * 0.1;
-      open2 += (openT - open2) * 0.12;
-      lean.x += (leanT.x - lean.x) * 0.06;
-      lean.y += (leanT.y - lean.y) * 0.06;
-      if (!gesture && !openT && now > nextGesture) {
-        gesture = { kind: Math.random() < 0.55 ? "bond" : "turn", t0: now };
-        nextGesture = now + 6500 + Math.random() * 5e3;
-      }
-      let bond = 0, turn = 0;
-      if (gesture) {
-        const g = (now - gesture.t0) / 1e3;
-        const dur = gesture.kind === "bond" ? 1.6 : 1.4;
-        const k = Math.min(1, g / dur);
-        if (gesture.kind === "bond") bond = Math.sin(k * Math.PI);
-        else turn = (k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2) * (Math.PI / 2);
-        if (k >= 1) {
-          gesture = null;
-          if (turn) spin += Math.PI / 2;
-          turn = 0;
+    Promise.all([load(SHELL), load(CORE)]).then(([shell, core]) => {
+      function draw(now) {
+        const dt = Math.min(0.05, (now - last) / 1e3);
+        last = now;
+        const t = now / 1e3;
+        hover += (hoverT - hover) * 0.1;
+        open2 += (openT - open2) * 0.12;
+        lean.x += (leanT.x - lean.x) * 0.06;
+        lean.y += (leanT.y - lean.y) * 0.06;
+        if (!gesture && !openT && now > nextGesture) {
+          gesture = { kind: Math.random() < 0.6 ? "spin" : "breath", t0: now };
+          nextGesture = now + 7e3 + Math.random() * 5e3;
         }
-      }
-      spin += dt * (0.12 + hover * 0.35);
-      const c = S / 2;
-      const R = S * 0.42;
-      const Ri = R * 0.9;
-      const ox = lean.x * R * 0.05, oy = lean.y * R * 0.05;
-      const tight = hover * 0.5 + bond;
-      const P = nodes.map((n) => {
-        let d = n.d;
-        let a = n.a + spin + turn;
-        if (n.ring) {
-          const gap = 0.16 + 0.06 * Math.sin(t * 0.9 + n.ph) - tight * 0.06;
-          a += n.side * gap;
-        } else if (n.k) {
-          d += n.k * Math.sin(t * 0.8 + n.ph) - tight * n.k * 1.2;
+        let spin = 0, breath = 0;
+        if (gesture) {
+          const k = Math.min(1, (now - gesture.t0) / 1e3 / (gesture.kind === "spin" ? 1.4 : 1.2));
+          if (gesture.kind === "spin") spin = easeInOut(k) * (Math.PI / 3);
+          else breath = Math.sin(k * Math.PI);
+          if (k >= 1) {
+            if (gesture.kind === "spin") angle += Math.PI / 3;
+            gesture = null;
+            spin = 0;
+          }
         }
-        const shrink = 1 - open2 * 0.35;
-        return {
-          x: c + ox + Math.cos(a) * d * Ri * shrink,
-          y: c + oy + Math.sin(a) * d * Ri * shrink,
-          r: n.r * Ri * (1 + (n.d === 0 ? 0.05 * Math.sin(t * 1.3) : 0)),
-          n
-        };
-      });
-      ctx2.setTransform(1, 0, 0, 1, 0, 0);
-      ctx2.clearRect(0, 0, S, S);
-      const glow = ctx2.createRadialGradient(c, c + R * 0.1, R * 0.7, c, c + R * 0.1, R * 1.2);
-      glow.addColorStop(0, `rgba(42,170,184,${0.18 + hover * 0.1})`);
-      glow.addColorStop(1, "rgba(42,170,184,0)");
-      ctx2.fillStyle = glow;
-      ctx2.fillRect(0, 0, S, S);
-      ctx2.beginPath();
-      ctx2.arc(c, c, R, 0, Math.PI * 2);
-      const glass = ctx2.createRadialGradient(c - R * 0.35, c - R * 0.4, R * 0.05, c, c, R);
-      glass.addColorStop(0, "rgba(255,255,255,0.98)");
-      glass.addColorStop(0.65, "rgba(240,250,251,0.92)");
-      glass.addColorStop(1, "rgba(206,236,240,0.9)");
-      ctx2.fillStyle = glass;
-      ctx2.fill();
-      ctx2.save();
-      ctx2.beginPath();
-      ctx2.arc(c, c, R * 0.97, 0, Math.PI * 2);
-      ctx2.clip();
-      drawBonds(P, c, R);
-      const haze = ctx2.createRadialGradient(c + R * 0.45, c + R * 0.5, 0, c + R * 0.45, c + R * 0.5, R * 0.9);
-      haze.addColorStop(0, "rgba(255,255,255,0.35)");
-      haze.addColorStop(1, "rgba(255,255,255,0)");
-      ctx2.fillStyle = haze;
-      ctx2.fillRect(0, 0, S, S);
-      ctx2.restore();
-      ctx2.beginPath();
-      ctx2.arc(c, c, R - dpr * 0.6, 0, Math.PI * 2);
-      const rim = ctx2.createLinearGradient(c - R, c - R, c + R, c + R);
-      rim.addColorStop(0, "rgba(42,170,184,0.85)");
-      rim.addColorStop(0.55, "rgba(252,124,98,0.55)");
-      rim.addColorStop(1, "rgba(252,196,124,0.75)");
-      ctx2.lineWidth = dpr * 1.3;
-      ctx2.strokeStyle = rim;
-      ctx2.stroke();
-      ctx2.beginPath();
-      ctx2.arc(c, c, R * 0.93, 0, Math.PI * 2);
-      ctx2.lineWidth = dpr * 0.9;
-      ctx2.strokeStyle = "rgba(255,255,255,0.8)";
-      ctx2.stroke();
-      ctx2.save();
-      ctx2.translate(c - R * 0.38, c - R * 0.5);
-      ctx2.rotate(-0.55);
-      const hl = ctx2.createRadialGradient(0, 0, 0, 0, 0, R * 0.42);
-      hl.addColorStop(0, "rgba(255,255,255,0.95)");
-      hl.addColorStop(1, "rgba(255,255,255,0)");
-      ctx2.fillStyle = hl;
-      ctx2.beginPath();
-      ctx2.ellipse(0, 0, R * 0.42, R * 0.2, 0, 0, Math.PI * 2);
-      ctx2.fill();
-      ctx2.restore();
-      ctx2.beginPath();
-      ctx2.arc(c, c, R * 0.86, Math.PI * 0.2, Math.PI * 0.8);
-      ctx2.lineWidth = dpr * 1.6;
-      ctx2.lineCap = "round";
-      ctx2.strokeStyle = "rgba(255,255,255,0.6)";
-      ctx2.stroke();
-    }
-    if (reducedMotion.matches) {
-      draw(performance.now());
-      return;
-    }
-    let visible = true;
-    document.addEventListener("visibilitychange", () => {
-      visible = !document.hidden;
-    });
-    const loop = (now) => {
-      if (visible) draw(now);
+        angle += dt * (0.18 + hover * 0.55);
+        const c = S / 2;
+        ctx2.setTransform(1, 0, 0, 1, 0, 0);
+        ctx2.clearRect(0, 0, S, S);
+        ctx2.drawImage(shell, 0, 0, S, S);
+        const scale = (1 + 0.025 * Math.sin(t * 1.2) + breath * 0.06 + hover * 0.03) * (1 - open2 * 0.25);
+        ctx2.save();
+        ctx2.beginPath();
+        ctx2.arc(c, c, S * 0.47, 0, Math.PI * 2);
+        ctx2.clip();
+        ctx2.globalAlpha = 1 - open2 * 0.75;
+        ctx2.translate(c + lean.x * S * 0.03, c + lean.y * S * 0.03);
+        ctx2.rotate(angle + spin);
+        ctx2.scale(scale, scale);
+        ctx2.drawImage(core, -S / 2, -S / 2, S, S);
+        ctx2.restore();
+        ctx2.save();
+        ctx2.translate(c - S * 0.17, c - S * 0.22);
+        ctx2.rotate(-0.6);
+        const hl = ctx2.createRadialGradient(0, 0, 0, 0, 0, S * 0.22);
+        hl.addColorStop(0, `rgba(255,255,255,${0.55 + hover * 0.2})`);
+        hl.addColorStop(1, "rgba(255,255,255,0)");
+        ctx2.fillStyle = hl;
+        ctx2.beginPath();
+        ctx2.ellipse(0, 0, S * 0.22, S * 0.1, 0, 0, Math.PI * 2);
+        ctx2.fill();
+        ctx2.restore();
+        ctx2.beginPath();
+        ctx2.arc(c, c, S * 0.485, Math.PI * 0.95, Math.PI * 1.55);
+        ctx2.lineWidth = S * 8e-3;
+        ctx2.lineCap = "round";
+        ctx2.strokeStyle = "rgba(255,255,255,0.8)";
+        ctx2.stroke();
+      }
+      if (reducedMotion.matches) {
+        draw(performance.now());
+        return;
+      }
+      const loop = (now) => {
+        if (!document.hidden) draw(now);
+        requestAnimationFrame(loop);
+      };
       requestAnimationFrame(loop);
-    };
-    requestAnimationFrame(loop);
+    }).catch(() => {
+    });
   }
 
   // js/components/cursor.js
@@ -1358,7 +1229,7 @@ void main(){
       let index = 0;
       let loaded = false;
       const pad = (n) => String(n).padStart(2, "0");
-      const load = () => {
+      const load2 = () => {
         if (loaded) return;
         loaded = true;
         $$("img[data-src]", root).forEach((img) => {
@@ -1380,7 +1251,7 @@ void main(){
       };
       document.addEventListener("click", (e) => {
         if (modal && e.target.closest(`[data-modal-open="${modal.id}"]`)) {
-          load();
+          load2();
           show(0);
         }
       });
