@@ -3,8 +3,8 @@
   Десктоп: текстовая часть — ровно одна ячейка сетки (от линии до линии),
   синий квадрат — от последней линии до края экрана.
   При прокрутке (класс .is-stuck из js/components/cem-badge.js) текстовая часть
-  сворачивается, а квадрат уменьшается вдвое и закрепляется под шапкой,
-  левым краем на той же линии.
+  сворачивается, а квадрат уменьшается (60% от исходного) и закрепляется
+  под шапкой у правого края экрана.
 */
 
 .cem-badge {
@@ -68,16 +68,15 @@
   .cem-badge.is-stuck {
     position: fixed;
     top: var(--header-h);
-    left: calc(var(--gutter) + var(--col) * 11);
-    right: auto;
+    right: 0;
     z-index: 45;
     height: auto;
   }
 
   .cem-badge.is-stuck .cem-badge__mark {
-    width: calc(var(--cem-size) / 2);
-    height: calc(var(--cem-size) / 2);
-    font-size: 1.05rem;
+    width: calc(var(--cem-size) * .6);
+    height: calc(var(--cem-size) * .6);
+    font-size: 1.26rem;
   }
 
   .cem-badge.is-stuck .cem-badge__text {
