@@ -1066,12 +1066,12 @@
     </div>
     <!-- Подсказка-напоминание (раз в 2–3 минуты, js/components/ai-orb.js) -->
     <button class="ai-hint" type="button" data-ai-hint tabindex="-1">Спросите меня — помогу записаться к врачу</button>
-    <!-- «Живой градиентный шар» помощника: картинка assets/images/common/ai-blob.webp
-         (бирюзово-песочный объект с прозрачным фоном), оживляет js/components/ai-orb.js -->
+    <!-- Стеклянная сфера помощника: рисует WebGL (js/components/ai-sphere.js), оживляет js/components/ai-orb.js.
+         Картинка ai-sphere.webp — заглушка, пока сфера не нарисована или если WebGL недоступен -->
     <button class="messenger__toggle ai-orb" type="button" aria-label="Помощник клиники и мессенджеры" aria-controls="messenger-list" aria-expanded="false" data-messenger-toggle>
       <span class="ai-orb__body" aria-hidden="true" data-ai-orb>
-        <img class="ai-orb__img" src="assets/images/common/ai-blob.webp" alt="" width="360" height="360" decoding="async" draggable="false">
-        <span class="ai-orb__shine"></span>
+        <img class="ai-orb__img" src="assets/images/common/ai-sphere.webp" alt="" width="360" height="360" decoding="async" draggable="false">
+        <canvas class="ai-orb__canvas" data-ai-sphere></canvas>
       </span>
       <svg class="icon messenger__icon-close"><use href="#close"></use></svg>
     </button>

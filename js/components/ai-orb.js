@@ -1,19 +1,19 @@
 /*
-  «Живой градиентный шар» помощника — кнопка в правом нижнем углу.
-  Рисунок — картинка assets/images/common/ai-blob.webp (бирюзово-песочный объект
-  с прозрачным фоном) внутри span[data-ai-orb]. Скрипт двигает её как упругое тело:
-  — всё время «дышит» и медленно покачивается, завиток внутри будто вращается;
-  — тянется и наклоняется к курсору, по нему бежит мягкий блик (.ai-orb__shine);
+  Стеклянная сфера помощника — кнопка в правом нижнем углу.
+  Саму сферу рисует WebGL (ai-sphere.js) на canvas[data-ai-sphere]: внутри вращается
+  голубой объём и «моргает» матовая пластина. Этот модуль двигает сферу как упругое тело:
+  — всё время «дышит» и чуть покачивается;
+  — тянется к курсору, а внутренность сферы поворачивается вслед за ним;
   — при наведении чуть увеличивается, при нажатии упруго сплющивается и отпружинивает;
-  — раз в 2–3 минуты «напоминает о себе»: подпрыгивает, покачивается
+  — раз в 2–3 минуты «напоминает о себе»: подпрыгивает, быстро «моргает»
     и показывает подсказку [data-ai-hint];
   — при открытом меню сжимается и бледнеет, в центре — крестик (svg-иконка поверх).
-  Без анимации (prefers-reduced-motion) — статичная картинка без напоминаний.
-  Анимируется только transform и opacity — это дёшево для браузера.
+  Без анимации (prefers-reduced-motion) или без WebGL — статичная картинка ai-sphere.webp.
 */
 
 import { $ } from "../utils/dom.js";
 import { reducedMotion } from "../utils/media.js";
+import { createSphere } from "./ai-sphere.js";
 
 const REMIND_MIN = 120000; // 2 мин
 const REMIND_MAX = 180000; // 3 мин
@@ -35,7 +35,7 @@ export function initAiOrb() {
   const hint = $("[data-ai-hint]", root || document);
   if (!toggle || !root || !body) return;
 
-  let hoverT = 0, openT = 0, shine = 0;
+  let hoverT = 0, openT = 0, boost = 0, clock = 0;
   const mouse = { x: 0, y: 0, k: 0 };
 
   // упругие величины: смещение, наклон, масштаб, сплющивание, поворот
@@ -72,8 +72,8 @@ export function initAiOrb() {
     if (!openT && !document.hidden && !reducedMotion.matches) {
       py.v -= 140;          // подпрыгнуть
       sq.v += 3.5;          // вытянуться в прыжке
-      rot.v += rnd(-140, 140);
-      shine = 1;
+      rot.v += rnd(-60, 60);
+      boost = 1;           // быстро «моргнуть»
       if (hint) {
         hint.classList.add("is-visible");
         clearTimeout(hintTimer);
@@ -86,6 +86,10 @@ export function initAiOrb() {
 
   if (reducedMotion.matches) return;
 
+  const canvas = $("[data-ai-sphere]", body);
+  const sphere = canvas ? createSphere(canvas) : null;
+  let live = false;
+
   let last = performance.now();
   function frame(now) {
     const dt = Math.min(0.05, (now - last) / 1000);
@@ -94,17 +98,18 @@ export function initAiOrb() {
       const t = now / 1000;
       step(hover, hoverT, 40, 12, dt);
       mouse.k *= Math.pow(0.75, dt);
-      shine *= Math.pow(0.25, dt);
+      boost *= Math.pow(0.3, dt);
+      clock += dt * (1 + boost * 3 + hover.x * 0.6);
       const h = hover.x, m = mouse.k, open = openT;
 
       // покой: дыхание и медленное покачивание
       const breath = Math.sin(t * 1.3) * 0.035;
-      const sway = Math.sin(t * 0.45) * 9 + Math.sin(t * 0.83 + 1.3) * 4;
+      const sway = Math.sin(t * 0.45) * 3 + Math.sin(t * 0.83 + 1.3) * 1.5;
 
       // курсор: тянется к нему и наклоняется
       const tx = mouse.x * m * 7 * (1 - open);
       const ty = mouse.y * m * 7 * (1 - open) + Math.sin(t * 0.9) * 1.5;
-      const tr = sway * (1 + h * 0.6) + mouse.x * m * 14;
+      const tr = sway * (1 + h * 0.6) + mouse.x * m * 4;
       const ts = (1 + breath + h * 0.07) * (1 - open * 0.3);
 
       step(px, tx, 60, 9, dt);
@@ -118,10 +123,10 @@ export function initAiOrb() {
       body.style.transform =
         `translate(${px.x.toFixed(2)}px, ${py.x.toFixed(2)}px) rotate(${rot.x.toFixed(2)}deg) scale(${sx.toFixed(4)}, ${sy.toFixed(4)})`;
       body.style.opacity = op.x.toFixed(3);
-      // блик смещается к курсору, ярче при наведении и при напоминании
-      body.style.setProperty("--sx", `${(42 + mouse.x * m * 18).toFixed(1)}%`);
-      body.style.setProperty("--sy", `${(38 + mouse.y * m * 18).toFixed(1)}%`);
-      body.style.setProperty("--sh", Math.min(1, h * 0.55 + m * 0.25 + shine * 0.7).toFixed(3));
+      if (sphere) {
+        sphere.draw(clock, mouse.x * m * 0.6, -mouse.y * m * 0.6);
+        if (!live) { live = true; body.classList.add("is-live"); }
+      }
     }
     requestAnimationFrame(frame);
   }

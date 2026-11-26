@@ -67,32 +67,30 @@
   vertical-align: 1px;
 }
 
-/* Тело шара: картинка с запасом вокруг кнопки (плотная часть ≈ размер кнопки).
-   transform и переменные --sx/--sy/--sh задаёт ai-orb.js */
+/* Тело сферы: холст чуть больше кнопки (сама сфера ≈ размер кнопки).
+   transform задаёт ai-orb.js */
 .ai-orb__body {
   position: absolute;
-  inset: -30%;
+  inset: -14%;
   display: block;
   pointer-events: none;
   will-change: transform;
 }
 
-.ai-orb__img {
+.ai-orb__img,
+.ai-orb__canvas {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
   user-select: none;
 }
 
-/* Мягкий блик, бегущий за курсором; обрезан по форме объекта */
-.ai-orb__shine {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at var(--sx, 42%) var(--sy, 38%), rgba(255, 255, 255, .75), rgba(255, 255, 255, 0) 32%);
-  -webkit-mask: url("../../assets/images/common/ai-blob.webp") center / 100% 100% no-repeat;
-  mask: url("../../assets/images/common/ai-blob.webp") center / 100% 100% no-repeat;
-  opacity: var(--sh, 0);
-}
+/* когда WebGL нарисовал первый кадр — заглушку прячем */
+.ai-orb__canvas { opacity: 0; }
+.ai-orb__body.is-live .ai-orb__canvas { opacity: 1; }
+.ai-orb__body.is-live .ai-orb__img { opacity: 0; }
 
 .ai-orb:focus-visible {
   outline: 2px solid var(--color-teal);
