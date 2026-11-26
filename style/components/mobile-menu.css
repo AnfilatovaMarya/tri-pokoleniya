@@ -50,3 +50,17 @@
     font-size: 2rem;
   }
 }
+
+/* Переключатель языка в мобильном меню */
+.lang--mobile {
+  position: static;
+  justify-content: flex-start;
+  gap: 2rem;
+  width: auto;
+  height: auto;
+  margin-top: 2.4rem;
+}
+
+.lang--mobile .lang__link {
+  font-size: 1.4rem;
+}

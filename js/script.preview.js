@@ -216,6 +216,40 @@
     });
   }
 
+  // js/components/header-search.js
+  function initHeaderSearch() {
+    var _a;
+    const header = $("#header");
+    const form = $("[data-header-search]");
+    const openBtn = $("[data-search-open]");
+    if (!header || !form || !openBtn) return;
+    const input = $("input", form);
+    const focusables = $$("input, button", form);
+    function toggle(open2) {
+      header.classList.toggle("is-search-open", open2);
+      openBtn.setAttribute("aria-expanded", String(open2));
+      focusables.forEach((el) => {
+        el.tabIndex = open2 ? 0 : -1;
+      });
+      if (open2) setTimeout(() => input.focus({ preventScroll: true }), 120);
+      else openBtn.focus({ preventScroll: true });
+    }
+    openBtn.addEventListener("click", () => toggle(true));
+    (_a = $("[data-search-close]", form)) == null ? void 0 : _a.addEventListener("click", () => toggle(false));
+    form.addEventListener("submit", (e) => {
+      if (!input.value.trim()) {
+        e.preventDefault();
+        input.focus();
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && header.classList.contains("is-search-open")) toggle(false);
+    });
+    document.addEventListener("pointerdown", (e) => {
+      if (header.classList.contains("is-search-open") && !header.contains(e.target)) toggle(false);
+    });
+  }
+
   // js/components/hero-video.js
   function initHeroVideo() {
     const video = $("[data-hero-video]");
@@ -484,8 +518,9 @@
     });
   }
   function initBookingForm() {
-    const form = $("[data-booking-form]");
-    if (!form) return;
+    $$("[data-booking-form]").forEach(initForm);
+  }
+  function initForm(form) {
     const phone = $("[data-phone-mask]", form);
     if (phone) initPhoneMask(phone);
     form.addEventListener("input", (e) => {
@@ -1526,6 +1561,7 @@ void main(){
     initMobileMenu();
     initSideNav();
     initCemBadge();
+    initHeaderSearch();
     initHeroVideo();
     initGenerations();
     initTabs();

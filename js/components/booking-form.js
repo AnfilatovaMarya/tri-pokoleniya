@@ -1,10 +1,11 @@
 /*
-  Форма записи: маска телефона, проверка полей, сообщение «Спасибо».
+  Формы записи (блок «Запись» и окно «Запись в клинику»): маска телефона,
+  проверка полей, сообщение «Спасибо».
   ОТПРАВКА: сейчас данные не уходят на сервер — подключите обработчик Битрикса
   в функции sendBooking (fetch на ajax-скрипт или компонент формы).
 */
 
-import { $ } from "../utils/dom.js";
+import { $, $$ } from "../utils/dom.js";
 import { initPhoneMask } from "../utils/phone-mask.js";
 import { validateBooking } from "../validate/form-validation.js";
 import { showToast } from "./toast.js";
@@ -25,9 +26,10 @@ function markErrors(form, errors) {
 }
 
 export function initBookingForm() {
-  const form = $("[data-booking-form]");
-  if (!form) return;
+  $$("[data-booking-form]").forEach(initForm);
+}
 
+function initForm(form) {
   const phone = $("[data-phone-mask]", form);
   if (phone) initPhoneMask(phone);
 

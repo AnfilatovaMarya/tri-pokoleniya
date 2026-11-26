@@ -189,22 +189,43 @@
 
     <div class="header__actions">
       <a class="header__phone" href="tel:+78009876656">8 800 987-66-56</a>
-      <button class="icon-btn" type="button" aria-label="Поиск по сайту" data-search>
+      <button class="icon-btn" type="button" aria-label="Поиск по сайту" aria-controls="header-search" aria-expanded="false" data-search-open>
         <svg class="icon"><use href="#search"></use></svg>
       </button>
       <button class="icon-btn" type="button" aria-label="Версия для слабовидящих" data-contrast-toggle>
         <svg class="icon"><use href="#eye"></use></svg>
       </button>
-      <a class="btn btn--header" href="#booking">Запись в клинику</a>
+      <a class="btn btn--header" href="#booking" data-modal-open="modal-booking" aria-haspopup="dialog">Запись в клинику</a>
     </div>
 
     <button class="header__burger" type="button" aria-label="Меню" aria-controls="mobile-menu" aria-expanded="false" data-menu-toggle>
       <span></span><span></span>
     </button>
+    <!-- Переключатель языка (справа, от последней линии сетки до края экрана).
+         Битрикс: ссылки на языковые версии сайта (сейчас EN ведёт на /en/) -->
+    <nav class="lang" aria-label="Язык сайта">
+      <a class="lang__link is-active" href="/" lang="ru" aria-current="true">RU</a>
+      <a class="lang__link" href="/en/" lang="en" hreflang="en">EN</a>
+    </nav>
+
+    <!-- Поиск: раскрывается на всю шапку по кнопке с лупой (js/components/header-search.js).
+         Битрикс: bitrix:search.title или страница /search/ с параметром q -->
+    <form class="header-search" id="header-search" action="/search/" method="get" role="search" data-header-search>
+      <svg class="header-search__icon icon" aria-hidden="true"><use href="#search"></use></svg>
+      <label class="visually-hidden" for="header-search-q">Поиск по сайту</label>
+      <input class="header-search__input" id="header-search-q" name="q" type="search" placeholder="Врач, услуга или направление" autocomplete="off" tabindex="-1">
+      <button class="header-search__submit" type="submit" tabindex="-1">Найти</button>
+      <button class="header-search__close" type="button" aria-label="Закрыть поиск" tabindex="-1" data-search-close>
+        <svg class="icon"><use href="#close"></use></svg>
+      </button>
+    </form>
+
     <div class="header__progress" data-scroll-progress></div>
-    <!-- Маленький знак ЦЭМ: появляется в правом верхнем углу, когда большой знак первого экрана уходит за край -->
-    <button class="cem-mini" type="button" data-cem-mini data-modal-open="modal-cem" aria-haspopup="dialog" aria-label="Резидент Центра экспертной медицины" tabindex="-1">ЦЭМ</button>
   </header>
+
+  <!-- Маленький знак ЦЭМ: при прокрутке закрепляется под шапкой в правом верхнем углу,
+       когда большой знак первого экрана уходит за край (js/components/cem-badge.js) -->
+  <button class="cem-mini" type="button" data-cem-mini data-modal-open="modal-cem" aria-haspopup="dialog" aria-label="Резидент Центра экспертной медицины" tabindex="-1">ЦЭМ</button>
 
   <!-- Мобильное меню. Битрикс: bitrix:menu (тип «mobile») -->
   <nav class="mobile-menu" id="mobile-menu" aria-label="Мобильное меню" data-mobile-menu>
@@ -216,12 +237,16 @@
     <a class="mobile-menu__link" href="services.html">Услуги и цены</a>
     <a class="mobile-menu__link" href="news.html">Новости</a>
     <a class="mobile-menu__link" href="reviews.html">Отзывы</a>
-    <a class="mobile-menu__link" href="#booking">Запись</a>
+    <a class="mobile-menu__link" href="#booking" data-modal-open="modal-booking" aria-haspopup="dialog">Запись</a>
     <button class="mobile-menu__eye" type="button" data-contrast-toggle>
       <svg class="icon"><use href="#eye"></use></svg>
       Версия для слабовидящих
     </button>
     <a class="mobile-menu__phone" href="tel:+78009876656">8 800 987-66-56</a>
+    <nav class="lang lang--mobile" aria-label="Язык сайта">
+      <a class="lang__link is-active" href="/" lang="ru" aria-current="true">RU</a>
+      <a class="lang__link" href="/en/" lang="en" hreflang="en">EN</a>
+    </nav>
   </nav>
 
   <div class="page">
@@ -1075,6 +1100,106 @@
       </span>
       <svg class="icon messenger__icon-close"><use href="#close"></use></svg>
     </button>
+  </div>
+
+  <!-- Окно «Запись в клинику»: открывается кнопкой в шапке. Форма — копия формы из блока «Запись»
+       (обрабатывается тем же js/components/booking-form.js). Битрикс: тот же компонент формы -->
+  <div class="modal modal--booking" id="modal-booking" role="dialog" aria-modal="true" aria-labelledby="modal-booking-title" data-modal>
+    <div class="modal__dialog">
+      <button class="modal__close" type="button" aria-label="Закрыть" data-modal-close>
+        <svg class="icon"><use href="#close"></use></svg>
+      </button>
+      <div class="modal-booking__photo">
+        <img src="assets/images/home/booking-600.webp" alt="Администратор клиники записывает пациентку на приём" loading="lazy">
+      </div>
+      <div class="modal-booking__body">
+        <h2 class="modal-booking__title" id="modal-booking-title">Запишитесь на приём</h2>
+        <p class="modal-booking__lead">Администратор свяжется с вами,<br>чтобы согласовать дату и время.</p>
+        <form class="booking__form form" action="" method="post" novalidate data-booking-form>
+          <div class="booking__field">
+            <label class="form__label" for="mbooking-name">Имя</label>
+            <div class="form__control">
+              <input class="form__input" id="mbooking-name" name="name" type="text" placeholder="Как к вам обращаться" autocomplete="name" required>
+            </div>
+          </div>
+
+          <div class="booking__field">
+            <label class="form__label" for="mbooking-phone">Телефон</label>
+            <div class="form__control">
+              <input class="form__input" id="mbooking-phone" name="phone" type="tel" placeholder="+7" inputmode="tel" autocomplete="tel" required data-phone-mask>
+            </div>
+          </div>
+
+          <fieldset class="booking__field booking__field--who form__fieldset">
+            <legend class="form__label">Кого записываем</legend>
+            <div class="form__chips">
+              <label class="form__chip"><input type="radio" name="who" value="self" checked><span>Себя</span></label>
+              <label class="form__chip"><input type="radio" name="who" value="child"><span>Ребёнка</span></label>
+              <label class="form__chip"><input type="radio" name="who" value="family"><span>Всю семью</span></label>
+            </div>
+          </fieldset>
+
+          <!-- Битрикс: список направлений выводится из инфоблока «Направления» -->
+          <div class="booking__field booking__field--wide booking__field--dir">
+            <label class="form__label" for="mbooking-direction">Направление</label>
+            <div class="form__control">
+              <select class="form__select" id="mbooking-direction" name="direction">
+                <option value="">Не знаю — подберите врача</option>
+                <optgroup label="Взрослое отделение">
+                  <option>Акушерство и гинекология</option>
+                  <option>Терапия</option>
+                  <option>Кардиология</option>
+                  <option>Неврология</option>
+                  <option>Эндокринология</option>
+                  <option>Гастроэнтерология</option>
+                  <option>Урология</option>
+                  <option>Оториноларингология</option>
+                  <option>Офтальмология</option>
+                  <option>Дерматология</option>
+                  <option>Травматология и ортопедия</option>
+                  <option>Хирургия</option>
+                  <option>Маммология</option>
+                  <option>Аллергология</option>
+                  <option>Психотерапия</option>
+                </optgroup>
+                <optgroup label="Детское отделение">
+                  <option>Педиатрия</option>
+                  <option>Детская неврология</option>
+                  <option>Детская ЛОР</option>
+                  <option>Детская офтальмология</option>
+                  <option>Детская хирургия</option>
+                  <option>Детская ортопедия</option>
+                  <option>Детская эндокринология</option>
+                  <option>Детская кардиология</option>
+                  <option>Детская урология</option>
+                  <option>Детская дерматология</option>
+                  <option>Детская аллергология</option>
+                  <option>Детская гастроэнтерология</option>
+                  <option>Логопедия</option>
+                  <option>Детская психология</option>
+                  <option>Вакцинация</option>
+                </optgroup>
+              </select>
+              <svg class="form__chevron icon"><use href="#chevron-down"></use></svg>
+            </div>
+          </div>
+
+          <label class="booking__agree form__agree">
+            <input type="checkbox" name="agree" value="Y" required>
+            <span class="form__check" aria-hidden="true"></span>
+            <span>Согласен на обработку персональных данных по <a class="link-underline" href="#policy">политике клиники</a></span>
+          </label>
+
+          <button class="booking__submit btn btn--form" type="submit">Отправить заявку</button>
+
+          <div class="form__success" role="status" aria-live="polite">
+            <div class="form__success-title">Спасибо!</div>
+            <p class="form__success-text">Администратор перезвонит вам в течение 15 минут<br>и подберёт удобное время.</p>
+          </div>
+        </form>
+        <a class="modal-booking__phone link-underline" href="tel:+78009876656">или позвоните: 8 800 987-66-56</a>
+      </div>
+    </div>
   </div>
 
   <!-- Окно «О Центре экспертной медицины» -->

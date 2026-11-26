@@ -95,6 +95,140 @@
   background: var(--color-teal);
 }
 
+/* Переключатель языка: справа в шапке, от последней линии сетки до края экрана */
+.lang {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1rem;
+  width: calc(var(--gutter) + 1px);
+  height: 100%;
+  transition: opacity .3s;
+}
+
+.lang__link {
+  padding: .4rem 0;
+  border-bottom: 1px solid transparent;
+  color: #9aa3a6;
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.4rem;
+  letter-spacing: .14em;
+  transition: color .3s, border-color .3s;
+}
+
+.lang__link:hover {
+  color: var(--color-ink);
+}
+
+.lang__link.is-active {
+  border-bottom-color: var(--color-teal);
+  color: var(--color-ink);
+}
+
+/* Поиск: раскрывается на всю шапку (js/components/header-search.js) */
+.header-search {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 0 var(--gutter);
+  background: #fff;
+  opacity: 0;
+  visibility: hidden;
+  clip-path: inset(0 0 0 100%);
+  transition: clip-path .6s var(--ease), opacity .3s, visibility 0s .6s;
+}
+
+.header.is-search-open .header-search {
+  opacity: 1;
+  visibility: visible;
+  clip-path: inset(0);
+  transition: clip-path .6s var(--ease), opacity .2s, visibility 0s;
+}
+
+.header-search__icon {
+  flex: none;
+  width: 2.4rem;
+  height: 2.4rem;
+  color: var(--color-teal);
+}
+
+.header-search__input {
+  flex: 1;
+  min-width: 0;
+  height: 6rem;
+  border: 0;
+  border-bottom: 1px solid #d6d6d6;
+  background: none;
+  color: var(--color-ink);
+  font: inherit;
+  font-size: 2.4rem;
+  letter-spacing: .01em;
+  outline: none;
+  transition: border-color .3s;
+}
+
+.header-search__input:focus {
+  border-bottom-color: var(--color-ink);
+}
+
+.header-search__input::placeholder {
+  color: #a3abae;
+}
+
+.header-search__input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.header-search__submit {
+  flex: none;
+  height: 6rem;
+  padding: 0 3.2rem;
+  border: 1px solid var(--color-ink);
+  font-size: 1.4rem;
+  font-weight: 500;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  transition: background .3s, color .3s;
+}
+
+.header-search__submit:hover {
+  background: var(--color-ink);
+  color: #fff;
+}
+
+.header-search__close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--gutter) + 1px);
+  height: 100%;
+  transition: color .3s;
+}
+
+.header-search__close .icon {
+  width: 2.2rem;
+  height: 2.2rem;
+  transition: transform .5s var(--ease);
+}
+
+.header-search__close:hover {
+  color: var(--color-orange);
+}
+
+.header-search__close:hover .icon {
+  transform: rotate(90deg);
+}
+
 /* Полоса прогресса прокрутки */
 .header__progress {
   position: absolute;
@@ -123,7 +257,9 @@
   }
 
   .header__nav,
-  .header__actions {
+  .header__actions,
+  .header > .lang,
+  .header-search {
     display: none;
   }
 

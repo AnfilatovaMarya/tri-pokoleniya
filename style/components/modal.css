@@ -170,3 +170,89 @@
     width: 100%;
   }
 }
+
+/* Окно «Запись в клинику»: слева фото ресепшена, справа форма из блока «Запись» */
+.modal--booking .modal__dialog {
+  display: grid;
+  grid-template-columns: 38rem 1fr;
+  width: min(120rem, 100%);
+  max-height: 92vh;
+  padding: 0;
+}
+
+.modal-booking__photo {
+  position: relative;
+  min-height: 100%;
+  background: #eee;
+}
+
+.modal-booking__photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.modal-booking__body {
+  padding: 5.6rem 6.4rem 4.8rem;
+}
+
+.modal-booking__title {
+  font-size: 4.4rem;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -.01em;
+}
+
+.modal-booking__lead {
+  margin-top: 1.4rem;
+  font-size: 1.8rem;
+  line-height: 1.45;
+  color: #555;
+}
+
+.modal--booking .booking__form {
+  margin-top: 3.2rem;
+}
+
+.modal-booking__phone {
+  display: inline-block;
+  margin-top: 2.6rem;
+  font-size: 1.6rem;
+  letter-spacing: .04em;
+}
+
+@media (max-width: 1099.98px) {
+  .modal--booking {
+    padding: 0;
+  }
+
+  .modal--booking .modal__dialog {
+    display: block;
+    max-height: 100%;
+    height: 100%;
+  }
+
+  .modal-booking__photo {
+    height: 20rem;
+    min-height: 0;
+  }
+
+  .modal-booking__body {
+    padding: 3rem 2rem 4rem;
+  }
+
+  .modal-booking__title {
+    font-size: 3rem;
+  }
+
+  .modal--booking .booking__form {
+    grid-template-columns: 1fr;
+  }
+}
+
+.modal--booking .modal__close {
+  z-index: 2;
+  background: #fff;
+}
