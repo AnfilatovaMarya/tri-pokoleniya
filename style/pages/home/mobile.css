@@ -471,69 +471,6 @@
     margin-top: 2.4rem;
   }
 
-  /* ---------- approach.css — «Как мы подбираем лечение» ---------- */
-
-  .approach {
-    padding-bottom: 0;
-  }
-
-  .approach__grid {
-    display: block;
-  }
-
-  .approach__line {
-    margin-right: 0;
-  }
-
-  .approach__title {
-    margin-top: 0;
-  }
-
-  .approach__left {
-    width: auto;
-    margin-top: 2rem;
-  }
-
-  .approach__text {
-    font-size: 1.6rem;
-    line-height: 1.6;
-  }
-
-  .approach__photo {
-    height: auto;
-    aspect-ratio: 3 / 4;
-    max-width: 42rem;
-    margin-top: 2.4rem;
-  }
-
-  .approach__right {
-    margin: 2.8rem 0 0;
-  }
-
-  .principle {
-    grid-template-columns: 4rem 1fr;
-    padding: 1.8rem 0;
-    border-bottom-color: #ddd;
-  }
-
-  .principle__num {
-    font-size: 1.4rem;
-  }
-
-  .principle__title {
-    font-size: 1.6rem;
-  }
-
-  .principle__text {
-    margin-top: .4rem;
-    line-height: 1.45;
-    color: #444;
-  }
-
-  .approach__cta {
-    margin-top: 2.4rem;
-  }
-
   /* ---------- symptoms.css — «Что вас беспокоит?» ---------- */
 
   .symptoms__grid {

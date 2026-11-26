@@ -15,6 +15,7 @@ import { initMobileMenu } from "./components/mobile-menu.js";
 import { initSideNav } from "./components/side-nav.js";
 import { initCemBadge } from "./components/cem-badge.js";
 import { initHeaderSearch } from "./components/header-search.js";
+import { initAssistant } from "./components/assistant.js";
 import { initHeroVideo } from "./components/hero-video.js";
 import { initGenerations } from "./components/generations.js";
 import { initTabs } from "./components/tabs.js";
@@ -44,6 +45,7 @@ function initApp() {
   initSideNav();
   initCemBadge();
   initHeaderSearch();
+  initAssistant();
   initHeroVideo();
   initGenerations();
   initTabs();

@@ -261,7 +261,7 @@
         <a class="side-nav__link" href="#doctors">Врачи</a>
         <a class="side-nav__link" href="#tour">Клиника изнутри</a>
         <a class="side-nav__link" href="#diagnostics">Диагностика</a>
-        <a class="side-nav__link" href="#approach">Как мы лечим</a>
+        <a class="side-nav__link" href="#assistant">Помощник</a>
         <a class="side-nav__link" href="#symptoms">Симптомы</a>
         <a class="side-nav__link" href="#contacts">Контакты</a>
       </div>
@@ -775,55 +775,68 @@
         <img class="banner__img" src="assets/images/home/banner-2700.webp" srcset="assets/images/home/banner-1200.webp 1200w, assets/images/home/banner-2700.webp 2700w" sizes="100vw" alt="Кабинет врача клиники «Три поколения»" loading="lazy" data-parallax-zoom-out>
       </div>
 
-      <!-- ===================== Как мы подбираем лечение ===================== -->
-      <section class="section approach" id="approach" data-block="approach">
+      <!-- ===================== Помощник клиники (AI) =====================
+           Сфера — WebGL (js/components/ai-sphere.js), её прикрывает белый градиент;
+           плашки вокруг — возможности помощника, плавают и сдвигаются за курсором (js/components/assistant.js) -->
+      <section class="section assistant" id="assistant" data-block="assistant">
         <div class="container">
-          <div class="approach__grid content">
-            <div class="approach__head">
-              <div class="approach__line section-line" data-reveal="line"></div>
-              <h2 class="approach__title title" data-split data-optical>
-                <span class="split-line"><span>Как мы подбираем</span></span>
-                <span class="split-line"><span>лечение</span></span>
+          <div class="assistant__stage content" data-assistant>
+            <div class="assistant__line section-line" data-reveal="line"></div>
+
+            <div class="assistant__sphere" aria-hidden="true">
+              <img class="assistant__sphere-img" src="assets/images/common/ai-sphere.webp" alt="" width="360" height="360" loading="lazy">
+              <canvas class="assistant__canvas" data-assistant-sphere></canvas>
+            </div>
+            <div class="assistant__veil" aria-hidden="true"></div>
+
+            <div class="assistant__body">
+              <h2 class="assistant__title title" data-split>
+                <span class="split-line"><span>Помощь по</span></span>
+                <span class="split-line"><span>сервису с AI</span></span>
               </h2>
+              <p class="assistant__text" data-reveal>Расскажите помощнику, что вас беспокоит, а он подберёт врача,<br class="only-desktop"> найдёт свободное время и запишет на приём. Отвечает 24/7</p>
+              <button class="assistant__btn btn" type="button" data-assistant-ask data-reveal>Спросить помощника</button>
             </div>
 
-            <div class="approach__left">
-              <p class="approach__text" data-reveal>Опираемся на опыт наших врачей и данные современных исследований. Учитываем, какое лечение вы уже проходили и как его переносили. Вместе решаем, каких изменений ждём и когда оценим результат. Например, если боль мешает спать, важно понять, стали ли вы реже просыпаться ночью.</p>
-              <div class="approach__photo" data-reveal>
-                <img src="assets/images/home/approach-800.webp" srcset="assets/images/home/approach-400.webp 400w, assets/images/home/approach-800.webp 800w" sizes="(min-width: 1100px) 23vw, 90vw" alt="Мама с ребёнком в зоне ожидания клиники" loading="lazy" data-parallax="0.12">
-              </div>
+            <!-- Плашки-возможности. data-depth — насколько сильно плашка сдвигается за курсором -->
+            <div class="assistant-card assistant-card--voice" data-depth="1.2" data-reveal>
+              <span class="assistant-card__icon assistant-card__icon--accent"><svg class="icon"><use href="#mic"></use></svg></span>
+              <span class="assistant-card__txt">
+                <span class="assistant-card__title">Голосовой поиск</span>
+                <span class="assistant-card__sub">Скажите: «у ребёнка болит горло»</span>
+              </span>
             </div>
 
-            <div class="approach__right">
-              <ol class="principles">
-                <li class="principle" data-reveal>
-                  <span class="principle__num">01</span>
-                  <h3 class="principle__title">Сначала разговор</h3>
-                  <p class="principle__text">Слушаем, осматриваем, задаём вопросы.<br>Анализы — потом и по делу.</p>
-                </li>
-                <li class="principle" data-reveal>
-                  <span class="principle__num">02</span>
-                  <h3 class="principle__title">Опираемся на исследования</h3>
-                  <p class="principle__text">Метод должен доказать пользу в крупных исследованиях<br class="only-desktop"> и клинических рекомендациях.</p>
-                </li>
-                <li class="principle" data-reveal>
-                  <span class="principle__num">03</span>
-                  <h3 class="principle__title">Не назначаем лишнего</h3>
-                  <p class="principle__text">Никаких анализов и капельниц «на всякий случай».</p>
-                </li>
-                <li class="principle" data-reveal>
-                  <span class="principle__num">04</span>
-                  <h3 class="principle__title">Сложное решаем вместе</h3>
-                  <p class="principle__text">Консилиум и второе мнение — внутри клиники и ЦЭМ.</p>
-                </li>
-                <li class="principle" data-reveal>
-                  <span class="principle__num">05</span>
-                  <h3 class="principle__title">Объясняем каждое назначение</h3>
-                  <p class="principle__text">Вы понимаете, зачем нужен каждый анализ и каждое лекарство.</p>
-                </li>
-              </ol>
-              <a class="approach__cta btn btn--md" href="services.html" data-reveal>Услуги и цены</a>
+            <div class="assistant-card assistant-card--slots" data-depth="0.8" data-reveal>
+              <span class="assistant-card__doctor">
+                <img class="assistant-card__avatar" src="assets/images/home/assistant-doctor-112.webp" alt="" width="56" height="56" loading="lazy">
+                <span class="assistant-card__txt">
+                  <span class="assistant-card__title">Елена Белова</span>
+                  <span class="assistant-card__sub">Педиатр · свободное время</span>
+                </span>
+              </span>
+              <span class="assistant-card__chips">
+                <span class="assistant-card__chip is-active">Сегодня 16:30</span>
+                <span class="assistant-card__chip">Завтра 10:00</span>
+              </span>
             </div>
+
+            <div class="assistant-card assistant-card--booking" data-depth="1.5" data-reveal>
+              <span class="assistant-card__icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>
+              <span class="assistant-card__txt">
+                <span class="assistant-card__title">Запись к врачу</span>
+                <span class="assistant-card__sub">за 1 минуту, без звонка</span>
+              </span>
+            </div>
+
+            <div class="assistant-card assistant-card--match" data-depth="1" data-reveal>
+              <span class="assistant-card__orb" aria-hidden="true"></span>
+              <span class="assistant-card__txt">
+                <span class="assistant-card__title">«Болит спина после тренировки»</span>
+                <span class="assistant-card__sub">Подобрал невролога · 3 окна на этой неделе</span>
+              </span>
+            </div>
+
           </div>
         </div>
       </section>
@@ -1031,7 +1044,7 @@
           <div class="footer__heading">Клиника</div>
           <ul class="footer__list">
             <li><a class="footer__link" href="#generations">Поколения</a></li>
-            <li><a class="footer__link" href="#approach">Как мы подбираем лечение</a></li>
+            <li><a class="footer__link" href="#assistant">Помощник клиники</a></li>
             <li><a class="footer__link" href="#tour">Клиника изнутри</a></li>
             <li><a class="footer__link" href="#modal-cem" data-modal-open="modal-cem">Резидент ЦЭМ</a></li>
           </ul>

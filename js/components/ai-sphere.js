@@ -3,7 +3,7 @@
   Сфера считается прямо в шейдере лучом через каждый пиксель:
   стеклянная оболочка с радужной кромкой, внутри — голубой объём,
   сквозь него вращается матовая пластина («моргание» по горизонтали), волнами — искры.
-  createSphere(canvas) → { draw(time, mx, my) } или null, если WebGL недоступен
+  createSphere(canvas, { maxDpr }) → { draw(time, mx, my) } или null, если WebGL недоступен
   (тогда остаётся картинка-заглушка assets/images/common/ai-sphere.webp).
 */
 
@@ -162,7 +162,7 @@ void main(){
   gl_FragColor = vec4(col * 1.0, A);
 }`;
 
-export function createSphere(canvas) {
+export function createSphere(canvas, { maxDpr = 2 } = {}) {
   let gl = null;
   try {
     gl = canvas.getContext("webgl", { premultipliedAlpha: true, alpha: true, antialias: true });
@@ -196,7 +196,7 @@ export function createSphere(canvas) {
   const uM = gl.getUniformLocation(prog, "M");
 
   function resize() {
-    const d = Math.min(window.devicePixelRatio || 1, 2);
+    const d = Math.min(window.devicePixelRatio || 1, maxDpr);
     const w = Math.round(canvas.clientWidth * d);
     const h = Math.round(canvas.clientHeight * d);
     if (w && (canvas.width !== w || canvas.height !== h)) {
