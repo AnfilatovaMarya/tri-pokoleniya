@@ -46,8 +46,3 @@
     display: none;
   }
 }
-
-/* второй вариант заголовка первого экрана (?v=2) — экран выше на строку */
-.is-hero-title-long .side-nav {
-  top: calc(103rem + 8.2rem);
-}

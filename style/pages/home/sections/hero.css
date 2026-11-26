@@ -13,11 +13,6 @@
   padding-top: 4.7rem;
 }
 
-/* второй вариант заголовка (?v=2) — три строки, экран выше на одну строку */
-.hero--title-long {
-  height: calc(89rem + 8.2rem);
-}
-
 .hero__badge {
   position: absolute;
   top: 8.3rem;

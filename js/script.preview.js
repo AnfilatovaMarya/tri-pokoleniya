@@ -84,14 +84,11 @@
 
   // js/components/hero-title.js
   function initHeroTitle() {
-    var _a;
     if (new URLSearchParams(window.location.search).get("v") !== "2") return;
     const title = $(".hero__title");
     const alt = $("[data-hero-title-alt]");
     if (!title || !alt) return;
     title.innerHTML = alt.innerHTML;
-    (_a = title.closest(".hero")) == null ? void 0 : _a.classList.add("hero--title-long");
-    document.documentElement.classList.add("is-hero-title-long");
   }
 
   // js/components/page-start.js
