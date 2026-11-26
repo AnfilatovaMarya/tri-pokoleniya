@@ -14,7 +14,7 @@ tri-pokoleniya/
 │   ├── fonts/                 Manrope Variable (woff2: кириллица, латиница, греческий)
 │   ├── videos/                hero.mp4, gen-x / gen-y / gen-z.mp4
 │   └── images/
-│       ├── common/            logo.png, favicon.png — общие для всех страниц
+│       ├── common/            logo.svg, favicon.png — общие для всех страниц
 │       ├── home/              фото главной в WebP (несколько размеров для srcset), map.svg
 │       └── icons/ui.svg       SVG-спрайт всех иконок
 ├── style/
