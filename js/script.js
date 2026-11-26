@@ -10,7 +10,6 @@ import { initTypograph } from "./utils/typograph.js";
 
 import { initPageStart } from "./components/page-start.js";
 import { initReveal } from "./components/reveal.js";
-import { initHeader } from "./components/header.js";
 import { initMobileMenu } from "./components/mobile-menu.js";
 import { initSideNav } from "./components/side-nav.js";
 import { initCemBadge } from "./components/cem-badge.js";
@@ -40,7 +39,6 @@ function initApp() {
   initViewport();
   initTypograph(document.body);
 
-  initHeader();
   initMobileMenu();
   initSideNav();
   initCemBadge();

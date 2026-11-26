@@ -119,34 +119,6 @@
     targets.forEach((el) => observer.observe(el));
   }
 
-  // js/utils/frame.js
-  var frameCallbacks = /* @__PURE__ */ new Set();
-  var frameRunning = false;
-  function tick() {
-    frameCallbacks.forEach((cb) => cb());
-    requestAnimationFrame(tick);
-  }
-  function onFrame(callback) {
-    frameCallbacks.add(callback);
-    if (!frameRunning) {
-      frameRunning = true;
-      requestAnimationFrame(tick);
-    }
-    return () => frameCallbacks.delete(callback);
-  }
-
-  // js/components/header.js
-  function initHeader() {
-    const header = $("#header");
-    if (!header) return;
-    const progress = $("[data-scroll-progress]", header);
-    onFrame(() => {
-      const y = window.scrollY;
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      if (progress) progress.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
-    });
-  }
-
   // js/components/mobile-menu.js
   function initMobileMenu() {
     const toggle = $("[data-menu-toggle]");
@@ -161,6 +133,22 @@
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") setOpen(false);
     });
+  }
+
+  // js/utils/frame.js
+  var frameCallbacks = /* @__PURE__ */ new Set();
+  var frameRunning = false;
+  function tick() {
+    frameCallbacks.forEach((cb) => cb());
+    requestAnimationFrame(tick);
+  }
+  function onFrame(callback) {
+    frameCallbacks.add(callback);
+    if (!frameRunning) {
+      frameRunning = true;
+      requestAnimationFrame(tick);
+    }
+    return () => frameCallbacks.delete(callback);
   }
 
   // js/components/side-nav.js
@@ -1626,7 +1614,6 @@ void main(){
   function initApp() {
     initViewport();
     initTypograph(document.body);
-    initHeader();
     initMobileMenu();
     initSideNav();
     initCemBadge();

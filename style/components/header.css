@@ -229,18 +229,6 @@
   transform: rotate(90deg);
 }
 
-/* Полоса прогресса прокрутки */
-.header__progress {
-  position: absolute;
-  left: 0;
-  bottom: -1px;
-  width: 100%;
-  height: .2rem;
-  background: var(--color-teal);
-  transform-origin: left;
-  transform: scaleX(0);
-}
-
 .header__burger {
   display: none;
 }
