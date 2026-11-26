@@ -548,61 +548,50 @@
     });
   }
 
-  // js/components/ai-sphere.js
-  var TEAL = [[110, 206, 214], [200, 240, 243], [62, 170, 182]];
-  var AQUA = [[150, 224, 228], [222, 247, 248], [96, 192, 200]];
-  var MINT = [[168, 230, 222], [230, 250, 246], [112, 196, 186]];
-  var CORAL = [[255, 160, 138], [255, 214, 202], [242, 120, 96]];
-  var PEACH = [[255, 190, 160], [255, 228, 212], [246, 152, 118]];
-  var AMBER = [[255, 212, 140], [255, 238, 204], [244, 176, 90]];
-  var SUN = [[255, 226, 150], [255, 244, 214], [246, 196, 96]];
-  var DIGITAL = /* @__PURE__ */ new Set([TEAL, AQUA, MINT]);
-  var COLORS = [TEAL, PEACH, AQUA, AMBER, CORAL, TEAL, SUN, MINT, PEACH, AQUA, AMBER, TEAL, CORAL];
+  // js/components/ai-orb.js
   var REMIND_MIN = 12e4;
   var REMIND_MAX = 18e4;
   var FIRST_REMIND = 45e3;
   var rnd = (a, b) => a + Math.random() * (b - a);
-  var rgba = (c, a) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a})`;
-  function initAiSphere() {
+  function initAiOrb() {
     const toggle = $("[data-messenger-toggle]");
     const root = $("[data-messenger]");
-    const canvas = $("[data-ai-sphere]", toggle || document);
+    const svg = $("[data-ai-orb]", toggle || document);
     const hint = $("[data-ai-hint]", root || document);
-    if (!toggle || !root || !canvas) return;
-    const ctx2 = canvas.getContext("2d");
-    if (!ctx2) return;
-    let S = 0, dpr = 1;
-    function resize() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      S = Math.round((canvas.clientWidth || 84) * dpr);
-      canvas.width = canvas.height = S;
-    }
-    resize();
-    new ResizeObserver(resize).observe(canvas);
-    const balls = Array.from({ length: 13 }, (_, i) => {
-      const a = rnd(0, Math.PI * 2), d = rnd(0, 0.55);
+    if (!toggle || !root || !svg) return;
+    const CX = 59, CY = 63;
+    const layers = $$("[data-orb-layer]", svg).map((el, i) => {
+      const [x, y] = (el.dataset.orbCenter || `${CX} ${CY}`).split(" ").map(Number);
       return {
-        x: Math.cos(a) * d,
-        y: Math.sin(a) * d,
-        z: rnd(-0.6, 0.6),
-        vx: rnd(-0.1, 0.1),
-        vy: rnd(-0.1, 0.1),
-        vz: rnd(-0.1, 0.1),
-        r: i < 5 ? rnd(0.24, 0.32) : rnd(0.13, 0.2),
-        col: COLORS[i],
-        digital: DIGITAL.has(COLORS[i]),
-        seed: rnd(0, 100)
+        el,
+        x,
+        y,
+        i,
+        depth: parseFloat(el.dataset.orbDepth || "1"),
+        orbit: parseFloat(el.dataset.orbOrbit || "3"),
+        f: rnd(0.35, 0.6) * (i % 2 ? -1 : 1),
+        ph: rnd(0, Math.PI * 2),
+        // пружина: смещение и скорость
+        dx: 0,
+        dy: 0,
+        vx: 0,
+        vy: 0,
+        s: 1,
+        vs: 0
       };
     });
-    let hover = 0, hoverT = 0, open2 = 0, openT = 0;
+    let hover = 0, hoverT = 0, open2 = 0, openT = 0, glow = 0;
     const mouse = { x: 0, y: 0, k: 0 };
-    let pulse = 0;
     toggle.addEventListener("pointerenter", () => {
       hoverT = 1;
-      kick(0.6);
+      kick(4);
     });
     toggle.addEventListener("pointerleave", () => {
       hoverT = 0;
+    });
+    toggle.addEventListener("pointerdown", () => {
+      kick(9, 0.18);
+      glow = 1;
     });
     window.addEventListener("pointermove", (e) => {
       if (e.pointerType !== "mouse") return;
@@ -613,19 +602,15 @@
       mouse.x = d ? dx / d : 0;
       mouse.y = d ? dy / d : 0;
     }, { passive: true });
-    toggle.addEventListener("pointerdown", () => {
-      pulse = 1;
-      kick(1);
-    });
     new MutationObserver(() => {
       openT = root.classList.contains("is-open") ? 1 : 0;
       if (openT) hideHint();
     }).observe(root, { attributes: true, attributeFilter: ["class"] });
-    function kick(power) {
-      balls.forEach((b) => {
-        b.vx += rnd(-1, 1) * power;
-        b.vy += rnd(-1, 1) * power;
-        b.vz += rnd(-1, 1) * power * 0.6;
+    function kick(power, scale = 0.08) {
+      layers.forEach((l) => {
+        l.vx += rnd(-1, 1) * power * l.depth;
+        l.vy += rnd(-1, 1) * power * l.depth;
+        l.vs += scale * rnd(0.6, 1.2);
       });
     }
     let hintTimer = 0;
@@ -634,9 +619,9 @@
       clearTimeout(hintTimer);
     }
     function remind() {
-      if (!openT && !document.hidden) {
-        pulse = 1;
-        kick(1.4);
+      if (!openT && !document.hidden && !reducedMotion.matches) {
+        kick(12, 0.22);
+        glow = 1;
         if (hint) {
           hint.classList.add("is-visible");
           clearTimeout(hintTimer);
@@ -649,194 +634,50 @@
       hideHint();
       toggle.click();
     });
-    function step(dt, t) {
-      const excite = 1 + hover * 1.2;
-      for (const b of balls) {
-        b.vx += Math.sin(t * 0.7 + b.seed) * 0.35 * dt * excite;
-        b.vy += Math.cos(t * 0.6 + b.seed * 1.3) * 0.35 * dt * excite;
-        b.vz += Math.sin(t * 0.5 + b.seed * 0.7) * 0.25 * dt;
-        const pull = 0.5 + open2 * 4;
-        b.vx -= b.x * pull * dt;
-        b.vy -= b.y * pull * dt;
-        b.vz -= b.z * pull * dt;
-        b.vx += mouse.x * mouse.k * 1.1 * dt;
-        b.vy += mouse.y * mouse.k * 1.1 * dt;
-      }
-      for (let i = 0; i < balls.length; i++) {
-        for (let j = i + 1; j < balls.length; j++) {
-          const a = balls[i], b = balls[j];
-          const dx = b.x - a.x, dy = b.y - a.y, dz = b.z - a.z;
-          const d = Math.hypot(dx, dy, dz) || 1e-3;
-          const min = (a.r + b.r) * (1 - open2 * 0.5);
-          if (d < min) {
-            const f = (min - d) / d * 6 * dt;
-            a.vx -= dx * f;
-            a.vy -= dy * f;
-            a.vz -= dz * f;
-            b.vx += dx * f;
-            b.vy += dy * f;
-            b.vz += dz * f;
-          }
-        }
-      }
-      const damp = Math.pow(0.35, dt);
-      for (const b of balls) {
-        b.vx *= damp;
-        b.vy *= damp;
-        b.vz *= damp;
-        b.x += b.vx * dt;
-        b.y += b.vy * dt;
-        b.z += b.vz * dt;
-        const lim = 1 - b.r * 0.25;
-        const d = Math.hypot(b.x, b.y, b.z);
-        if (d > lim) {
-          const nx = b.x / d, ny = b.y / d, nz = b.z / d;
-          b.x = nx * lim;
-          b.y = ny * lim;
-          b.z = nz * lim;
-          const vn = b.vx * nx + b.vy * ny + b.vz * nz;
-          if (vn > 0) {
-            b.vx -= 1.6 * vn * nx;
-            b.vy -= 1.6 * vn * ny;
-            b.vz -= 1.6 * vn * nz;
-          }
-        }
-      }
+    function apply2(l, ox, oy, sc, alpha) {
+      l.el.setAttribute(
+        "transform",
+        `translate(${(l.x + ox).toFixed(2)} ${(l.y + oy).toFixed(2)}) scale(${sc.toFixed(3)}) translate(${-l.x} ${-l.y})`
+      );
+      l.el.style.opacity = alpha.toFixed(3);
     }
-    function drawBall(x, y, r, col, blur, alpha) {
-      const [base, light, dark] = col;
-      const g = ctx2.createRadialGradient(x - r * 0.3, y - r * 0.35, r * 0.1, x, y, r * (1 + blur));
-      const edge = 1 / (1 + blur);
-      g.addColorStop(0, rgba(light, alpha));
-      g.addColorStop(0.55 * edge, rgba(base, alpha));
-      g.addColorStop(0.88 * edge, rgba(dark, alpha));
-      g.addColorStop(edge, rgba(dark, alpha * (blur > 0.05 ? 0.75 : 1)));
-      g.addColorStop(1, rgba(dark, 0));
-      ctx2.fillStyle = g;
-      ctx2.beginPath();
-      ctx2.arc(x, y, r * (1 + blur), 0, Math.PI * 2);
-      ctx2.fill();
-    }
-    function drawGrid(x, y, r, blur, alpha) {
-      const step2 = r * 0.17, base = r * 0.022;
-      ctx2.save();
-      ctx2.beginPath();
-      ctx2.arc(x, y, r * 0.97, 0, Math.PI * 2);
-      ctx2.clip();
-      for (let gy = -r; gy <= r; gy += step2) {
-        for (let gx = -r; gx <= r; gx += step2) {
-          const d = Math.hypot(gx, gy) / r;
-          if (d > 0.95) continue;
-          const k = Math.sqrt(1 - d * d);
-          const size = base * (0.45 + 0.75 * k) * (1 + blur * 0.8);
-          if (size < 0.25) continue;
-          ctx2.fillStyle = `rgba(255,255,255,${(0.85 - blur * 0.45) * alpha * (0.35 + 0.65 * k)})`;
-          ctx2.beginPath();
-          ctx2.arc(x + gx * (0.75 + 0.25 * k), y + gy * (0.75 + 0.25 * k), size, 0, Math.PI * 2);
-          ctx2.fill();
-        }
-      }
-      ctx2.restore();
-    }
-    function softStroke(path, style, width, alpha) {
-      for (let i = 4; i >= 0; i--) {
-        ctx2.globalAlpha = alpha * (i === 0 ? 0.55 : 0.12);
-        ctx2.lineWidth = width * (1 + i * 1.6);
-        ctx2.strokeStyle = style;
-        path();
-        ctx2.stroke();
-      }
-      ctx2.globalAlpha = 1;
-    }
-    function draw(t) {
-      const c = S / 2;
-      const breath = 1 + Math.sin(t * 1.3) * 0.015 + pulse * 0.06;
-      const R = S * 0.42 * breath;
-      ctx2.setTransform(1, 0, 0, 1, 0, 0);
-      ctx2.clearRect(0, 0, S, S);
-      const glow = ctx2.createRadialGradient(c, c, R * 0.85, c, c, R * 1.22);
-      glow.addColorStop(0, rgba(PEACH[0], 0.26 + hover * 0.12 + pulse * 0.25));
-      glow.addColorStop(0.5, rgba(TEAL[0], 0.14 + pulse * 0.12));
-      glow.addColorStop(1, rgba(TEAL[0], 0));
-      ctx2.fillStyle = glow;
-      ctx2.fillRect(0, 0, S, S);
-      ctx2.beginPath();
-      ctx2.arc(c, c, R, 0, Math.PI * 2);
-      const body = ctx2.createRadialGradient(c - R * 0.3, c - R * 0.35, 0, c, c, R);
-      body.addColorStop(0, "rgba(255,255,255,0.97)");
-      body.addColorStop(0.75, "rgba(250,252,252,0.97)");
-      body.addColorStop(1, "rgba(232,244,245,0.97)");
-      ctx2.fillStyle = body;
-      ctx2.fill();
-      ctx2.save();
-      ctx2.beginPath();
-      ctx2.arc(c, c, R * 0.985, 0, Math.PI * 2);
-      ctx2.clip();
-      const fade = 1 - open2 * 0.65;
-      [...balls].sort((a, b) => a.z - b.z).forEach((b) => {
-        const persp = 1 + b.z * 0.18;
-        const x = c + b.x * R * persp, y = c + b.y * R * persp;
-        const r = b.r * R * persp;
-        const blur = Math.min(0.9, Math.abs(b.z - 0.05) * 0.9);
-        const alpha = (0.95 - Math.max(0, -b.z) * 0.25) * fade;
-        drawBall(x, y, r, b.col, blur, alpha);
-        if (b.digital) drawGrid(x, y, r, blur, alpha);
-      });
-      ctx2.restore();
-      const rim = ctx2.createRadialGradient(c, c, R * 0.72, c, c, R);
-      rim.addColorStop(0, "rgba(255,255,255,0)");
-      rim.addColorStop(0.85, "rgba(255,255,255,0.35)");
-      rim.addColorStop(1, "rgba(255,255,255,0.75)");
-      ctx2.fillStyle = rim;
-      ctx2.beginPath();
-      ctx2.arc(c, c, R, 0, Math.PI * 2);
-      ctx2.fill();
-      const edge = ctx2.createLinearGradient(c - R, c - R, c + R, c + R);
-      edge.addColorStop(0, "rgba(150,226,232,1)");
-      edge.addColorStop(0.5, "rgba(255,190,160,1)");
-      edge.addColorStop(0.8, "rgba(252,210,140,1)");
-      edge.addColorStop(1, "rgba(150,226,232,1)");
-      softStroke(() => {
-        ctx2.beginPath();
-        ctx2.arc(c, c, R - dpr, 0, Math.PI * 2);
-      }, edge, dpr * 1, 0.85);
-      ctx2.save();
-      ctx2.translate(c - R * 0.38, c - R * 0.5);
-      ctx2.rotate(-0.6);
-      const hl = ctx2.createRadialGradient(0, 0, 0, 0, 0, R * 0.4);
-      hl.addColorStop(0, "rgba(255,255,255,0.9)");
-      hl.addColorStop(1, "rgba(255,255,255,0)");
-      ctx2.fillStyle = hl;
-      ctx2.beginPath();
-      ctx2.ellipse(0, 0, R * 0.4, R * 0.18, 0, 0, Math.PI * 2);
-      ctx2.fill();
-      ctx2.restore();
-      ctx2.lineCap = "round";
-      softStroke(() => {
-        ctx2.beginPath();
-        ctx2.arc(c, c, R * 0.86, Math.PI * 0.22, Math.PI * 0.72);
-      }, "#fff", dpr * 1.3, 0.9);
-    }
-    if (reducedMotion.matches) {
-      for (let i = 0; i < 120; i++) step(1 / 60, i / 60);
-      draw(0);
-      return;
-    }
+    if (reducedMotion.matches) return;
     let last = performance.now();
-    function loop(now) {
+    function frame(now) {
       const dt = Math.min(0.05, (now - last) / 1e3);
       last = now;
       if (!document.hidden) {
+        const t = now / 1e3;
         hover += (hoverT - hover) * 0.08;
         open2 += (openT - open2) * 0.1;
-        pulse *= Math.pow(0.15, dt);
-        mouse.k *= Math.pow(0.6, dt);
-        step(dt, now / 1e3);
-        draw(now / 1e3);
+        glow *= Math.pow(0.2, dt);
+        mouse.k *= Math.pow(0.7, dt);
+        const breath = 1 + Math.sin(t * 1.25) * 0.03;
+        layers.forEach((l) => {
+          const amp = l.orbit * (1 + hover * 0.8);
+          let tx = Math.cos(t * l.f + l.ph) * amp + mouse.x * mouse.k * 7 * l.depth;
+          let ty = Math.sin(t * l.f * 0.9 + l.ph) * amp + mouse.y * mouse.k * 7 * l.depth;
+          tx += (l.x - CX) * hover * 0.18;
+          ty += (l.y - CY) * hover * 0.18;
+          tx *= 1 - open2;
+          ty *= 1 - open2;
+          tx += (CX - l.x) * open2 * 0.6;
+          ty += (CY - l.y) * open2 * 0.6;
+          const k = 22, c = 7;
+          l.vx += ((tx - l.dx) * k - l.vx * c) * dt;
+          l.vy += ((ty - l.dy) * k - l.vy * c) * dt;
+          l.dx += l.vx * dt;
+          l.dy += l.vy * dt;
+          const ts = breath * (1 + hover * 0.06) * (1 - open2 * 0.15) + (l.i === 0 ? glow * 0.35 : 0);
+          l.vs += ((ts - l.s) * 30 - l.vs * 6) * dt;
+          l.s += l.vs * dt;
+          const alpha = (1 - open2 * 0.55) * (l.i === 0 ? Math.min(1, 1 + glow * 0.6) : 1);
+          apply2(l, l.dx, l.dy, l.s, alpha);
+        });
       }
-      requestAnimationFrame(loop);
+      requestAnimationFrame(frame);
     }
-    requestAnimationFrame(loop);
+    requestAnimationFrame(frame);
     setTimeout(remind, FIRST_REMIND);
   }
 
@@ -1503,7 +1344,7 @@ void main(){
     initBookingForm();
     initDirectionPrefill();
     initMessenger();
-    initAiSphere();
+    initAiOrb();
     initCursor();
     initParallax();
     initMagnetic();
