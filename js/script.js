@@ -8,6 +8,7 @@
 import { initViewport } from "./utils/viewport.js";
 import { initTypograph } from "./utils/typograph.js";
 
+import { initHeroTitle } from "./components/hero-title.js";
 import { initPageStart } from "./components/page-start.js";
 import { initReveal } from "./components/reveal.js";
 import { initMobileMenu } from "./components/mobile-menu.js";
@@ -37,6 +38,7 @@ import { initOpticalAlign } from "./components/optical-align.js";
 
 function initApp() {
   initViewport();
+  initHeroTitle();
   initTypograph(document.body);
 
   initMobileMenu();
