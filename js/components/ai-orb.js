@@ -1,17 +1,18 @@
 /*
   «Живой градиентный шар» помощника — кнопка в правом нижнем углу.
-  Рисунок — SVG из Figma (5 размытых кругов: бирюзовое сияние, коралловый, два бирюзовых,
-  светлое ядро) прямо в разметке: svg[data-ai-orb] > g[data-orb-layer].
-  Каждый слой — отдельное тело на пружине:
-  — постоянно плавает по своей орбите, весь шар «дышит»;
-  — тянется к курсору (слои на разной «глубине» — получается объём и параллакс);
-  — при наведении слои раскрываются и движутся живее, при нажатии — упругий толчок;
-  — раз в 2–3 минуты «напоминает о себе»: толчок, вспышка сияния и подсказка [data-ai-hint];
-  — при открытом меню слои собираются к центру и бледнеют, в центре — крестик (svg-иконка поверх).
-  Без анимации (prefers-reduced-motion) — статичный рисунок без напоминаний.
+  Рисунок — картинка assets/images/common/ai-blob.webp (бирюзово-песочный объект
+  с прозрачным фоном) внутри span[data-ai-orb]. Скрипт двигает её как упругое тело:
+  — всё время «дышит» и медленно покачивается, завиток внутри будто вращается;
+  — тянется и наклоняется к курсору, по нему бежит мягкий блик (.ai-orb__shine);
+  — при наведении чуть увеличивается, при нажатии упруго сплющивается и отпружинивает;
+  — раз в 2–3 минуты «напоминает о себе»: подпрыгивает, покачивается
+    и показывает подсказку [data-ai-hint];
+  — при открытом меню сжимается и бледнеет, в центре — крестик (svg-иконка поверх).
+  Без анимации (prefers-reduced-motion) — статичная картинка без напоминаний.
+  Анимируется только transform и opacity — это дёшево для браузера.
 */
 
-import { $, $$ } from "../utils/dom.js";
+import { $ } from "../utils/dom.js";
 import { reducedMotion } from "../utils/media.js";
 
 const REMIND_MIN = 120000; // 2 мин
@@ -20,57 +21,46 @@ const FIRST_REMIND = 45000; // первое напоминание — чере�
 
 const rnd = (a, b) => a + Math.random() * (b - a);
 
+// пружина: x — значение, v — скорость; k — жёсткость, c — затухание
+const spring = (x = 0) => ({ x, v: 0 });
+function step(s, target, k, c, dt) {
+  s.v += ((target - s.x) * k - s.v * c) * dt;
+  s.x += s.v * dt;
+}
+
 export function initAiOrb() {
   const toggle = $("[data-messenger-toggle]");
   const root = $("[data-messenger]");
-  const svg = $("[data-ai-orb]", toggle || document);
+  const body = $("[data-ai-orb]", toggle || document);
   const hint = $("[data-ai-hint]", root || document);
-  if (!toggle || !root || !svg) return;
+  if (!toggle || !root || !body) return;
 
-  const CX = 59, CY = 63; // центр рисунка в координатах viewBox
-
-  // параметры слоёв: depth — сила параллакса, orbit — радиус плавания, f — скорость
-  const layers = $$("[data-orb-layer]", svg).map((el, i) => {
-    const [x, y] = (el.dataset.orbCenter || `${CX} ${CY}`).split(" ").map(Number);
-    return {
-      el, x, y, i,
-      depth: parseFloat(el.dataset.orbDepth || "1"),
-      orbit: parseFloat(el.dataset.orbOrbit || "3"),
-      f: rnd(0.35, 0.6) * (i % 2 ? -1 : 1),
-      ph: rnd(0, Math.PI * 2),
-      // пружина: смещение и скорость
-      dx: 0, dy: 0, vx: 0, vy: 0, s: 1, vs: 0,
-    };
-  });
-
-  let hover = 0, hoverT = 0, open = 0, openT = 0, glow = 0;
+  let hoverT = 0, openT = 0, shine = 0;
   const mouse = { x: 0, y: 0, k: 0 };
 
-  toggle.addEventListener("pointerenter", () => { hoverT = 1; kick(4); });
+  // упругие величины: смещение, наклон, масштаб, сплющивание, поворот
+  const px = spring(), py = spring(), rot = spring(), sc = spring(1), sq = spring(), op = spring(1);
+  const hover = spring();
+
+  toggle.addEventListener("pointerenter", () => { hoverT = 1; sc.v += 0.8; });
   toggle.addEventListener("pointerleave", () => { hoverT = 0; });
-  toggle.addEventListener("pointerdown", () => { kick(9, 0.18); glow = 1; });
+  toggle.addEventListener("pointerdown", () => { sq.v -= 2.2; sc.v -= 1; });
+  toggle.addEventListener("pointerup", () => { sq.v += 2.4; rot.v += rnd(-60, 60); });
+
   window.addEventListener("pointermove", (e) => {
     if (e.pointerType !== "mouse") return;
     const r = toggle.getBoundingClientRect();
     const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
     const d = Math.hypot(dx, dy);
-    mouse.k = d < 420 ? 1 - d / 420 : 0;
+    mouse.k = d < 460 ? 1 - d / 460 : 0;
     mouse.x = d ? dx / d : 0;
     mouse.y = d ? dy / d : 0;
   }, { passive: true });
+
   new MutationObserver(() => {
     openT = root.classList.contains("is-open") ? 1 : 0;
-    if (openT) hideHint();
+    if (openT) { hideHint(); sq.v += 2; }
   }).observe(root, { attributes: true, attributeFilter: ["class"] });
-
-  // толчок: случайная скорость каждому слою и «вздох» масштаба
-  function kick(power, scale = 0.08) {
-    layers.forEach((l) => {
-      l.vx += rnd(-1, 1) * power * l.depth;
-      l.vy += rnd(-1, 1) * power * l.depth;
-      l.vs += scale * rnd(0.6, 1.2);
-    });
-  }
 
   // напоминание
   let hintTimer = 0;
@@ -80,8 +70,10 @@ export function initAiOrb() {
   }
   function remind() {
     if (!openT && !document.hidden && !reducedMotion.matches) {
-      kick(12, 0.22);
-      glow = 1;
+      py.v -= 140;          // подпрыгнуть
+      sq.v += 3.5;          // вытянуться в прыжке
+      rot.v += rnd(-140, 140);
+      shine = 1;
       if (hint) {
         hint.classList.add("is-visible");
         clearTimeout(hintTimer);
@@ -92,12 +84,6 @@ export function initAiOrb() {
   }
   hint?.addEventListener("click", () => { hideHint(); toggle.click(); });
 
-  function apply(l, ox, oy, sc, alpha) {
-    l.el.setAttribute("transform",
-      `translate(${(l.x + ox).toFixed(2)} ${(l.y + oy).toFixed(2)}) scale(${sc.toFixed(3)}) translate(${-l.x} ${-l.y})`);
-    l.el.style.opacity = alpha.toFixed(3);
-  }
-
   if (reducedMotion.matches) return;
 
   let last = performance.now();
@@ -106,35 +92,36 @@ export function initAiOrb() {
     last = now;
     if (!document.hidden) {
       const t = now / 1000;
-      hover += (hoverT - hover) * 0.08;
-      open += (openT - open) * 0.1;
-      glow *= Math.pow(0.2, dt);
-      mouse.k *= Math.pow(0.7, dt);
-      const breath = 1 + Math.sin(t * 1.25) * 0.03;
+      step(hover, hoverT, 40, 12, dt);
+      mouse.k *= Math.pow(0.75, dt);
+      shine *= Math.pow(0.25, dt);
+      const h = hover.x, m = mouse.k, open = openT;
 
-      layers.forEach((l) => {
-        // цель: орбита + курсор (+ раскрытие при наведении), при открытом меню — центр
-        const amp = l.orbit * (1 + hover * 0.8);
-        let tx = Math.cos(t * l.f + l.ph) * amp + mouse.x * mouse.k * 7 * l.depth;
-        let ty = Math.sin(t * l.f * 0.9 + l.ph) * amp + mouse.y * mouse.k * 7 * l.depth;
-        tx += (l.x - CX) * hover * 0.18;
-        ty += (l.y - CY) * hover * 0.18;
-        tx *= 1 - open;
-        ty *= 1 - open;
-        tx += (CX - l.x) * open * 0.6;
-        ty += (CY - l.y) * open * 0.6;
-        // пружина с затуханием
-        const k = 22, c = 7;
-        l.vx += ((tx - l.dx) * k - l.vx * c) * dt;
-        l.vy += ((ty - l.dy) * k - l.vy * c) * dt;
-        l.dx += l.vx * dt;
-        l.dy += l.vy * dt;
-        const ts = breath * (1 + hover * 0.06) * (1 - open * 0.15) + (l.i === 0 ? glow * 0.35 : 0);
-        l.vs += ((ts - l.s) * 30 - l.vs * 6) * dt;
-        l.s += l.vs * dt;
-        const alpha = (1 - open * 0.55) * (l.i === 0 ? Math.min(1, 1 + glow * 0.6) : 1);
-        apply(l, l.dx, l.dy, l.s, alpha);
-      });
+      // покой: дыхание и медленное покачивание
+      const breath = Math.sin(t * 1.3) * 0.035;
+      const sway = Math.sin(t * 0.45) * 9 + Math.sin(t * 0.83 + 1.3) * 4;
+
+      // курсор: тянется к нему и наклоняется
+      const tx = mouse.x * m * 7 * (1 - open);
+      const ty = mouse.y * m * 7 * (1 - open) + Math.sin(t * 0.9) * 1.5;
+      const tr = sway * (1 + h * 0.6) + mouse.x * m * 14;
+      const ts = (1 + breath + h * 0.07) * (1 - open * 0.3);
+
+      step(px, tx, 60, 9, dt);
+      step(py, ty, 60, 7, dt);
+      step(rot, tr, 30, 6, dt);
+      step(sc, ts, 160, 11, dt);
+      step(sq, Math.sin(t * 1.3 + 1.2) * 0.02, 140, 6, dt);
+      step(op, 1 - open * 0.55, 40, 12, dt);
+
+      const sx = sc.x * (1 + sq.x), sy = sc.x * (1 - sq.x);
+      body.style.transform =
+        `translate(${px.x.toFixed(2)}px, ${py.x.toFixed(2)}px) rotate(${rot.x.toFixed(2)}deg) scale(${sx.toFixed(4)}, ${sy.toFixed(4)})`;
+      body.style.opacity = op.x.toFixed(3);
+      // блик смещается к курсору, ярче при наведении и при напоминании
+      body.style.setProperty("--sx", `${(42 + mouse.x * m * 18).toFixed(1)}%`);
+      body.style.setProperty("--sy", `${(38 + mouse.y * m * 18).toFixed(1)}%`);
+      body.style.setProperty("--sh", Math.min(1, h * 0.55 + m * 0.25 + shine * 0.7).toFixed(3));
     }
     requestAnimationFrame(frame);
   }

@@ -1066,31 +1066,13 @@
     </div>
     <!-- Подсказка-напоминание (раз в 2–3 минуты, js/components/ai-orb.js) -->
     <button class="ai-hint" type="button" data-ai-hint tabindex="-1">Спросите меня — помогу записаться к врачу</button>
-    <!-- «Живой градиентный шар» помощника (рисунок из Figma, оживляет js/components/ai-orb.js):
-         каждый g[data-orb-layer] — слой на пружине; data-orb-center — центр слоя,
-         data-orb-depth — сила параллакса к курсору, data-orb-orbit — радиус плавания -->
+    <!-- «Живой градиентный шар» помощника: картинка assets/images/common/ai-blob.webp
+         (бирюзово-песочный объект с прозрачным фоном), оживляет js/components/ai-orb.js -->
     <button class="messenger__toggle ai-orb" type="button" aria-label="Помощник клиники и мессенджеры" aria-controls="messenger-list" aria-expanded="false" data-messenger-toggle>
-      <svg class="ai-orb__svg" viewBox="0 0 118 122" aria-hidden="true" data-ai-orb>
-        <defs>
-          <filter id="ai-orb-blur" x="-80%" y="-80%" width="260%" height="260%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="12.2"/></filter>
-          <filter id="ai-orb-blur-core" x="-80%" y="-80%" width="260%" height="260%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="9.55"/></filter>
-        </defs>
-        <g data-orb-layer data-orb-center="58.97 59.56" data-orb-depth="0.5" data-orb-orbit="2">
-          <ellipse cx="58.969" cy="59.5621" rx="33.5457" ry="36.1359" transform="rotate(38.393 58.969 59.5621)" fill="#7BECF4" fill-opacity="0.5" filter="url(#ai-orb-blur)"/>
-        </g>
-        <g data-orb-layer data-orb-center="55.73 68.91" data-orb-depth="1.3" data-orb-orbit="4">
-          <circle cx="55.7344" cy="68.9062" r="28.5" fill="#FF5A1F" filter="url(#ai-orb-blur)"/>
-        </g>
-        <g data-orb-layer data-orb-center="46.91 61.08" data-orb-depth="1" data-orb-orbit="3">
-          <circle cx="46.9083" cy="61.0794" r="22.5" fill="#2ECFDB" filter="url(#ai-orb-blur)"/>
-        </g>
-        <g data-orb-layer data-orb-center="46.91 61.08" data-orb-depth="0.8" data-orb-orbit="2.5">
-          <circle cx="46.9083" cy="61.0794" r="22.5" fill="#2ECFDB" filter="url(#ai-orb-blur)"/>
-        </g>
-        <g data-orb-layer data-orb-center="58.73 71.91" data-orb-depth="1.6" data-orb-orbit="3.5">
-          <circle cx="58.7344" cy="71.9062" r="19.5" fill="#F6F4DB" filter="url(#ai-orb-blur-core)"/>
-        </g>
-      </svg>
+      <span class="ai-orb__body" aria-hidden="true" data-ai-orb>
+        <img class="ai-orb__img" src="assets/images/common/ai-blob.webp" alt="" width="360" height="360" decoding="async" draggable="false">
+        <span class="ai-orb__shine"></span>
+      </span>
       <svg class="icon messenger__icon-close"><use href="#close"></use></svg>
     </button>
   </div>

@@ -67,14 +67,31 @@
   vertical-align: 1px;
 }
 
-.ai-orb__svg {
+/* Тело шара: картинка с запасом вокруг кнопки (плотная часть ≈ размер кнопки).
+   transform и переменные --sx/--sy/--sh задаёт ai-orb.js */
+.ai-orb__body {
+  position: absolute;
+  inset: -30%;
   display: block;
-  /* рисунок с запасом под размытие: само ядро ~ размера кнопки */
-  width: 140%;
-  height: 140%;
-  margin: -20%;
-  overflow: visible;
   pointer-events: none;
+  will-change: transform;
+}
+
+.ai-orb__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+}
+
+/* Мягкий блик, бегущий за курсором; обрезан по форме объекта */
+.ai-orb__shine {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--sx, 42%) var(--sy, 38%), rgba(255, 255, 255, .75), rgba(255, 255, 255, 0) 32%);
+  -webkit-mask: url("../../assets/images/common/ai-blob.webp") center / 100% 100% no-repeat;
+  mask: url("../../assets/images/common/ai-blob.webp") center / 100% 100% no-repeat;
+  opacity: var(--sh, 0);
 }
 
 .ai-orb:focus-visible {

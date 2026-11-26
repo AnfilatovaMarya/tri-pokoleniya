@@ -314,13 +314,13 @@
     const target = Number(el.dataset.count);
     const suffix = el.dataset.countSuffix || "";
     const start = performance.now();
-    const step = (now) => {
+    const step2 = (now) => {
       const k = Math.min(1, (now - start) / DURATION);
       const eased = 1 - (1 - k) ** 4;
       el.textContent = `${Math.round(target * eased)}${suffix}`;
-      if (k < 1) requestAnimationFrame(step);
+      if (k < 1) requestAnimationFrame(step2);
     };
-    requestAnimationFrame(step);
+    requestAnimationFrame(step2);
   }
   function initCounters() {
     const items = $$("[data-count]");
@@ -553,66 +553,52 @@
   var REMIND_MAX = 18e4;
   var FIRST_REMIND = 45e3;
   var rnd = (a, b) => a + Math.random() * (b - a);
+  var spring = (x = 0) => ({ x, v: 0 });
+  function step(s, target, k, c, dt) {
+    s.v += ((target - s.x) * k - s.v * c) * dt;
+    s.x += s.v * dt;
+  }
   function initAiOrb() {
     const toggle = $("[data-messenger-toggle]");
     const root = $("[data-messenger]");
-    const svg = $("[data-ai-orb]", toggle || document);
+    const body = $("[data-ai-orb]", toggle || document);
     const hint = $("[data-ai-hint]", root || document);
-    if (!toggle || !root || !svg) return;
-    const CX = 59, CY = 63;
-    const layers = $$("[data-orb-layer]", svg).map((el, i) => {
-      const [x, y] = (el.dataset.orbCenter || `${CX} ${CY}`).split(" ").map(Number);
-      return {
-        el,
-        x,
-        y,
-        i,
-        depth: parseFloat(el.dataset.orbDepth || "1"),
-        orbit: parseFloat(el.dataset.orbOrbit || "3"),
-        f: rnd(0.35, 0.6) * (i % 2 ? -1 : 1),
-        ph: rnd(0, Math.PI * 2),
-        // пружина: смещение и скорость
-        dx: 0,
-        dy: 0,
-        vx: 0,
-        vy: 0,
-        s: 1,
-        vs: 0
-      };
-    });
-    let hover = 0, hoverT = 0, open2 = 0, openT = 0, glow = 0;
+    if (!toggle || !root || !body) return;
+    let hoverT = 0, openT = 0, shine = 0;
     const mouse = { x: 0, y: 0, k: 0 };
+    const px = spring(), py = spring(), rot = spring(), sc = spring(1), sq = spring(), op = spring(1);
+    const hover = spring();
     toggle.addEventListener("pointerenter", () => {
       hoverT = 1;
-      kick(4);
+      sc.v += 0.8;
     });
     toggle.addEventListener("pointerleave", () => {
       hoverT = 0;
     });
     toggle.addEventListener("pointerdown", () => {
-      kick(9, 0.18);
-      glow = 1;
+      sq.v -= 2.2;
+      sc.v -= 1;
+    });
+    toggle.addEventListener("pointerup", () => {
+      sq.v += 2.4;
+      rot.v += rnd(-60, 60);
     });
     window.addEventListener("pointermove", (e) => {
       if (e.pointerType !== "mouse") return;
       const r = toggle.getBoundingClientRect();
       const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
       const d = Math.hypot(dx, dy);
-      mouse.k = d < 420 ? 1 - d / 420 : 0;
+      mouse.k = d < 460 ? 1 - d / 460 : 0;
       mouse.x = d ? dx / d : 0;
       mouse.y = d ? dy / d : 0;
     }, { passive: true });
     new MutationObserver(() => {
       openT = root.classList.contains("is-open") ? 1 : 0;
-      if (openT) hideHint();
+      if (openT) {
+        hideHint();
+        sq.v += 2;
+      }
     }).observe(root, { attributes: true, attributeFilter: ["class"] });
-    function kick(power, scale = 0.08) {
-      layers.forEach((l) => {
-        l.vx += rnd(-1, 1) * power * l.depth;
-        l.vy += rnd(-1, 1) * power * l.depth;
-        l.vs += scale * rnd(0.6, 1.2);
-      });
-    }
     let hintTimer = 0;
     function hideHint() {
       hint == null ? void 0 : hint.classList.remove("is-visible");
@@ -620,8 +606,10 @@
     }
     function remind() {
       if (!openT && !document.hidden && !reducedMotion.matches) {
-        kick(12, 0.22);
-        glow = 1;
+        py.v -= 140;
+        sq.v += 3.5;
+        rot.v += rnd(-140, 140);
+        shine = 1;
         if (hint) {
           hint.classList.add("is-visible");
           clearTimeout(hintTimer);
@@ -634,13 +622,6 @@
       hideHint();
       toggle.click();
     });
-    function apply2(l, ox, oy, sc, alpha) {
-      l.el.setAttribute(
-        "transform",
-        `translate(${(l.x + ox).toFixed(2)} ${(l.y + oy).toFixed(2)}) scale(${sc.toFixed(3)}) translate(${-l.x} ${-l.y})`
-      );
-      l.el.style.opacity = alpha.toFixed(3);
-    }
     if (reducedMotion.matches) return;
     let last = performance.now();
     function frame(now) {
@@ -648,32 +629,28 @@
       last = now;
       if (!document.hidden) {
         const t = now / 1e3;
-        hover += (hoverT - hover) * 0.08;
-        open2 += (openT - open2) * 0.1;
-        glow *= Math.pow(0.2, dt);
-        mouse.k *= Math.pow(0.7, dt);
-        const breath = 1 + Math.sin(t * 1.25) * 0.03;
-        layers.forEach((l) => {
-          const amp = l.orbit * (1 + hover * 0.8);
-          let tx = Math.cos(t * l.f + l.ph) * amp + mouse.x * mouse.k * 7 * l.depth;
-          let ty = Math.sin(t * l.f * 0.9 + l.ph) * amp + mouse.y * mouse.k * 7 * l.depth;
-          tx += (l.x - CX) * hover * 0.18;
-          ty += (l.y - CY) * hover * 0.18;
-          tx *= 1 - open2;
-          ty *= 1 - open2;
-          tx += (CX - l.x) * open2 * 0.6;
-          ty += (CY - l.y) * open2 * 0.6;
-          const k = 22, c = 7;
-          l.vx += ((tx - l.dx) * k - l.vx * c) * dt;
-          l.vy += ((ty - l.dy) * k - l.vy * c) * dt;
-          l.dx += l.vx * dt;
-          l.dy += l.vy * dt;
-          const ts = breath * (1 + hover * 0.06) * (1 - open2 * 0.15) + (l.i === 0 ? glow * 0.35 : 0);
-          l.vs += ((ts - l.s) * 30 - l.vs * 6) * dt;
-          l.s += l.vs * dt;
-          const alpha = (1 - open2 * 0.55) * (l.i === 0 ? Math.min(1, 1 + glow * 0.6) : 1);
-          apply2(l, l.dx, l.dy, l.s, alpha);
-        });
+        step(hover, hoverT, 40, 12, dt);
+        mouse.k *= Math.pow(0.75, dt);
+        shine *= Math.pow(0.25, dt);
+        const h = hover.x, m = mouse.k, open2 = openT;
+        const breath = Math.sin(t * 1.3) * 0.035;
+        const sway = Math.sin(t * 0.45) * 9 + Math.sin(t * 0.83 + 1.3) * 4;
+        const tx = mouse.x * m * 7 * (1 - open2);
+        const ty = mouse.y * m * 7 * (1 - open2) + Math.sin(t * 0.9) * 1.5;
+        const tr = sway * (1 + h * 0.6) + mouse.x * m * 14;
+        const ts = (1 + breath + h * 0.07) * (1 - open2 * 0.3);
+        step(px, tx, 60, 9, dt);
+        step(py, ty, 60, 7, dt);
+        step(rot, tr, 30, 6, dt);
+        step(sc, ts, 160, 11, dt);
+        step(sq, Math.sin(t * 1.3 + 1.2) * 0.02, 140, 6, dt);
+        step(op, 1 - open2 * 0.55, 40, 12, dt);
+        const sx = sc.x * (1 + sq.x), sy = sc.x * (1 - sq.x);
+        body.style.transform = `translate(${px.x.toFixed(2)}px, ${py.x.toFixed(2)}px) rotate(${rot.x.toFixed(2)}deg) scale(${sx.toFixed(4)}, ${sy.toFixed(4)})`;
+        body.style.opacity = op.x.toFixed(3);
+        body.style.setProperty("--sx", `${(42 + mouse.x * m * 18).toFixed(1)}%`);
+        body.style.setProperty("--sy", `${(38 + mouse.y * m * 18).toFixed(1)}%`);
+        body.style.setProperty("--sh", Math.min(1, h * 0.55 + m * 0.25 + shine * 0.7).toFixed(3));
       }
       requestAnimationFrame(frame);
     }
