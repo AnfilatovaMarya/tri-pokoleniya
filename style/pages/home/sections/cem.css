@@ -10,9 +10,16 @@
   line-height: 8.8rem;
 }
 
-/* верх первой строки текста — на одной высоте с верхом букв заголовка */
-.cem__aside {
-  margin-top: 6.8rem;
+@media (min-width: 1100px) {
+  /* длинный заголовок — на всю ширину, текст и кнопка под ним справа */
+  .cem__title {
+    grid-column: 1 / -1;
+  }
+
+  .cem__aside {
+    grid-row: 3;
+    margin-top: 3.2rem;
+  }
 }
 
 .cem__lead {
