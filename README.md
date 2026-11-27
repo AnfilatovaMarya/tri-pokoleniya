@@ -30,7 +30,7 @@ tri-pokoleniya/
 │   ├── videos/                hero.mp4, gen-x / gen-y / gen-z.mp4
 │   └── images/
 │       ├── common/            logo.svg, favicon.png — общие для всех страниц
-│       ├── home/              фото главной в WebP (несколько размеров для srcset), map.svg
+│       ├── home/              фото главной в WebP (несколько размеров для srcset)
 │       └── icons/ui.svg       SVG-спрайт всех иконок
 ├── style/
 │   ├── style.css              точка входа главной: common.css + pages/home/home.css
@@ -59,7 +59,6 @@ tri-pokoleniya/
 
 **Просто посмотреть** — откройте `index.html` двойным кликом. Браузер не запускает ES-модули
 с диска, поэтому в этом случае страница сама подключает `js/script.preview.js` — ту же логику одним файлом.
-Карта при этом показывается картинкой.
 
 **Для разработки** — через локальный сервер (работают ES-модули из `js/`):
 

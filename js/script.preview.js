@@ -82,15 +82,6 @@
   var $ = (selector, root = document) => root.querySelector(selector);
   var $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
-  // js/components/hero-title.js
-  function initHeroTitle() {
-    if (new URLSearchParams(window.location.search).get("v") !== "2") return;
-    const title = $(".hero__title");
-    const alt = $("[data-hero-title-alt]");
-    if (!title || !alt) return;
-    title.innerHTML = alt.innerHTML;
-  }
-
   // js/components/page-start.js
   function initPageStart({ onReady } = {}) {
     const video = $("[data-hero-video]");
@@ -1127,26 +1118,6 @@ void main(){
     });
   }
 
-  // js/components/inline-svg.js
-  function initInlineSvg() {
-    $$("[data-inline-svg]").forEach(async (frame) => {
-      var _a;
-      try {
-        const response = await fetch(frame.dataset.inlineSvg);
-        if (!response.ok) return;
-        const text = await response.text();
-        const doc = new DOMParser().parseFromString(text, "image/svg+xml");
-        const svg = doc.documentElement;
-        if (svg.nodeName.toLowerCase() !== "svg") return;
-        const alt = (_a = frame.querySelector("img")) == null ? void 0 : _a.alt;
-        svg.setAttribute("role", "img");
-        if (alt) svg.setAttribute("aria-label", alt);
-        frame.replaceChildren(document.importNode(svg, true));
-      } catch {
-      }
-    });
-  }
-
   // js/components/interior-tour.js
   var VERT = "attribute vec2 p;varying vec2 s;void main(){s=p;gl_Position=vec4(p,0.,1.);}";
   var FRAG = `precision highp float;varying vec2 s;uniform sampler2D img;
@@ -1622,7 +1593,6 @@ void main(){
   // js/script.js
   function initApp() {
     initViewport();
-    initHeroTitle();
     initTypograph(document.body);
     initMobileMenu();
     initSideNav();
@@ -1644,7 +1614,6 @@ void main(){
     initMagnetic();
     initSmoothScroll();
     initContrast();
-    initInlineSvg();
     initInteriorTour();
     initGallery();
     initOpticalAlign();

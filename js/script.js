@@ -8,7 +8,6 @@
 import { initViewport } from "./utils/viewport.js";
 import { initTypograph } from "./utils/typograph.js";
 
-import { initHeroTitle } from "./components/hero-title.js";
 import { initPageStart } from "./components/page-start.js";
 import { initReveal } from "./components/reveal.js";
 import { initMobileMenu } from "./components/mobile-menu.js";
@@ -31,14 +30,12 @@ import { initParallax } from "./components/parallax.js";
 import { initMagnetic } from "./components/magnetic.js";
 import { initSmoothScroll } from "./components/smooth-scroll.js";
 import { initContrast } from "./components/contrast.js";
-import { initInlineSvg } from "./components/inline-svg.js";
 import { initInteriorTour } from "./components/interior-tour.js";
 import { initGallery } from "./components/gallery.js";
 import { initOpticalAlign } from "./components/optical-align.js";
 
 function initApp() {
   initViewport();
-  initHeroTitle();
   initTypograph(document.body);
 
   initMobileMenu();
@@ -61,7 +58,6 @@ function initApp() {
   initMagnetic();
   initSmoothScroll();
   initContrast();
-  initInlineSvg();
   initInteriorTour();
   initGallery();
   initOpticalAlign();

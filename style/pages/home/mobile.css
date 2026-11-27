@@ -559,12 +559,48 @@
     font-size: 2.2rem;
   }
 
-  /* ---------- map.css — Карта (SVG из assets/images/home/map.svg, встраивается js/components/inline-svg.js) ---------- */
+  /* ---------- cem.css — Центр экспертной медицины ---------- */
 
-  .map {
-    height: 34rem;
-    margin-top: 5.6rem;
-    padding-top: 0;
+  .cem {
+    padding: 4.8rem 0 2rem;
+  }
+
+  .cem__title {
+    margin-top: 0;
+    line-height: 1.02;
+  }
+
+  .cem__link {
+    width: 100%;
+    margin-top: 2.4rem;
+  }
+
+  .cem__body {
+    display: block;
+    margin-top: 3.2rem;
+  }
+
+  .cem__photo {
+    height: 26rem;
+  }
+
+  .cem__info {
+    padding: 3.2rem 0 0;
+  }
+
+  .cem__list {
+    grid-template-columns: 1fr;
+    margin-top: 1.6rem;
+  }
+
+  .cem__item {
+    padding: 1.6rem 0;
+    font-size: 1.8rem;
+  }
+
+  .cem__note {
+    margin-top: 2.4rem;
+    font-size: 2rem;
   }
 
   /* ---------- contacts.css — Адрес и контакты ---------- */

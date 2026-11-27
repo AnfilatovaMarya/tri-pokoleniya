@@ -262,6 +262,7 @@
         <a class="side-nav__link" href="#diagnostics">Диагностика</a>
         <a class="side-nav__link" href="#assistant">Помощник</a>
         <a class="side-nav__link" href="#symptoms">Симптомы</a>
+        <a class="side-nav__link" href="#cem">ЦЭМ</a>
         <a class="side-nav__link" href="#contacts">Контакты</a>
       </div>
     </aside>
@@ -273,14 +274,9 @@
       <section class="section hero" id="hero" data-block="hero">
         <div class="container">
           <h1 class="hero__title title" data-split data-optical>
-            <span class="split-line"><span>Семейная клиника</span></span>
-            <span class="split-line"><span>нового стандарта</span></span>
-          </h1>
-          <!-- Второй вариант заголовка для показа заказчику: открывается по ссылке ?v=2 (js/components/hero-title.js) -->
-          <template data-hero-title-alt>
             <span class="split-line"><span>«Три поколения»&nbsp;— семейная</span></span>
             <span class="split-line"><span>клиника нового стандарта</span></span>
-          </template>
+          </h1>
 
           <button class="hero__badge cem-badge" type="button" data-cem-badge data-modal-open="modal-cem" data-reveal="fade" aria-haspopup="dialog">
             <span class="cem-badge__text">Резидент<br>центра<br>экспертной<br>медицины</span>
@@ -989,16 +985,54 @@
         </div>
       </section>
 
-      <!-- ===================== Карта ===================== -->
-      <div class="section map" id="map" data-block="map" data-hide-side-nav>
-        <div class="map__frame" data-inline-svg="assets/images/home/map.svg">
-          <img src="assets/images/home/map.svg" alt="Карта: ЦЭМ, Светлановский проспект, 34, Санкт-Петербург" loading="lazy">
+      <!-- ===================== Центр экспертной медицины (ЦЭМ) =====================
+           Битрикс: включаемая область (текст, фото, ссылка на сайт ЦЭМ) -->
+      <section class="section cem" id="cem" data-block="cem">
+        <div class="container">
+          <div class="content">
+            <div class="section-head">
+              <div class="section-head__line section-line" data-reveal="line"></div>
+              <h2 class="section-head__title cem__title title" data-split data-optical>
+                <span class="split-line"><span>Больше, чем</span></span>
+                <span class="split-line"><span>приём врача</span></span>
+              </h2>
+              <div class="section-head__aside cem__aside" data-reveal>
+                <p class="cem__lead text-lead">Клиника «Три поколения» находится в&nbsp;Центре экспертной медицины (ЦЭМ)&nbsp;— самом большом медицинском кластере Санкт-Петербурга. Если нужного специалиста нет у&nbsp;нас, вас быстро направят к&nbsp;коллегам в&nbsp;том же здании.</p>
+                <a class="cem__link btn btn--auto" href="https://cem-cl164407.tw1.ru/" target="_blank" rel="noopener">
+                  Перейти на сайт ЦЭМ
+                  <svg class="icon icon--arrow"><use href="#arrow-right"></use></svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="cem__body">
+              <!-- Место для фото ЦЭМ (рекомендуемый размер 1500×1120). Когда будет фото — положить его в папку
+                   assets/images/home и заменить div.cem__photo-placeholder на img.cem__photo-img -->
+              <div class="cem__photo" data-reveal="fade">
+                <div class="cem__photo-placeholder">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg>
+                  <span>Место для фото ЦЭМ</span>
+                </div>
+              </div>
+
+              <div class="cem__info">
+                <div class="cem__label label label--dark" data-reveal>Пока близкие на приёме</div>
+                <ul class="cem__list">
+                  <li class="cem__item" data-reveal><span class="cem__num">01</span>Аптека и оптика</li>
+                  <li class="cem__item" data-reveal><span class="cem__num">02</span>Уютное кафе</li>
+                  <li class="cem__item" data-reveal><span class="cem__num">03</span>Охраняемая парковка у&nbsp;клиники</li>
+                  <li class="cem__item" data-reveal><span class="cem__num">04</span>Косметолог, остеопат и&nbsp;другие специалисты</li>
+                </ul>
+                <p class="cem__note" data-reveal>Всё для вашего удобства&nbsp;— в&nbsp;одном месте. Без суеты и&nbsp;лишних поездок.</p>
+              </div>
+            </div>
+          </div>
         </div>
-      </div>
+      </section>
 
       <!-- ===================== Контакты =====================
            Битрикс: включаемые области (адрес, режим, телефон) -->
-      <section class="section contacts" id="contacts" data-block="contacts">
+      <section class="section contacts" id="contacts" data-block="contacts" data-hide-side-nav>
         <div class="container">
           <div class="contacts__grid">
             <div class="contacts__group">
