@@ -1,4 +1,4 @@
-/* «Больше, чем приём врача» — клиника в Центре экспертной медицины (ЦЭМ). Вместо бывшей карты. */
+/* «Три поколения» в составе ЦЭМ — схема здания по этажам, список услуг, слайдер «Что такое ЦЭМ». */
 
 .cem {
   padding: 4.9rem 0 8rem;
@@ -11,14 +11,16 @@
 }
 
 @media (min-width: 1100px) {
-  /* длинный заголовок — на всю ширину, текст и кнопка под ним справа */
+  /* короткий заголовок — две колонки: заголовок слева, текст и кнопка по линии справа */
   .cem__title {
-    grid-column: 1 / -1;
+    grid-column: 1;
+    grid-row: 2;
   }
 
   .cem__aside {
-    grid-row: 3;
-    margin-top: 3.2rem;
+    grid-column: 2;
+    grid-row: 2;
+    margin-top: 6.8rem;
   }
 }
 
@@ -30,84 +32,355 @@
   margin-top: 3.2rem;
 }
 
-/* фото слева на 5 колонок, справа — что ещё есть в ЦЭМ */
+/* ---------- схема + список: схема на 5 колонок от линии заголовка, список — по линии текста ---------- */
+
 .cem__body {
   display: grid;
   grid-template-columns: calc(var(--col) * 5) 1fr;
-  margin-top: 5.6rem;
+  align-items: start;
+  margin-top: 4rem;
 }
 
-.cem__photo {
+.cem__stage {
   position: relative;
-  height: 56rem;
-  overflow: hidden;
-  background: var(--color-bg-soft);
+  height: 58rem;
 }
 
-.cem__photo-img {
+/* SVG вписывается в область без вылетов: левый край — линия заголовка, справа воздух до списка */
+.cem__svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(100% - 6rem);
+  height: 100%;
+  overflow: visible;
+}
+
+.cem__side {
+  padding-top: 4rem;
+}
+
+.cem__hint {
+  margin-top: 2rem;
+  color: #7c8589;
+  font-size: 1.3rem;
+}
+
+/* ---------- список услуг (в стиле «Направлений»: без подложки и тени) ---------- */
+
+.cem-acc {
+  border-top: 1px solid var(--color-line);
+}
+
+.cem-acc__row {
+  border-bottom: 1px solid var(--color-line);
+}
+
+.cem-acc__head {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 6.4rem;
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: .05em;
+  text-align: left;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.cem-acc__icon {
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+  margin: 0 1.6rem 0 -.2rem;
+  transition: color .4s, transform .7s var(--ease);
+}
+
+.cem-acc__title {
+  transition: color .4s, transform .7s var(--ease);
+}
+
+.cem-acc__chevron {
+  width: .9rem;
+  height: .9rem;
+  margin: 0 .4rem 0 auto;
+  border-right: 1.4px solid currentColor;
+  border-bottom: 1.4px solid currentColor;
+  transform: translate(-2px, -2px) rotate(45deg);
+  transition: transform .5s var(--ease);
+}
+
+.cem-acc__head:hover .cem-acc__icon {
+  transform: scale(1.12) rotate(-6deg);
+}
+
+.cem-acc__head:hover .cem-acc__title {
+  transform: translateX(.8rem);
+}
+
+.cem-acc__row.is-open .cem-acc__icon,
+.cem-acc__row.is-open .cem-acc__title {
+  color: var(--color-teal);
+}
+
+.cem-acc__row.is-open .cem-acc__chevron {
+  transform: translate(-2px, 2px) rotate(-135deg);
+}
+
+/* плавное раскрытие по высоте */
+.cem-acc__body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows .6s var(--ease);
+}
+
+.cem-acc__row.is-open .cem-acc__body {
+  grid-template-rows: 1fr;
+}
+
+.cem-acc__list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  min-height: 0;
+  overflow: hidden;
+  padding-left: 4.4rem;
+}
+
+.cem-acc__row.is-open .cem-acc__list {
+  padding-bottom: 2.2rem;
+}
+
+.cem-acc__item {
+  font-size: 1.5rem;
+  cursor: default;
+  transition: color .3s;
+}
+
+.cem-acc__item span {
+  color: #7c8589;
+  white-space: nowrap;
+}
+
+.cem-acc__item:hover,
+.cem-acc__item.is-hover {
+  color: var(--color-teal);
+}
+
+/* ---------- схема: подсветка и параллакс (слои двигает JS через transform) ---------- */
+
+.cem-floor {
+  transition: opacity .5s;
+}
+
+/* мышь ловят только помещения — прозрачные контуры верхних этажей не мешают */
+.cem__svg * {
+  pointer-events: none;
+}
+
+.cem__svg .cem-room {
+  pointer-events: all;
+}
+
+.cem-floor__slab {
+  fill: transparent;
+  stroke: #c3cacd;
+  stroke-width: .8;
+  transition: fill .5s, stroke .5s, stroke-width .5s;
+}
+
+.cem-floor.is-active .cem-floor__slab {
+  fill: rgba(47, 183, 193, .05);
+  stroke: var(--color-teal);
+  stroke-width: 1.2;
+}
+
+.cem-floor__num {
+  fill: #9aa3a6;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  transition: fill .5s;
+}
+
+.cem-floor.is-active .cem-floor__num {
+  fill: var(--color-teal);
+}
+
+.cem-floor--ours .cem-floor__num {
+  fill: #607ed8;
+}
+
+.cem-room {
+  fill: rgba(47, 183, 193, 0);
+  stroke: none;
+  transition: fill .4s;
+}
+
+.cem-floor.is-active .cem-room.is-on {
+  fill: rgba(47, 183, 193, .1);
+}
+
+.cem-floor.is-active .cem-room.is-hover {
+  fill: rgba(47, 183, 193, .3);
+}
+
+.cem-pin {
+  opacity: 0;
+  transform: translateY(-.6rem);
+  transform-box: fill-box;
+  transition: opacity .4s, transform .5s var(--ease);
+  pointer-events: none;
+}
+
+.cem-pin.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.cem-pin__dot {
+  fill: var(--color-teal);
+  stroke: #fff;
+  stroke-width: 2;
+  transition: r .3s;
+}
+
+.cem-pin.is-hover .cem-pin__dot {
+  r: 7;
+}
+
+.cem-pin__label {
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  fill: var(--color-ink);
+  stroke: #fff;
+  stroke-width: 4px;
+  paint-order: stroke;
+  opacity: 0;
+  transition: opacity .3s;
+}
+
+.cem-pin.is-hover .cem-pin__label {
+  opacity: 1;
+}
+
+.cem-ours__tag {
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  fill: var(--color-ink);
+  stroke: #fff;
+  stroke-width: 4px;
+  paint-order: stroke;
+}
+
+/* ---------- слайдер «Что такое ЦЭМ» ---------- */
+
+.cem-slider {
+  margin-top: 4.8rem;
+}
+
+.cem-slider__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cem-slider__nav {
+  display: flex;
+  gap: .8rem;
+}
+
+.cem-slider__arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.4rem;
+  height: 4.4rem;
+  border: 1px solid var(--color-ink);
+  transition: background .4s, color .4s, border-color .4s, opacity .4s;
+}
+
+.cem-slider__arrow:hover {
+  background: var(--color-orange);
+  border-color: var(--color-orange);
+  color: #fff;
+}
+
+.cem-slider__arrow:disabled {
+  opacity: .3;
+  pointer-events: none;
+}
+
+.cem-slider__arrow .icon {
+  width: 1.1rem;
+  height: 2rem;
+}
+
+/* лента уходит за правый край экрана */
+.cem-slider__track {
+  display: flex;
+  gap: 2.4rem;
+  margin-top: 2rem;
+  margin-right: calc(var(--gutter) * -1);
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.cem-slider__track::-webkit-scrollbar {
+  display: none;
+}
+
+.cem-slide {
+  flex: none;
+  width: calc(var(--col) * 3 - 2.4rem);
+  scroll-snap-align: start;
+}
+
+.cem-slide__media {
+  height: 21rem;
+  overflow: hidden;
+  background: var(--color-bg-soft, #f4f4f4);
+}
+
+.cem-slide__img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 1.2s var(--ease);
+}
+
+.cem-slide:hover .cem-slide__img {
+  transform: scale(1.05);
 }
 
 /* заглушка, пока нет фото */
-.cem__photo-placeholder {
-  position: absolute;
-  inset: 0;
+.cem-slide__placeholder {
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 1.4rem;
+  height: 100%;
   border: 1px dashed #c9d0d3;
   color: #9aa3a6;
-  font-size: 1.3rem;
+  font-size: 1.2rem;
   font-weight: 500;
   letter-spacing: .14em;
   text-transform: uppercase;
 }
 
-.cem__photo-placeholder svg {
-  width: 4.8rem;
-  height: 4.8rem;
+.cem-slide__cap {
+  margin-top: 1.2rem;
+  font-size: 1.4rem;
 }
 
-.cem__info {
-  display: flex;
-  flex-direction: column;
-  padding-left: 5.2rem;
-}
-
-.cem__list {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  column-gap: 5.2rem;
-  margin-top: 2.4rem;
-  border-top: 1px solid var(--color-line, #e2e2e2);
-}
-
-.cem__item {
-  display: flex;
-  flex-direction: column;
-  gap: 1.2rem;
-  padding: 2.8rem 0 3.2rem;
-  border-bottom: 1px solid var(--color-line, #e2e2e2);
-  font-size: 2.2rem;
-  line-height: 1.3;
-}
-
-.cem__num {
-  color: var(--color-teal);
-  font-size: 1.3rem;
-  font-weight: 500;
-  letter-spacing: .1em;
-}
-
-/* итоговая фраза — внизу колонки, по нижнему краю фото */
-.cem__note {
-  margin-top: auto;
-  font-size: 2.6rem;
-  font-weight: 500;
-  line-height: 1.3;
-  max-width: 52rem;
+.cem-slide__cap small {
+  display: block;
+  margin-top: .3rem;
+  color: #7c8589;
+  font-size: 1.2rem;
 }

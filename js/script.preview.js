@@ -87,8 +87,8 @@
     const video = $("[data-hero-video]");
     const start = () => {
       document.body.classList.add("is-ready");
-      $$("#hero [data-split], #hero [data-reveal]").forEach((el, i) => {
-        setTimeout(() => el.classList.add("is-visible"), 100 + i * 70);
+      $$("#hero [data-split], #hero [data-reveal]").forEach((el2, i) => {
+        setTimeout(() => el2.classList.add("is-visible"), 100 + i * 70);
       });
       video == null ? void 0 : video.play().catch(() => {
       });
@@ -100,10 +100,10 @@
   // js/components/reveal.js
   function initReveal() {
     const targets = $$("[data-reveal], [data-split]").filter(
-      (el) => !el.closest("#hero") && !el.classList.contains("is-visible")
+      (el2) => !el2.closest("#hero") && !el2.classList.contains("is-visible")
     );
     if (!("IntersectionObserver" in window)) {
-      targets.forEach((el) => el.classList.add("is-visible"));
+      targets.forEach((el2) => el2.classList.add("is-visible"));
       return;
     }
     const observer = new IntersectionObserver(
@@ -116,7 +116,7 @@
       },
       { rootMargin: "0px 0px -8% 0px", threshold: 0.01 }
     );
-    targets.forEach((el) => observer.observe(el));
+    targets.forEach((el2) => observer.observe(el2));
   }
 
   // js/components/mobile-menu.js
@@ -173,8 +173,8 @@
       });
       links.forEach((link, i) => link.classList.toggle("is-active", i === current));
       const box = inner.getBoundingClientRect();
-      const covered = blockers.some((el) => {
-        const r = el.getBoundingClientRect();
+      const covered = blockers.some((el2) => {
+        const r = el2.getBoundingClientRect();
         return r.top < box.bottom && r.bottom > box.top;
       });
       nav.classList.toggle("is-hidden", covered);
@@ -216,8 +216,8 @@
     function toggle(open2) {
       header.classList.toggle("is-search-open", open2);
       openBtn.setAttribute("aria-expanded", String(open2));
-      focusables.forEach((el) => {
-        el.tabIndex = open2 ? 0 : -1;
+      focusables.forEach((el2) => {
+        el2.tabIndex = open2 ? 0 : -1;
       });
       if (open2) setTimeout(() => input.focus({ preventScroll: true }), 120);
       else openBtn.focus({ preventScroll: true });
@@ -457,9 +457,9 @@ void main(){
     if (reducedMotion.matches) return;
     const sphereBox = $(".assistant__sphere", stage);
     const canvas = $("[data-assistant-sphere]", stage);
-    const cards = $$(".assistant-card", stage).map((el, i) => ({
-      el,
-      depth: parseFloat(el.dataset.depth || "1"),
+    const cards = $$(".assistant-card", stage).map((el2, i) => ({
+      el: el2,
+      depth: parseFloat(el2.dataset.depth || "1"),
       ph: i * 1.7,
       x: 0,
       y: 0
@@ -607,14 +607,14 @@ void main(){
 
   // js/components/counters.js
   var DURATION = 1600;
-  function animate(el) {
-    const target = Number(el.dataset.count);
-    const suffix = el.dataset.countSuffix || "";
+  function animate(el2) {
+    const target = Number(el2.dataset.count);
+    const suffix = el2.dataset.countSuffix || "";
     const start = performance.now();
     const step2 = (now) => {
       const k = Math.min(1, (now - start) / DURATION);
       const eased = 1 - (1 - k) ** 4;
-      el.textContent = `${Math.round(target * eased)}${suffix}`;
+      el2.textContent = `${Math.round(target * eased)}${suffix}`;
       if (k < 1) requestAnimationFrame(step2);
     };
     requestAnimationFrame(step2);
@@ -632,7 +632,7 @@ void main(){
       },
       { threshold: 0.6 }
     );
-    items.forEach((el) => observer.observe(el));
+    items.forEach((el2) => observer.observe(el2));
   }
 
   // js/components/doctors-slider.js
@@ -774,7 +774,7 @@ void main(){
     return Promise.resolve(new FormData(form));
   }
   function markErrors(form, errors) {
-    form.querySelectorAll(".is-error").forEach((el) => el.classList.remove("is-error"));
+    form.querySelectorAll(".is-error").forEach((el2) => el2.classList.remove("is-error"));
     errors.forEach(({ field }) => {
       const box = field.closest(".form__control") || field.closest(".form__agree");
       box == null ? void 0 : box.classList.add("is-error");
@@ -971,9 +971,9 @@ void main(){
     const preview = $("[data-cursor-preview]");
     if (!cursor) return;
     const previewTargets = $$("[data-preview]");
-    const images = previewTargets.map((el) => {
+    const images = previewTargets.map((el2) => {
       const img = new Image();
-      img.src = el.dataset.preview;
+      img.src = el2.dataset.preview;
       img.alt = "";
       preview == null ? void 0 : preview.appendChild(img);
       return img;
@@ -1046,19 +1046,19 @@ void main(){
 
   // js/components/magnetic.js
   function initMagnetic() {
-    $$("[data-magnetic]").forEach((el) => {
-      el.addEventListener("mousemove", (e) => {
+    $$("[data-magnetic]").forEach((el2) => {
+      el2.addEventListener("mousemove", (e) => {
         if (!isDesktop()) return;
-        const rect = el.getBoundingClientRect();
+        const rect = el2.getBoundingClientRect();
         const dx = e.clientX - rect.left - rect.width / 2;
         const dy = e.clientY - rect.top - rect.height / 2;
-        el.style.transform = `translate(${dx * 0.18}px, ${dy * 0.18}px)`;
+        el2.style.transform = `translate(${dx * 0.18}px, ${dy * 0.18}px)`;
       });
-      el.addEventListener("mouseleave", () => {
-        el.style.transition = "transform .8s var(--ease)";
-        el.style.transform = "";
+      el2.addEventListener("mouseleave", () => {
+        el2.style.transition = "transform .8s var(--ease)";
+        el2.style.transform = "";
         setTimeout(() => {
-          el.style.transition = "";
+          el2.style.transition = "";
         }, 800);
       });
     });
@@ -1138,18 +1138,18 @@ void main(){
     const canvas = $(".tour__canvas", root);
     if (!img) return;
     const hint = $("[data-tour-hint]", root);
-    const pins = $$("[data-tour-pin]", root).map((el) => ({
-      el,
-      u: parseFloat(el.dataset.u),
-      v: parseFloat(el.dataset.v),
-      btn: $(".tour-pin__dot", el)
+    const pins = $$("[data-tour-pin]", root).map((el2) => ({
+      el: el2,
+      u: parseFloat(el2.dataset.u),
+      v: parseFloat(el2.dataset.v),
+      btn: $(".tour-pin__dot", el2)
     }));
     let mode = null;
     let touched = false;
     let visible = false;
     const t0 = performance.now();
-    const W = () => root.clientWidth;
-    const H = () => root.clientHeight;
+    const W2 = () => root.clientWidth;
+    const H2 = () => root.clientHeight;
     const flat = {
       zoom: 1,
       tz: 1,
@@ -1159,9 +1159,9 @@ void main(){
       ty: 0,
       size() {
         const a = (img.naturalWidth || 2) / (img.naturalHeight || 1);
-        let bw = H() * a, bh = H();
-        if (bw < W() * 1.15) {
-          bw = W() * 1.15;
+        let bw = H2() * a, bh = H2();
+        if (bw < W2() * 1.15) {
+          bw = W2() * 1.15;
           bh = bw / a;
         }
         return [bw * this.zoom, bh * this.zoom];
@@ -1169,19 +1169,19 @@ void main(){
       clamp() {
         this.tz = Math.min(3, Math.max(1, this.tz));
         const a = (img.naturalWidth || 2) / (img.naturalHeight || 1);
-        let bw = H() * a, bh = H();
-        if (bw < W() * 1.15) {
-          bw = W() * 1.15;
+        let bw = H2() * a, bh = H2();
+        if (bw < W2() * 1.15) {
+          bw = W2() * 1.15;
           bh = bw / a;
         }
         const dw = bw * this.tz, dh = bh * this.tz;
-        this.tx = Math.min(0, Math.max(W() - dw, this.tx));
-        this.ty = Math.min(0, Math.max(H() - dh, this.ty));
+        this.tx = Math.min(0, Math.max(W2() - dw, this.tx));
+        this.ty = Math.min(0, Math.max(H2() - dh, this.ty));
       },
       center() {
         const [dw, dh] = this.size();
-        this.x = this.tx = (W() - dw) / 2;
-        this.y = this.ty = (H() - dh) / 2;
+        this.x = this.tx = (W2() - dw) / 2;
+        this.y = this.ty = (H2() - dh) / 2;
         this.clamp();
       },
       drag(dx, dy, start) {
@@ -1190,7 +1190,7 @@ void main(){
         this.clamp();
       },
       zoomBy(k) {
-        const cx = W() / 2, cy = H() / 2;
+        const cx = W2() / 2, cy = H2() / 2;
         const nz = Math.min(3, Math.max(1, this.tz * k));
         const r = nz / this.tz;
         this.tx = cx - (cx - this.tx) * r;
@@ -1200,7 +1200,7 @@ void main(){
       },
       idle(now) {
         const [dw] = this.size();
-        const range = W() - dw;
+        const range = W2() - dw;
         this.tx = range / 2 + Math.sin((now - t0) / 4200) * range * 0.35;
         this.clamp();
       },
@@ -1215,7 +1215,7 @@ void main(){
         img.style.width = `${dw}px`;
         img.style.height = `${dh}px`;
         img.style.transform = `translate3d(${this.x}px, ${this.y}px, 0)`;
-        return (u, v) => [(this.x + u * dw) / W(), (this.y + v * dh) / H()];
+        return (u, v) => [(this.x + u * dw) / W2(), (this.y + v * dh) / H2()];
       }
     };
     const FOV_MIN = 26 * Math.PI / 180;
@@ -1263,8 +1263,8 @@ void main(){
       },
       resize() {
         const r = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = Math.round(W() * r);
-        canvas.height = Math.round(H() * r);
+        canvas.width = Math.round(W2() * r);
+        canvas.height = Math.round(H2() * r);
         gl.viewport(0, 0, canvas.width, canvas.height);
         const s = { yaw: 0, pitch: 0, fov: 1.6 };
         for (let i = 0; i < 80 && !this.fits(s); i++) s.fov *= 0.97;
@@ -1276,7 +1276,7 @@ void main(){
         this.cam.fov = this.tgt.fov = this.fovMax;
       },
       drag(dx, dy, start) {
-        const k = this.cam.fov / H();
+        const k = this.cam.fov / H2();
         this.tgt.yaw = start.yaw - dx * k;
         this.tgt.pitch = start.pitch + dy * k;
         this.clamp();
@@ -1404,7 +1404,7 @@ void main(){
           const q = project(p.u, p.v);
           const show = q && q[0] > 0.03 && q[0] < 0.97 && q[1] > 0.06 && q[1] < 0.92;
           p.el.classList.toggle("is-out", !show);
-          if (show) p.el.style.transform = `translate(${q[0] * W()}px, ${q[1] * H()}px)`;
+          if (show) p.el.style.transform = `translate(${q[0] * W2()}px, ${q[1] * H2()}px)`;
         });
       }
       requestAnimationFrame(frame);
@@ -1554,12 +1554,290 @@ void main(){
     });
   }
 
+  // js/components/cem-map.js
+  var NS = "http://www.w3.org/2000/svg";
+  var ARC = [[718, 262], [700, 282], [640, 288], [585, 300], [535, 322], [495, 355], [462, 395], [440, 430], [425, 465], [412, 500]];
+  var BUILDING = [[75, 66], [700, 66], [718, 84], ...ARC, [458, 640], [450, 665], [262, 705], [245, 698], [66, 100]];
+  var CORE = [[290, 66], [400, 66], [400, 282], [330, 300], [290, 300]];
+  var TL = [[75, 66], [290, 66], [290, 300], [127, 300], [66, 100]];
+  var LW = [[136, 330], [240, 330], [240, 410], [300, 410], [320, 500], [412, 500], [458, 640], [450, 665], [262, 705], [245, 698]];
+  var PLACES = {
+    parking: { f: -1, label: "\u041F\u0430\u0440\u043A\u0438\u043D\u0433", poly: [[136, 330], [240, 330], [240, 410], [300, 410], [330, 300], [400, 282], [555, 282], [535, 322], [495, 355], [462, 395], [440, 430], [425, 465], [412, 500], [458, 640], [450, 665], [262, 705], [245, 698]], pin: [330, 520] },
+    invitro: { f: 1, label: "\u0418\u043D\u0432\u0438\u0442\u0440\u043E", poly: [[75, 66], [180, 66], [180, 235], [108, 235], [66, 100]] },
+    optics: { f: 1, label: "\u041E\u043F\u0442\u0438\u043A\u0430", poly: [[180, 66], [290, 66], [290, 200], [180, 200]] },
+    pharmacy: { f: 1, label: "\u0410\u043F\u0442\u0435\u043A\u0430", poly: [[400, 66], [555, 66], [555, 282], [400, 282]] },
+    cafe: { f: 1, label: "\u041A\u0430\u0444\u0435", poly: [[555, 66], [700, 66], [718, 84], [718, 262], [700, 282], [640, 288], [585, 300], [555, 312]] },
+    mrt: { f: 1, label: "\u041C\u0420\u0422-\u042D\u043A\u0441\u043F\u0435\u0440\u0442", poly: LW, pin: [330, 590] },
+    eye: { f: 2, label: "\u041E\u0444\u0442\u0430\u043B\u044C\u043C\u043E\u043B\u043E\u0433\u0438\u044F", poly: TL },
+    lifemed: { f: 2, label: "LifeMed", poly: [[480, 66], [700, 66], [718, 84], [718, 180], [480, 180]] },
+    cosmo: { f: 2, label: "\u041A\u043E\u0441\u043C\u0435\u0442\u043E\u043B\u043E\u0433\u0438\u044F", poly: [[400, 180], [718, 180], [718, 262], [700, 282], [640, 288], [585, 300], [535, 322], [495, 355], [462, 395], [440, 430], [428, 452], [360, 430], [330, 300], [400, 282]], pin: [520, 250] },
+    psy: { f: 2, label: "\u041F\u0441\u0438\u0445\u043E\u0442\u0435\u0440\u0430\u043F\u0438\u044F", poly: [[136, 330], [240, 330], [240, 410], [300, 410], [360, 430], [428, 452], [425, 465], [412, 500], [458, 640], [450, 665], [262, 705], [245, 698]], pin: [330, 560] },
+    kidsdent: { f: 3, label: "\u0414\u0435\u0442\u0441\u043A\u0430\u044F \u0441\u0442\u043E\u043C\u0430\u0442\u043E\u043B\u043E\u0433\u0438\u044F", poly: [[136, 330], [240, 330], [240, 410], [300, 410], [320, 500], [412, 500], [458, 640], [450, 665], [262, 705], [245, 698]], pin: [330, 590] },
+    rehab: { f: 5, label: "\u0420\u0435\u0430\u0431\u0438\u043B\u0438\u0442\u0430\u0446\u0438\u044F", poly: TL },
+    play: { f: 5, label: "\u0414\u0435\u0442\u0441\u043A\u0430\u044F \u0437\u043E\u043D\u0430", poly: [[400, 66], [560, 66], [560, 170], [400, 170]] },
+    vrt: { f: 5, label: "\u0412\u0420\u0422", poly: [[400, 170], [718, 170], [718, 262], [700, 282], [640, 288], [585, 300], [535, 322], [495, 355], [462, 395], [440, 430], [400, 420], [330, 300], [400, 282]], pin: [540, 240] },
+    tricho: { f: 5, label: "\u0422\u0440\u0438\u0445\u043E\u043B\u043E\u0433\u0438\u044F", poly: [[300, 410], [400, 420], [440, 430], [425, 465], [412, 500], [458, 640], [450, 665], [340, 686], [300, 500]], pin: [370, 560] }
+  };
+  var FLOORS = [
+    { id: -1, name: "\u22121", l: 0 },
+    { id: 1, name: "1", l: 1 },
+    { id: 2, name: "2", l: 2 },
+    { id: 3, name: "3", l: 3 },
+    { id: 4, name: "4", l: 4, ours: true },
+    { id: 5, name: "5", l: 5 }
+  ];
+  var W = 560;
+  var H = 580;
+  var C = [392, 386];
+  var ANG = -0.42;
+  var TILT = 0.36;
+  var S = W * 0.84 / 700;
+  var GAP = H * 0.122;
+  var BASE_Y = H - 0.5 * 380 * S * TILT - 8;
+  function proj([x, y], lvl, dz = 0) {
+    const dx = x - C[0];
+    const dy = y - C[1];
+    const c = Math.cos(ANG);
+    const s = Math.sin(ANG);
+    return [W / 2 + (dx * c - dy * s) * S - 20, BASE_Y + (dx * s + dy * c) * S * TILT - lvl * GAP - dz];
+  }
+  var pts = (poly, lvl, dz) => poly.map((p) => proj(p, lvl, dz).map((v) => v.toFixed(1)).join(",")).join(" ");
+  function el(name, attrs, parent) {
+    const node = document.createElementNS(NS, name);
+    for (const key in attrs) node.setAttribute(key, attrs[key]);
+    parent.appendChild(node);
+    return node;
+  }
+  function centroid(poly) {
+    let a = 0;
+    let cx = 0;
+    let cy = 0;
+    for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+      const f = poly[j][0] * poly[i][1] - poly[i][0] * poly[j][1];
+      a += f;
+      cx += (poly[j][0] + poly[i][0]) * f;
+      cy += (poly[j][1] + poly[i][1]) * f;
+    }
+    return [cx / (3 * a), cy / (3 * a)];
+  }
+  function inside([x, y], poly) {
+    let c = false;
+    for (let a = 0, b = poly.length - 1; a < poly.length; b = a++) {
+      const pa = poly[a];
+      const pb = poly[b];
+      if (pa[1] > y !== pb[1] > y && x < (pb[0] - pa[0]) * (y - pa[1]) / (pb[1] - pa[1]) + pa[0]) c = !c;
+    }
+    return c;
+  }
+  function drawOurs(g, lvl) {
+    const TH = 9;
+    const BL = "#607ed8";
+    const shadow = proj([400, 420], lvl);
+    el("ellipse", { cx: shadow[0], cy: shadow[1] + 14, rx: W * 0.3, ry: W * 0.08, fill: "rgba(96,126,216,.09)", filter: "url(#cem-blur)" }, g);
+    const top = BUILDING.map((p) => proj(p, lvl, TH));
+    const bot = BUILDING.map((p) => proj(p, lvl));
+    BUILDING.forEach((_, i) => {
+      const j = (i + 1) % BUILDING.length;
+      el("polygon", { points: [top[i], top[j], bot[j], bot[i]].map((q) => q.join(",")).join(" "), fill: "#f5f6fc", stroke: "#cdd4f1", "stroke-width": 0.7 }, g);
+    });
+    el("polygon", { points: pts(BUILDING, lvl, TH), fill: "#e2e7f8", stroke: BL, "stroke-width": 1.6, "stroke-linejoin": "round" }, g);
+    let seed = 7;
+    const rnd2 = () => {
+      seed = (seed * 9301 + 49297) % 233280;
+      return seed / 233280;
+    };
+    for (let k = 0; k < 70; k++) {
+      const p = [70 + rnd2() * 650, 66 + rnd2() * 640];
+      if (inside(p, BUILDING) && !inside(p, CORE)) {
+        const d = proj(p, lvl, TH);
+        el("circle", { cx: d[0].toFixed(1), cy: d[1].toFixed(1), r: 1.4, fill: "#a9b6e8" }, g);
+      }
+    }
+    const CH = 20;
+    const ct = CORE.map((p) => proj(p, lvl, TH + CH));
+    const cb = CORE.map((p) => proj(p, lvl, TH));
+    CORE.forEach((_, i) => {
+      const j = (i + 1) % CORE.length;
+      el("polygon", { points: [ct[i], ct[j], cb[j], cb[i]].map((q) => q.join(",")).join(" "), fill: "#f6f6f6", stroke: "#c3cbee", "stroke-width": 0.7 }, g);
+    });
+    el("polygon", { points: pts(CORE, lvl, TH + CH), fill: "#fff", stroke: "#b9c3ec", "stroke-width": 0.8 }, g);
+    const pp = proj([470, 330], lvl, TH);
+    const py = pp[1] - 34;
+    el("line", { x1: pp[0], y1: pp[1], x2: pp[0], y2: py + 13, stroke: BL, "stroke-dasharray": "2 3", "stroke-width": 1.2 }, g);
+    el("ellipse", { cx: pp[0], cy: pp[1], rx: 5, ry: 2.4, fill: "rgba(96,126,216,.35)" }, g);
+    el("circle", { cx: pp[0], cy: py, r: 15, fill: "#fff", stroke: BL, "stroke-width": 2 }, g);
+    el("path", { d: `M${pp[0] - 6} ${py}h12M${pp[0]} ${py - 6}v12`, stroke: BL, "stroke-width": 2.2, "stroke-linecap": "round" }, g);
+    el("text", { x: pp[0] + 22, y: py + 6, class: "cem-ours__tag" }, g).textContent = "\u0422\u0440\u0438 \u043F\u043E\u043A\u043E\u043B\u0435\u043D\u0438\u044F";
+  }
+  function build(svg) {
+    svg.textContent = "";
+    el("defs", {}, svg).innerHTML = '<filter id="cem-blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>';
+    const axis = el("g", { class: "cem-axis" }, svg);
+    const lt = proj([345, 175], 5);
+    const lb = proj([345, 175], 0);
+    el("line", { x1: lt[0], y1: lt[1], x2: lb[0], y2: lb[1], stroke: "#c9d0d3", "stroke-dasharray": "2 4" }, axis);
+    const floors = /* @__PURE__ */ new Map();
+    const rooms = /* @__PURE__ */ new Map();
+    const pins = /* @__PURE__ */ new Map();
+    FLOORS.forEach((f) => {
+      const g = el("g", { class: "cem-floor" + (f.ours ? " cem-floor--ours" : ""), "data-floor": f.id }, svg);
+      floors.set(f.id, g);
+      if (f.ours) {
+        drawOurs(g, f.l);
+      } else {
+        el("polygon", { class: "cem-floor__slab", points: pts(BUILDING, f.l) }, g);
+        Object.entries(PLACES).forEach(([id, p]) => {
+          if (p.f !== f.id) return;
+          rooms.set(id, el("polygon", { class: "cem-room", points: pts(p.poly, f.l), "data-place": id }, g));
+        });
+      }
+      const left = BUILDING.reduce((a, b) => proj(b, f.l)[0] < proj(a, f.l)[0] ? b : a);
+      const q = proj(left, f.l, f.ours ? 9 : 0);
+      el("text", { class: "cem-floor__num", x: q[0] - 14, y: q[1] + 4, "text-anchor": "end" }, g).textContent = f.name;
+    });
+    Object.entries(PLACES).forEach(([id, p]) => {
+      const g = floors.get(p.f);
+      const c = proj(p.pin || centroid(p.poly), FLOORS.find((f) => f.id === p.f).l);
+      const pin = el("g", { class: "cem-pin", "data-place": id }, g);
+      el("circle", { class: "cem-pin__dot", cx: c[0].toFixed(1), cy: c[1].toFixed(1), r: 5 }, pin);
+      el("text", { class: "cem-pin__label", x: (c[0] + 10).toFixed(1), y: (c[1] + 4).toFixed(1) }, pin).textContent = p.label;
+      pins.set(id, pin);
+    });
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    svg.querySelectorAll("polygon, text, circle, line").forEach((n) => {
+      const b = n.getBBox();
+      x0 = Math.min(x0, b.x);
+      y0 = Math.min(y0, b.y);
+      x1 = Math.max(x1, b.x + b.width);
+      y1 = Math.max(y1, b.y + b.height);
+    });
+    svg.setAttribute("viewBox", [x0, y0, x1 - x0, y1 - y0].map((v) => v.toFixed(1)).join(" "));
+    svg.setAttribute("preserveAspectRatio", "xMinYMid meet");
+    return { floors, rooms, pins, axis };
+  }
+  function initCemMap() {
+    const root = $("[data-cem-map]");
+    const svg = $("[data-cem-svg]", root || document);
+    if (!root || !svg) return;
+    const { floors, rooms, pins, axis } = build(svg);
+    const rows = $$("[data-cem-cat]", root);
+    const placesOf = (row) => $$("[data-cem-place]", row).map((li) => li.dataset.cemPlace);
+    function highlight(row) {
+      const ids = row ? placesOf(row) : [];
+      const active = new Set(ids.map((id) => {
+        var _a;
+        return (_a = PLACES[id]) == null ? void 0 : _a.f;
+      }));
+      floors.forEach((g, f) => g.classList.toggle("is-active", active.has(f)));
+      rooms.forEach((r, id) => r.classList.toggle("is-on", ids.includes(id)));
+      pins.forEach((p, id) => p.classList.toggle("is-on", ids.includes(id)));
+      const few = ids.length <= 3;
+      ids.forEach((id) => {
+        var _a;
+        return (_a = pins.get(id)) == null ? void 0 : _a.classList.toggle("is-hover", few);
+      });
+    }
+    function hoverPlace(id, on) {
+      var _a, _b, _c;
+      const row = rows.find((r) => r.classList.contains("is-open"));
+      const few = row ? placesOf(row).length <= 3 : false;
+      (_a = rooms.get(id)) == null ? void 0 : _a.classList.toggle("is-hover", on);
+      (_b = pins.get(id)) == null ? void 0 : _b.classList.toggle("is-hover", on || few);
+      (_c = $(`[data-cem-place="${id}"]`, root)) == null ? void 0 : _c.classList.toggle("is-hover", on);
+    }
+    function open2(row) {
+      rows.forEach((r) => {
+        const isIt = r === row;
+        r.classList.toggle("is-open", isIt);
+        $(".cem-acc__head", r).setAttribute("aria-expanded", String(isIt));
+      });
+      highlight(row);
+    }
+    rows.forEach((row) => {
+      $(".cem-acc__head", row).addEventListener("click", () => {
+        open2(row.classList.contains("is-open") ? null : row);
+      });
+    });
+    $$("[data-cem-place]", root).forEach((li) => {
+      li.addEventListener("mouseenter", () => hoverPlace(li.dataset.cemPlace, true));
+      li.addEventListener("mouseleave", () => hoverPlace(li.dataset.cemPlace, false));
+    });
+    rooms.forEach((r, id) => {
+      r.addEventListener("mouseenter", () => {
+        if (r.closest(".cem-floor.is-active") && r.classList.contains("is-on")) hoverPlace(id, true);
+      });
+      r.addEventListener("mouseleave", () => hoverPlace(id, false));
+      r.addEventListener("click", () => {
+        const row = rows.find((rw) => placesOf(rw).includes(id));
+        if (row && !row.classList.contains("is-open")) open2(row);
+      });
+      r.style.cursor = "pointer";
+    });
+    highlight(rows.find((r) => r.classList.contains("is-open")));
+    if (reducedMotion.matches || !window.matchMedia("(hover: hover)").matches) return;
+    const stage = svg.parentElement;
+    const layers = [...floors.entries()].map(([f, g]) => ({ g, depth: FLOORS.find((x) => x.id === f).l - 2.5 }));
+    layers.push({ g: axis, depth: 0 });
+    const target = { x: 0, y: 0, s: 0 };
+    const cur = { x: 0, y: 0, s: 0 };
+    let raf = 0;
+    function tick2() {
+      cur.x += (target.x - cur.x) * 0.08;
+      cur.y += (target.y - cur.y) * 0.08;
+      cur.s += (target.s - cur.s) * 0.08;
+      layers.forEach(({ g, depth }) => {
+        const dx = cur.x * depth * 4;
+        const dy = cur.y * depth * 3 - cur.s * depth * 6;
+        g.setAttribute("transform", `translate(${dx.toFixed(2)} ${dy.toFixed(2)})`);
+      });
+      const moving = Math.abs(target.x - cur.x) + Math.abs(target.y - cur.y) + Math.abs(target.s - cur.s) > 1e-3;
+      raf = moving ? requestAnimationFrame(tick2) : 0;
+    }
+    const kick = () => {
+      if (!raf) raf = requestAnimationFrame(tick2);
+    };
+    stage.addEventListener("pointermove", (e) => {
+      const r = stage.getBoundingClientRect();
+      target.x = ((e.clientX - r.left) / r.width - 0.5) * 2;
+      target.y = ((e.clientY - r.top) / r.height - 0.5) * 2;
+      target.s = 1;
+      kick();
+    });
+    stage.addEventListener("pointerleave", () => {
+      target.x = 0;
+      target.y = 0;
+      target.s = 0;
+      kick();
+    });
+  }
+  function initCemSlider() {
+    const slider = $("[data-cem-slider]");
+    const track = $("[data-cem-track]", slider || document);
+    if (!slider || !track) return;
+    const prev = $("[data-cem-prev]", slider);
+    const next = $("[data-cem-next]", slider);
+    const step2 = () => {
+      const card = track.firstElementChild;
+      return card ? card.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0) : 300;
+    };
+    const update = () => {
+      const max = track.scrollWidth - track.clientWidth - 2;
+      if (prev) prev.disabled = track.scrollLeft <= 2;
+      if (next) next.disabled = track.scrollLeft >= max;
+    };
+    prev == null ? void 0 : prev.addEventListener("click", () => track.scrollBy({ left: -step2() }));
+    next == null ? void 0 : next.addEventListener("click", () => track.scrollBy({ left: step2() }));
+    track.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+  }
+
   // js/components/optical-align.js
   var SELECTOR = "[data-optical]";
-  var GAP = 0.5;
+  var GAP2 = 0.5;
   var ctx = document.createElement("canvas").getContext("2d");
-  function bearing(el, char) {
-    const cs = getComputedStyle(el);
+  function bearing(el2, char) {
+    const cs = getComputedStyle(el2);
     ctx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
     const m = ctx.measureText(char);
     return -m.actualBoundingBoxLeft;
@@ -1576,7 +1854,7 @@ void main(){
         if (!on) return;
         const char = line.textContent.trim().charAt(0);
         if (!char) return;
-        const shift = GAP - bearing(line, char);
+        const shift = GAP2 - bearing(line, char);
         if (Math.abs(shift) > 0.3) line.style.marginLeft = `${shift.toFixed(2)}px`;
       });
     });
@@ -1614,6 +1892,8 @@ void main(){
     initMagnetic();
     initSmoothScroll();
     initContrast();
+    initCemMap();
+    initCemSlider();
     initInteriorTour();
     initGallery();
     initOpticalAlign();

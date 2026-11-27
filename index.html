@@ -993,11 +993,11 @@
             <div class="section-head">
               <div class="section-head__line section-line" data-reveal="line"></div>
               <h2 class="section-head__title cem__title title" data-split data-optical>
-                <span class="split-line"><span>Мы находимся в&nbsp;Центре</span></span>
-                <span class="split-line"><span>экспертной медицины</span></span>
+                <span class="split-line"><span>«Три поколения»</span></span>
+                <span class="split-line"><span>в&nbsp;составе ЦЭМ</span></span>
               </h2>
               <div class="section-head__aside cem__aside" data-reveal>
-                <p class="cem__lead text-lead">Клиника «Три поколения» находится в&nbsp;Центре экспертной медицины (ЦЭМ)&nbsp;— самом большом медицинском кластере Санкт-Петербурга. Если нужного специалиста нет у&nbsp;нас, вас быстро направят к&nbsp;коллегам в&nbsp;том же здании.</p>
+                <p class="cem__lead text-lead">Центр экспертной медицины (ЦЭМ)&nbsp;— самый большой медицинский кластер Санкт-Петербурга. Если нужного специалиста нет у&nbsp;нас, направим к&nbsp;коллегам в&nbsp;том же здании.</p>
                 <a class="cem__link btn btn--auto" href="https://cem-cl164407.tw1.ru/" target="_blank" rel="noopener">
                   Перейти на сайт ЦЭМ
                   <svg class="icon icon--arrow"><use href="#arrow-right"></use></svg>
@@ -1005,25 +1005,146 @@
               </div>
             </div>
 
-            <div class="cem__body">
-              <!-- Место для фото ЦЭМ (рекомендуемый размер 1500×1120). Когда будет фото — положить его в папку
-                   assets/images/home и заменить div.cem__photo-placeholder на img.cem__photo-img -->
-              <div class="cem__photo" data-reveal="fade">
-                <div class="cem__photo-placeholder">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg>
-                  <span>Место для фото ЦЭМ</span>
-                </div>
+            <!-- Схема здания по этажам + список услуг. SVG-схему рисует js/components/cem-map.js,
+                 данные помещений (координаты по плану) — там же. Пункты списка связаны со схемой через data-cem-place. -->
+            <div class="cem__body" data-cem-map>
+              <div class="cem__stage" data-reveal="fade">
+                <svg class="cem__svg" data-cem-svg role="img" aria-label="Схема здания ЦЭМ по этажам: клиника «Три поколения» занимает 4 этаж"></svg>
               </div>
 
-              <div class="cem__info">
-                <div class="cem__label label label--dark" data-reveal>Пока близкие на приёме</div>
-                <ul class="cem__list">
-                  <li class="cem__item" data-reveal><span class="cem__num">01</span>Аптека и оптика</li>
-                  <li class="cem__item" data-reveal><span class="cem__num">02</span>Уютное кафе</li>
-                  <li class="cem__item" data-reveal><span class="cem__num">03</span>Охраняемая парковка у&nbsp;клиники</li>
-                  <li class="cem__item" data-reveal><span class="cem__num">04</span>Косметолог, остеопат и&nbsp;другие специалисты</li>
-                </ul>
-                <p class="cem__note" data-reveal>Всё для вашего удобства&nbsp;— в&nbsp;одном месте. Без суеты и&nbsp;лишних поездок.</p>
+              <div class="cem__side">
+                <div class="cem-acc" data-reveal>
+                  <div class="cem-acc__row is-open" data-cem-cat="pharm">
+                    <button class="cem-acc__head" type="button" aria-expanded="true" aria-controls="cem-acc-pharm" id="cem-acc-pharm-head">
+                      <svg class="cem-acc__icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 23l14-14a5.66 5.66 0 018 8L17 31a5.66 5.66 0 01-8-8z"/><path d="M16 16l8 8"/><circle cx="30" cy="30" r="5"/><path d="M27 27l6 6"/></svg>
+                      <span class="cem-acc__title">Аптека и оптика</span>
+                      <span class="cem-acc__chevron" aria-hidden="true"></span>
+                    </button>
+                    <div class="cem-acc__body" id="cem-acc-pharm" role="region" aria-labelledby="cem-acc-pharm-head">
+                      <ul class="cem-acc__list">
+                        <li class="cem-acc__item" data-cem-place="pharmacy">Аптека «Фармсервис» <span>/ 1&nbsp;этаж</span></li>
+                        <li class="cem-acc__item" data-cem-place="optics">Салон оптики «Зрение» <span>/ 1&nbsp;этаж</span></li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="cem-acc__row" data-cem-cat="food">
+                    <button class="cem-acc__head" type="button" aria-expanded="false" aria-controls="cem-acc-food" id="cem-acc-food-head">
+                      <svg class="cem-acc__icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 16h20v8a8 8 0 01-8 8h-4a8 8 0 01-8-8z"/><path d="M28 19h2.5a3.5 3.5 0 010 7H27.5"/><path d="M14 7c-1.5 2 1.5 3 0 5M20 7c-1.5 2 1.5 3 0 5"/><path d="M6 35h26"/></svg>
+                      <span class="cem-acc__title">Кафе</span>
+                      <span class="cem-acc__chevron" aria-hidden="true"></span>
+                    </button>
+                    <div class="cem-acc__body" id="cem-acc-food" role="region" aria-labelledby="cem-acc-food-head">
+                      <ul class="cem-acc__list">
+                        <li class="cem-acc__item" data-cem-place="cafe">Кафе для посетителей <span>/ 1&nbsp;этаж</span></li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="cem-acc__row" data-cem-cat="diag">
+                    <button class="cem-acc__head" type="button" aria-expanded="false" aria-controls="cem-acc-diag" id="cem-acc-diag-head">
+                      <svg class="cem-acc__icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5h10M17 5v10L9 31a3 3 0 002.7 4.3h16.6A3 3 0 0031 31l-8-16V5"/><path d="M12.5 24h15"/><circle cx="18" cy="29" r="1" fill="currentColor" stroke="none"/><circle cx="23" cy="30.5" r=".8" fill="currentColor" stroke="none"/></svg>
+                      <span class="cem-acc__title">Анализы и МРТ</span>
+                      <span class="cem-acc__chevron" aria-hidden="true"></span>
+                    </button>
+                    <div class="cem-acc__body" id="cem-acc-diag" role="region" aria-labelledby="cem-acc-diag-head">
+                      <ul class="cem-acc__list">
+                        <li class="cem-acc__item" data-cem-place="invitro">Пункт забора анализов «Инвитро» <span>/ 1&nbsp;этаж</span></li>
+                        <li class="cem-acc__item" data-cem-place="mrt">Центр рентгенологии «МРТ-Эксперт» <span>/ 1&nbsp;этаж</span></li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="cem-acc__row" data-cem-cat="clinic">
+                    <button class="cem-acc__head" type="button" aria-expanded="false" aria-controls="cem-acc-clinic" id="cem-acc-clinic-head">
+                      <svg class="cem-acc__icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 35V13l10-6v28M16 35V11h18v24M3 35h34"/><path d="M25 16v8M21 20h8"/><path d="M10 17h2M10 23h2M10 29h2M23 30h4"/></svg>
+                      <span class="cem-acc__title">Клиники-партнёры</span>
+                      <span class="cem-acc__chevron" aria-hidden="true"></span>
+                    </button>
+                    <div class="cem-acc__body" id="cem-acc-clinic" role="region" aria-labelledby="cem-acc-clinic-head">
+                      <ul class="cem-acc__list">
+                        <li class="cem-acc__item" data-cem-place="eye">Клиника офтальмологии «Зрение» <span>/ 2&nbsp;этаж</span></li>
+                        <li class="cem-acc__item" data-cem-place="lifemed">LifeMed — превентивная медицина <span>/ 2&nbsp;этаж</span></li>
+                        <li class="cem-acc__item" data-cem-place="cosmo">Клиника косметологии <span>/ 2&nbsp;этаж</span></li>
+                        <li class="cem-acc__item" data-cem-place="psy">Клиника психотерапии «Династия» <span>/ 2&nbsp;этаж</span></li>
+                        <li class="cem-acc__item" data-cem-place="rehab">Клиника реабилитации <span>/ 5&nbsp;этаж</span></li>
+                        <li class="cem-acc__item" data-cem-place="vrt">Клиника ВРТ <span>/ 5&nbsp;этаж</span></li>
+                        <li class="cem-acc__item" data-cem-place="tricho">Клиника трихологии <span>/ 5&nbsp;этаж</span></li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="cem-acc__row" data-cem-cat="kids">
+                    <button class="cem-acc__head" type="button" aria-expanded="false" aria-controls="cem-acc-kids" id="cem-acc-kids-head">
+                      <svg class="cem-acc__icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="20" cy="14" r="8"/><path d="M20 22l-2 2.5h4zM20 24.5c-1 4 2 6 0 11"/><path d="M16.5 11a4 4 0 013-2.5"/></svg>
+                      <span class="cem-acc__title">Детям</span>
+                      <span class="cem-acc__chevron" aria-hidden="true"></span>
+                    </button>
+                    <div class="cem-acc__body" id="cem-acc-kids" role="region" aria-labelledby="cem-acc-kids-head">
+                      <ul class="cem-acc__list">
+                        <li class="cem-acc__item" data-cem-place="kidsdent">Клиника детской стоматологии <span>/ 3&nbsp;этаж</span></li>
+                        <li class="cem-acc__item" data-cem-place="play">Детская игровая зона <span>/ 5&nbsp;этаж</span></li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="cem-acc__row" data-cem-cat="park">
+                    <button class="cem-acc__head" type="button" aria-expanded="false" aria-controls="cem-acc-park" id="cem-acc-park-head">
+                      <svg class="cem-acc__icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="26" height="26" rx="6"/><path d="M16 27V13h5a4 4 0 010 8h-5"/></svg>
+                      <span class="cem-acc__title">Парковка</span>
+                      <span class="cem-acc__chevron" aria-hidden="true"></span>
+                    </button>
+                    <div class="cem-acc__body" id="cem-acc-park" role="region" aria-labelledby="cem-acc-park-head">
+                      <ul class="cem-acc__list">
+                        <li class="cem-acc__item" data-cem-place="parking">Подземный паркинг <span>/ −1&nbsp;этаж</span></li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+                <p class="cem__hint" data-reveal>Откройте категорию&nbsp;— этаж подсветится на&nbsp;схеме.</p>
+              </div>
+            </div>
+
+            <div class="cem-slider" data-cem-slider>
+              <div class="cem-slider__head">
+                <div class="cem-slider__label label label--dark" data-reveal>Что такое ЦЭМ</div>
+                <div class="cem-slider__nav">
+                  <button class="cem-slider__arrow" type="button" aria-label="Назад" data-cem-prev data-magnetic>
+                    <svg class="icon"><use href="#chevron-left"></use></svg>
+                  </button>
+                  <button class="cem-slider__arrow" type="button" aria-label="Вперёд" data-cem-next data-magnetic>
+                    <svg class="icon"><use href="#chevron-right"></use></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="cem-slider__track" data-cem-track>
+                <figure class="cem-slide">
+                  <div class="cem-slide__media">
+                    <img class="cem-slide__img" src="assets/images/home/cem-building-900.webp" alt="Здание ЦЭМ" loading="lazy" decoding="async">
+                  </div>
+                  <figcaption class="cem-slide__cap">Здание ЦЭМ<small>Светлановский проспект</small></figcaption>
+                </figure>
+                <figure class="cem-slide">
+                  <div class="cem-slide__media">
+                    <img class="cem-slide__img" src="assets/images/gallery/reception-1600.webp" alt="Ресепшен «Три поколения»" loading="lazy" decoding="async">
+                  </div>
+                  <figcaption class="cem-slide__cap">Ресепшен «Три поколения»<small>4&nbsp;этаж</small></figcaption>
+                </figure>
+                <figure class="cem-slide">
+                  <div class="cem-slide__media">
+                    <img class="cem-slide__img" src="assets/images/gallery/waiting-1600.webp" alt="Зона ожидания" loading="lazy" decoding="async">
+                  </div>
+                  <figcaption class="cem-slide__cap">Зона ожидания<small>4&nbsp;этаж</small></figcaption>
+                </figure>
+                <figure class="cem-slide">
+                  <div class="cem-slide__media">
+                    <!-- Место для фото «Кафе для посетителей»: положить файл в assets/images/home и заменить div на img.cem-slide__img -->
+                    <div class="cem-slide__placeholder">Место для фото</div>
+                  </div>
+                  <figcaption class="cem-slide__cap">Кафе для посетителей<small>1&nbsp;этаж</small></figcaption>
+                </figure>
+                <figure class="cem-slide">
+                  <div class="cem-slide__media">
+                    <!-- Место для фото «Подземный паркинг»: положить файл в assets/images/home и заменить div на img.cem-slide__img -->
+                    <div class="cem-slide__placeholder">Место для фото</div>
+                  </div>
+                  <figcaption class="cem-slide__cap">Подземный паркинг<small>−1&nbsp;этаж</small></figcaption>
+                </figure>
               </div>
             </div>
           </div>
@@ -1291,8 +1412,8 @@
           <p class="gallery__text" data-gallery-text>Встречаем пациентов, оформляем карту и записываем к врачу</p>
         </div>
         <ul class="gallery__thumbs">
-          <li><button class="gallery__thumb is-active" type="button" data-gallery-thumb data-title="Ресепшен" data-text="Встречаем пациентов, оформляем карту и записываем к врачу" aria-label="Ресепшен"><img data-src="assets/images/gallery/reception-thumb.webp" alt=""></button></li>
-          <li><button class="gallery__thumb" type="button" data-gallery-thumb data-title="Зона ожидания" data-text="Мягкие кресла и зелень — можно спокойно дождаться приёма" aria-label="Зона ожидания"><img data-src="assets/images/gallery/waiting-thumb.webp" alt=""></button></li>
+          <li><button class="gallery__thumb is-active" type="button" data-gallery-thumb data-title="Ресепшен" data-text="Встречаем пациентов, оформляем карту и записываем к врачу" aria-label="Ресепшен"><img data-src="assets/images/gallery/reception-1600.webp" alt=""></button></li>
+          <li><button class="gallery__thumb" type="button" data-gallery-thumb data-title="Зона ожидания" data-text="Мягкие кресла и зелень — можно спокойно дождаться приёма" aria-label="Зона ожидания"><img data-src="assets/images/gallery/waiting-1600.webp" alt=""></button></li>
           <li><button class="gallery__thumb" type="button" data-gallery-thumb data-title="Коридор у кабинетов" data-text="Кресла у дверей кабинетов и навигация по этажу" aria-label="Коридор у кабинетов"><img data-src="assets/images/gallery/corridor-thumb.webp" alt=""></button></li>
           <li><button class="gallery__thumb" type="button" data-gallery-thumb data-title="Детская игровая" data-text="Яркая комната с игрушками и книгами для маленьких пациентов" aria-label="Детская игровая"><img data-src="assets/images/gallery/kids-thumb.webp" alt=""></button></li>
           <li><button class="gallery__thumb" type="button" data-gallery-thumb data-title="Санузел с душем" data-text="Просторный санузел с душевой кабиной" aria-label="Санузел с душем"><img data-src="assets/images/gallery/restroom-thumb.webp" alt=""></button></li>

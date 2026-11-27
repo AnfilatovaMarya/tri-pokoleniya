@@ -559,7 +559,7 @@
     font-size: 2.2rem;
   }
 
-  /* ---------- cem.css — Центр экспертной медицины ---------- */
+  /* ---------- cem.css — «Три поколения» в составе ЦЭМ ---------- */
 
   .cem {
     padding: 4.8rem 0 2rem;
@@ -570,6 +570,10 @@
     line-height: 1.02;
   }
 
+  .cem__aside {
+    margin-top: 0;
+  }
+
   .cem__link {
     width: 100%;
     margin-top: 2.4rem;
@@ -577,30 +581,52 @@
 
   .cem__body {
     display: block;
-    margin-top: 3.2rem;
-  }
-
-  .cem__photo {
-    height: 26rem;
-  }
-
-  .cem__info {
-    padding: 3.2rem 0 0;
-  }
-
-  .cem__list {
-    grid-template-columns: 1fr;
-    margin-top: 1.6rem;
-  }
-
-  .cem__item {
-    padding: 1.6rem 0;
-    font-size: 1.8rem;
-  }
-
-  .cem__note {
     margin-top: 2.4rem;
-    font-size: 2rem;
+  }
+
+  .cem__stage {
+    height: 34rem;
+  }
+
+  .cem__svg {
+    width: 100%;
+  }
+
+  .cem__side {
+    padding-top: 2.4rem;
+  }
+
+  .cem-acc__head {
+    height: 5.6rem;
+  }
+
+  .cem-acc__list {
+    padding-left: 4.4rem;
+  }
+
+  .cem-acc__item {
+    font-size: 1.4rem;
+  }
+
+  .cem-slider {
+    margin-top: 4rem;
+  }
+
+  .cem-slider__nav {
+    display: none;
+  }
+
+  .cem-slider__track {
+    gap: 1.6rem;
+    margin-right: calc(var(--gutter) * -1);
+  }
+
+  .cem-slide {
+    width: 26rem;
+  }
+
+  .cem-slide__media {
+    height: 18rem;
   }
 
   /* ---------- contacts.css — Адрес и контакты ---------- */
