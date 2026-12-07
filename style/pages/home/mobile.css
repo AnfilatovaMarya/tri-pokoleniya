@@ -584,12 +584,17 @@
     margin-top: 2.4rem;
   }
 
-  .cem__stage {
-    height: 34rem;
+  .cem__preview {
+    padding-right: 0;
   }
 
-  .cem__svg {
-    width: 100%;
+  .cem__floor-title {
+    font-size: 3.8rem;
+  }
+
+  .cem__stage {
+    height: 30rem;
+    margin-top: 1.6rem;
   }
 
   .cem__side {
@@ -598,10 +603,15 @@
 
   .cem-acc__head {
     height: 5.6rem;
+    gap: 1.2rem;
+  }
+
+  .cem-acc__title {
+    width: 9rem;
   }
 
   .cem-acc__list {
-    padding-left: 4.4rem;
+    padding-left: 0;
   }
 
   .cem-acc__item {

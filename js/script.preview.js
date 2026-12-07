@@ -1149,7 +1149,7 @@ void main(){
     let visible = false;
     const t0 = performance.now();
     const W2 = () => root.clientWidth;
-    const H2 = () => root.clientHeight;
+    const H = () => root.clientHeight;
     const flat = {
       zoom: 1,
       tz: 1,
@@ -1159,7 +1159,7 @@ void main(){
       ty: 0,
       size() {
         const a = (img.naturalWidth || 2) / (img.naturalHeight || 1);
-        let bw = H2() * a, bh = H2();
+        let bw = H() * a, bh = H();
         if (bw < W2() * 1.15) {
           bw = W2() * 1.15;
           bh = bw / a;
@@ -1169,19 +1169,19 @@ void main(){
       clamp() {
         this.tz = Math.min(3, Math.max(1, this.tz));
         const a = (img.naturalWidth || 2) / (img.naturalHeight || 1);
-        let bw = H2() * a, bh = H2();
+        let bw = H() * a, bh = H();
         if (bw < W2() * 1.15) {
           bw = W2() * 1.15;
           bh = bw / a;
         }
         const dw = bw * this.tz, dh = bh * this.tz;
         this.tx = Math.min(0, Math.max(W2() - dw, this.tx));
-        this.ty = Math.min(0, Math.max(H2() - dh, this.ty));
+        this.ty = Math.min(0, Math.max(H() - dh, this.ty));
       },
       center() {
         const [dw, dh] = this.size();
         this.x = this.tx = (W2() - dw) / 2;
-        this.y = this.ty = (H2() - dh) / 2;
+        this.y = this.ty = (H() - dh) / 2;
         this.clamp();
       },
       drag(dx, dy, start) {
@@ -1190,7 +1190,7 @@ void main(){
         this.clamp();
       },
       zoomBy(k) {
-        const cx = W2() / 2, cy = H2() / 2;
+        const cx = W2() / 2, cy = H() / 2;
         const nz = Math.min(3, Math.max(1, this.tz * k));
         const r = nz / this.tz;
         this.tx = cx - (cx - this.tx) * r;
@@ -1215,7 +1215,7 @@ void main(){
         img.style.width = `${dw}px`;
         img.style.height = `${dh}px`;
         img.style.transform = `translate3d(${this.x}px, ${this.y}px, 0)`;
-        return (u, v) => [(this.x + u * dw) / W2(), (this.y + v * dh) / H2()];
+        return (u, v) => [(this.x + u * dw) / W2(), (this.y + v * dh) / H()];
       }
     };
     const FOV_MIN = 26 * Math.PI / 180;
@@ -1264,7 +1264,7 @@ void main(){
       resize() {
         const r = Math.min(window.devicePixelRatio || 1, 2);
         canvas.width = Math.round(W2() * r);
-        canvas.height = Math.round(H2() * r);
+        canvas.height = Math.round(H() * r);
         gl.viewport(0, 0, canvas.width, canvas.height);
         const s = { yaw: 0, pitch: 0, fov: 1.6 };
         for (let i = 0; i < 80 && !this.fits(s); i++) s.fov *= 0.97;
@@ -1276,7 +1276,7 @@ void main(){
         this.cam.fov = this.tgt.fov = this.fovMax;
       },
       drag(dx, dy, start) {
-        const k = this.cam.fov / H2();
+        const k = this.cam.fov / H();
         this.tgt.yaw = start.yaw - dx * k;
         this.tgt.pitch = start.pitch + dy * k;
         this.clamp();
@@ -1404,7 +1404,7 @@ void main(){
           const q = project(p.u, p.v);
           const show = q && q[0] > 0.03 && q[0] < 0.97 && q[1] > 0.06 && q[1] < 0.92;
           p.el.classList.toggle("is-out", !show);
-          if (show) p.el.style.transform = `translate(${q[0] * W2()}px, ${q[1] * H2()}px)`;
+          if (show) p.el.style.transform = `translate(${q[0] * W2()}px, ${q[1] * H()}px)`;
         });
       }
       requestAnimationFrame(frame);
@@ -1558,50 +1558,66 @@ void main(){
   var NS = "http://www.w3.org/2000/svg";
   var ARC = [[718, 262], [700, 282], [640, 288], [585, 300], [535, 322], [495, 355], [462, 395], [440, 430], [425, 465], [412, 500]];
   var BUILDING = [[75, 66], [700, 66], [718, 84], ...ARC, [458, 640], [450, 665], [262, 705], [245, 698], [66, 100]];
-  var CORE = [[290, 66], [400, 66], [400, 282], [330, 300], [290, 300]];
+  var CORES = [
+    { poly: [[290, 66], [400, 66], [400, 282], [330, 300], [290, 300]], icon: "lift", pin: [345, 175] },
+    { poly: [[240, 300], [330, 300], [300, 410], [240, 410]], icon: "wc", pin: [282, 356] }
+  ];
   var TL = [[75, 66], [290, 66], [290, 300], [127, 300], [66, 100]];
   var LW = [[136, 330], [240, 330], [240, 410], [300, 410], [320, 500], [412, 500], [458, 640], [450, 665], [262, 705], [245, 698]];
-  var PLACES = {
-    parking: { f: -1, label: "\u041F\u0430\u0440\u043A\u0438\u043D\u0433", poly: [[136, 330], [240, 330], [240, 410], [300, 410], [330, 300], [400, 282], [555, 282], [535, 322], [495, 355], [462, 395], [440, 430], [425, 465], [412, 500], [458, 640], [450, 665], [262, 705], [245, 698]], pin: [330, 520] },
-    invitro: { f: 1, label: "\u0418\u043D\u0432\u0438\u0442\u0440\u043E", poly: [[75, 66], [180, 66], [180, 235], [108, 235], [66, 100]] },
-    optics: { f: 1, label: "\u041E\u043F\u0442\u0438\u043A\u0430", poly: [[180, 66], [290, 66], [290, 200], [180, 200]] },
-    pharmacy: { f: 1, label: "\u0410\u043F\u0442\u0435\u043A\u0430", poly: [[400, 66], [555, 66], [555, 282], [400, 282]] },
-    cafe: { f: 1, label: "\u041A\u0430\u0444\u0435", poly: [[555, 66], [700, 66], [718, 84], [718, 262], [700, 282], [640, 288], [585, 300], [555, 312]] },
-    mrt: { f: 1, label: "\u041C\u0420\u0422-\u042D\u043A\u0441\u043F\u0435\u0440\u0442", poly: LW, pin: [330, 590] },
-    eye: { f: 2, label: "\u041E\u0444\u0442\u0430\u043B\u044C\u043C\u043E\u043B\u043E\u0433\u0438\u044F", poly: TL },
-    lifemed: { f: 2, label: "LifeMed", poly: [[480, 66], [700, 66], [718, 84], [718, 180], [480, 180]] },
-    cosmo: { f: 2, label: "\u041A\u043E\u0441\u043C\u0435\u0442\u043E\u043B\u043E\u0433\u0438\u044F", poly: [[400, 180], [718, 180], [718, 262], [700, 282], [640, 288], [585, 300], [535, 322], [495, 355], [462, 395], [440, 430], [428, 452], [360, 430], [330, 300], [400, 282]], pin: [520, 250] },
-    psy: { f: 2, label: "\u041F\u0441\u0438\u0445\u043E\u0442\u0435\u0440\u0430\u043F\u0438\u044F", poly: [[136, 330], [240, 330], [240, 410], [300, 410], [360, 430], [428, 452], [425, 465], [412, 500], [458, 640], [450, 665], [262, 705], [245, 698]], pin: [330, 560] },
-    kidsdent: { f: 3, label: "\u0414\u0435\u0442\u0441\u043A\u0430\u044F \u0441\u0442\u043E\u043C\u0430\u0442\u043E\u043B\u043E\u0433\u0438\u044F", poly: [[136, 330], [240, 330], [240, 410], [300, 410], [320, 500], [412, 500], [458, 640], [450, 665], [262, 705], [245, 698]], pin: [330, 590] },
-    rehab: { f: 5, label: "\u0420\u0435\u0430\u0431\u0438\u043B\u0438\u0442\u0430\u0446\u0438\u044F", poly: TL },
-    play: { f: 5, label: "\u0414\u0435\u0442\u0441\u043A\u0430\u044F \u0437\u043E\u043D\u0430", poly: [[400, 66], [560, 66], [560, 170], [400, 170]] },
-    vrt: { f: 5, label: "\u0412\u0420\u0422", poly: [[400, 170], [718, 170], [718, 262], [700, 282], [640, 288], [585, 300], [535, 322], [495, 355], [462, 395], [440, 430], [400, 420], [330, 300], [400, 282]], pin: [540, 240] },
-    tricho: { f: 5, label: "\u0422\u0440\u0438\u0445\u043E\u043B\u043E\u0433\u0438\u044F", poly: [[300, 410], [400, 420], [440, 430], [425, 465], [412, 500], [458, 640], [450, 665], [340, 686], [300, 500]], pin: [370, 560] }
+  var MID_TR = [[400, 66], [700, 66], [718, 84], ...ARC, [320, 500], [300, 410], [330, 300], [400, 282]];
+  var FLOORS = {
+    "5": [
+      { id: "rehab", label: "\u0420\u0435\u0430\u0431\u0438\u043B\u0438\u0442\u0430\u0446\u0438\u044F", poly: TL },
+      { id: "play", label: "\u0414\u0435\u0442\u0441\u043A\u0430\u044F \u0437\u043E\u043D\u0430", poly: [[400, 66], [560, 66], [560, 170], [400, 170]] },
+      { id: "onlog", label: "\xAB\u041E\u043D\u043B\u043E\u0433\xBB", poly: [[560, 66], [700, 66], [718, 84], [718, 170], [560, 170]] },
+      { id: "vrt", label: "\u0412\u0420\u0422", poly: [[400, 170], [718, 170], [718, 262], [700, 282], [640, 288], [585, 300], [535, 322], [495, 355], [462, 395], [440, 430], [400, 420], [330, 300], [400, 282]], pin: [540, 240] },
+      { id: "tricho", label: "\u0422\u0440\u0438\u0445\u043E\u043B\u043E\u0433\u0438\u044F", poly: [[300, 410], [400, 420], [440, 430], [425, 465], [412, 500], [458, 640], [450, 665], [340, 686], [300, 500]], pin: [380, 560] },
+      { id: "para", label: "\u041F\u0430\u0440\u0430\u043C\u0435\u0434\u0438\u0446\u0438\u043D\u0430", poly: [[136, 330], [240, 330], [240, 410], [300, 410], [300, 500], [318, 600], [214, 600]], pin: [250, 480] },
+      { id: "mrtoffice", label: "\u041E\u0444\u0438\u0441 \u041C\u0420\u0422-\u042D\u043A\u0441\u043F\u0435\u0440\u0442", poly: [[214, 600], [318, 600], [340, 686], [262, 705], [245, 698]] }
+    ],
+    "4": [
+      { id: "ours", label: "\u0422\u0440\u0438 \u043F\u043E\u043A\u043E\u043B\u0435\u043D\u0438\u044F", poly: BUILDING, pin: [500, 330], ours: true }
+    ],
+    "3": [
+      { id: "office3", label: "\u041E\u0444\u0438\u0441\u044B", poly: TL },
+      { id: "dent", label: "\u0421\u0442\u043E\u043C\u0430\u0442\u043E\u043B\u043E\u0433\u0438\u044F \xAB\u0422\u0440\u0438 \u043F\u043E\u043A\u043E\u043B\u0435\u043D\u0438\u044F\xBB", poly: MID_TR, pin: [540, 200] },
+      { id: "kidsdent", label: "\u0414\u0435\u0442\u0441\u043A\u0430\u044F \u0441\u0442\u043E\u043C\u0430\u0442\u043E\u043B\u043E\u0433\u0438\u044F", poly: LW, pin: [340, 590] }
+    ],
+    "2": [
+      { id: "eye", label: "\u041E\u0444\u0442\u0430\u043B\u044C\u043C\u043E\u043B\u043E\u0433\u0438\u044F", poly: TL },
+      { id: "office2", label: "\u041E\u0444\u0438\u0441\u044B", poly: [[400, 66], [480, 66], [480, 180], [400, 180]] },
+      { id: "lifemed", label: "LifeMed", poly: [[480, 66], [700, 66], [718, 84], [718, 180], [480, 180]] },
+      { id: "cosmo", label: "\u041A\u043E\u0441\u043C\u0435\u0442\u043E\u043B\u043E\u0433\u0438\u044F", poly: [[400, 180], [718, 180], [718, 262], [700, 282], [640, 288], [585, 300], [535, 322], [495, 355], [462, 395], [440, 430], [428, 452], [360, 430], [330, 300], [400, 282]], pin: [530, 250] },
+      { id: "psy", label: "\u041F\u0441\u0438\u0445\u043E\u0442\u0435\u0440\u0430\u043F\u0438\u044F", poly: [[136, 330], [240, 330], [240, 410], [300, 410], [360, 430], [428, 452], [425, 465], [412, 500], [458, 640], [450, 665], [262, 705], [245, 698]], pin: [340, 570] }
+    ],
+    "1": [
+      { id: "invitro", label: "\u0418\u043D\u0432\u0438\u0442\u0440\u043E", poly: [[75, 66], [180, 66], [180, 235], [108, 235], [66, 100]] },
+      { id: "optics", label: "\u041E\u043F\u0442\u0438\u043A\u0430", poly: [[180, 66], [290, 66], [290, 200], [180, 200]] },
+      { id: "pharmacy", label: "\u0410\u043F\u0442\u0435\u043A\u0430", poly: [[400, 66], [555, 66], [555, 282], [400, 282]] },
+      { id: "cafe", label: "\u041A\u0430\u0444\u0435", poly: [[555, 66], [700, 66], [718, 84], [718, 262], [700, 282], [640, 288], [585, 300], [555, 312]] },
+      { id: "hall", label: "\u0425\u043E\u043B\u043B", poly: [[400, 282], [555, 282], [555, 312], [535, 322], [495, 355], [462, 395], [440, 430], [425, 465], [412, 500], [320, 500], [300, 410], [330, 300]], pin: [390, 400] },
+      { id: "mrt", label: "\u041C\u0420\u0422-\u042D\u043A\u0441\u043F\u0435\u0440\u0442", poly: LW, pin: [340, 590] }
+    ],
+    "-1": [
+      { id: "service", label: "\u0421\u043B\u0443\u0436\u0435\u0431\u043D\u0430\u044F \u0437\u043E\u043D\u0430", poly: [[75, 66], [700, 66], [718, 84], [718, 262], [700, 282], [555, 282], [400, 282], [330, 300], [127, 300], [66, 100]], pin: [560, 160] },
+      { id: "parking", label: "\u041F\u0430\u0440\u043A\u0438\u043D\u0433", poly: [[136, 330], [240, 330], [240, 410], [300, 410], [330, 300], [400, 282], [555, 282], [535, 322], [495, 355], [462, 395], [440, 430], [425, 465], [412, 500], [458, 640], [450, 665], [262, 705], [245, 698]], pin: [360, 520] }
+    ]
   };
-  var FLOORS = [
-    { id: -1, name: "\u22121", l: 0 },
-    { id: 1, name: "1", l: 1 },
-    { id: 2, name: "2", l: 2 },
-    { id: 3, name: "3", l: 3 },
-    { id: 4, name: "4", l: 4, ours: true },
-    { id: 5, name: "5", l: 5 }
-  ];
-  var W = 560;
-  var H = 580;
+  var W = 700;
   var C = [392, 386];
   var ANG = -0.42;
-  var TILT = 0.36;
-  var S = W * 0.84 / 700;
-  var GAP = H * 0.122;
-  var BASE_Y = H - 0.5 * 380 * S * TILT - 8;
-  function proj([x, y], lvl, dz = 0) {
+  var TILT = 0.5;
+  var S = W / 720;
+  var TH = 12;
+  function proj([x, y], dz = 0) {
     const dx = x - C[0];
     const dy = y - C[1];
     const c = Math.cos(ANG);
     const s = Math.sin(ANG);
-    return [W / 2 + (dx * c - dy * s) * S - 20, BASE_Y + (dx * s + dy * c) * S * TILT - lvl * GAP - dz];
+    return [W / 2 + (dx * c - dy * s) * S, 300 + (dx * s + dy * c) * S * TILT - dz];
   }
-  var pts = (poly, lvl, dz) => poly.map((p) => proj(p, lvl, dz).map((v) => v.toFixed(1)).join(",")).join(" ");
+  var pts = (poly, dz) => poly.map((p) => proj(p, dz).map((v) => v.toFixed(1)).join(",")).join(" ");
+  var quad = (a, b, c, d) => [a, b, c, d].map((q) => q.map((v) => v.toFixed(1)).join(",")).join(" ");
   function el(name, attrs, parent) {
     const node = document.createElementNS(NS, name);
     for (const key in attrs) node.setAttribute(key, attrs[key]);
@@ -1629,82 +1645,87 @@ void main(){
     }
     return c;
   }
-  function drawOurs(g, lvl) {
-    const TH = 9;
-    const BL = "#607ed8";
-    const shadow = proj([400, 420], lvl);
-    el("ellipse", { cx: shadow[0], cy: shadow[1] + 14, rx: W * 0.3, ry: W * 0.08, fill: "rgba(96,126,216,.09)", filter: "url(#cem-blur)" }, g);
-    const top = BUILDING.map((p) => proj(p, lvl, TH));
-    const bot = BUILDING.map((p) => proj(p, lvl));
-    BUILDING.forEach((_, i) => {
-      const j = (i + 1) % BUILDING.length;
-      el("polygon", { points: [top[i], top[j], bot[j], bot[i]].map((q) => q.join(",")).join(" "), fill: "#f5f6fc", stroke: "#cdd4f1", "stroke-width": 0.7 }, g);
+  function walls(poly, z0, z1, attrs, parent) {
+    const faces = poly.map((p, i) => {
+      const q = poly[(i + 1) % poly.length];
+      const a = proj(p, z1);
+      const b = proj(q, z1);
+      return { pts: quad(a, b, proj(q, z0), proj(p, z0)), depth: (a[1] + b[1]) / 2 };
     });
-    el("polygon", { points: pts(BUILDING, lvl, TH), fill: "#e2e7f8", stroke: BL, "stroke-width": 1.6, "stroke-linejoin": "round" }, g);
-    let seed = 7;
+    faces.sort((m, n) => m.depth - n.depth).forEach((f) => el("polygon", { points: f.pts, ...attrs }, parent));
+  }
+  function pin(parent, at, z, { label, icon, big, id }) {
+    const base = proj(at, z);
+    const r = big ? 15 : icon ? 12 : 9;
+    const h = big ? 38 : icon ? 30 : 24;
+    const cy = base[1] - h;
+    const g = el("g", { class: "cem-pin" + (big ? " cem-pin--ours" : "") + (icon ? " cem-pin--core" : ""), ...id ? { "data-place": id } : {} }, parent);
+    el("ellipse", { class: "cem-pin__shadow", cx: base[0], cy: base[1], rx: 5, ry: 2.4 }, g);
+    el("line", { class: "cem-pin__stem", x1: base[0], y1: base[1], x2: base[0], y2: cy + r }, g);
+    el("circle", { class: "cem-pin__circle", cx: base[0], cy, r }, g);
+    if (big) {
+      el("path", { class: "cem-pin__mark", d: `M${base[0] - 6} ${cy}h12M${base[0]} ${cy - 6}v12` }, g);
+    } else if (icon === "lift") {
+      el("path", { class: "cem-pin__mark", d: `M${base[0] - 4} ${cy - 1.5}l4-4 4 4M${base[0] - 4} ${cy + 1.5}l4 4 4-4` }, g);
+    } else if (icon === "wc") {
+      el("text", { class: "cem-pin__wc", x: base[0], y: cy + 3.2, "text-anchor": "middle" }, g).textContent = "WC";
+    } else {
+      el("circle", { class: "cem-pin__dot", cx: base[0], cy, r: 3.2 }, g);
+    }
+    if (label) el("text", { class: "cem-pin__label", x: base[0] + r + 7, y: cy + 5 }, g).textContent = label;
+    return g;
+  }
+  function drawFloor(svg, id, places) {
+    const ours = id === "4";
+    const g = el("g", { class: "cem-floor" + (ours ? " cem-floor--ours" : ""), "data-floor": id }, svg);
+    const slab = el("g", { class: "cem-layer", "data-depth": 0 }, g);
+    const mid = el("g", { class: "cem-layer", "data-depth": 0.5 }, g);
+    const top = el("g", { class: "cem-layer", "data-depth": 1 }, g);
+    const rooms = /* @__PURE__ */ new Map();
+    const pins = /* @__PURE__ */ new Map();
+    const sh = proj([392, 430]);
+    el("ellipse", { class: "cem-floor__shadow", cx: sh[0], cy: sh[1] + 30, rx: W * 0.36, ry: W * 0.11 }, slab);
+    walls(BUILDING, 0, TH, { class: "cem-floor__side" }, slab);
+    el("polygon", { class: "cem-floor__top", points: pts(BUILDING, TH) }, slab);
+    let seed = 7 + Number(id.replace("-", "9"));
     const rnd2 = () => {
       seed = (seed * 9301 + 49297) % 233280;
       return seed / 233280;
     };
-    for (let k = 0; k < 70; k++) {
+    for (let k = 0; k < 90; k++) {
       const p = [70 + rnd2() * 650, 66 + rnd2() * 640];
-      if (inside(p, BUILDING) && !inside(p, CORE)) {
-        const d = proj(p, lvl, TH);
-        el("circle", { cx: d[0].toFixed(1), cy: d[1].toFixed(1), r: 1.4, fill: "#a9b6e8" }, g);
+      if (inside(p, BUILDING) && !CORES.some((c) => inside(p, c.poly))) {
+        const d = proj(p, TH);
+        el("circle", { class: "cem-floor__dot", cx: d[0].toFixed(1), cy: d[1].toFixed(1), r: 1.4 }, slab);
       }
     }
-    const CH = 20;
-    const ct = CORE.map((p) => proj(p, lvl, TH + CH));
-    const cb = CORE.map((p) => proj(p, lvl, TH));
-    CORE.forEach((_, i) => {
-      const j = (i + 1) % CORE.length;
-      el("polygon", { points: [ct[i], ct[j], cb[j], cb[i]].map((q) => q.join(",")).join(" "), fill: "#f6f6f6", stroke: "#c3cbee", "stroke-width": 0.7 }, g);
+    if (!ours) {
+      places.forEach((p) => {
+        rooms.set(p.id, el("polygon", { class: "cem-room", points: pts(p.poly, TH), "data-place": p.id }, slab));
+      });
+    }
+    el("polygon", { class: "cem-floor__edge", points: pts(BUILDING, TH) }, slab);
+    CORES.forEach((c) => {
+      walls(c.poly, TH, TH + 26, { class: "cem-core__side" }, mid);
+      el("polygon", { class: "cem-core__top", points: pts(c.poly, TH + 26) }, mid);
     });
-    el("polygon", { points: pts(CORE, lvl, TH + CH), fill: "#fff", stroke: "#b9c3ec", "stroke-width": 0.8 }, g);
-    const pp = proj([470, 330], lvl, TH);
-    const py = pp[1] - 34;
-    el("line", { x1: pp[0], y1: pp[1], x2: pp[0], y2: py + 13, stroke: BL, "stroke-dasharray": "2 3", "stroke-width": 1.2 }, g);
-    el("ellipse", { cx: pp[0], cy: pp[1], rx: 5, ry: 2.4, fill: "rgba(96,126,216,.35)" }, g);
-    el("circle", { cx: pp[0], cy: py, r: 15, fill: "#fff", stroke: BL, "stroke-width": 2 }, g);
-    el("path", { d: `M${pp[0] - 6} ${py}h12M${pp[0]} ${py - 6}v12`, stroke: BL, "stroke-width": 2.2, "stroke-linecap": "round" }, g);
-    el("text", { x: pp[0] + 22, y: py + 6, class: "cem-ours__tag" }, g).textContent = "\u0422\u0440\u0438 \u043F\u043E\u043A\u043E\u043B\u0435\u043D\u0438\u044F";
+    CORES.forEach((c) => pin(top, c.pin, TH + 26, { icon: c.icon }));
+    places.forEach((p) => {
+      pins.set(p.id, pin(top, p.pin || centroid(p.poly), TH, { label: p.label, big: p.ours, id: p.id }));
+    });
+    return { g, rooms, pins, layers: [slab, mid, top] };
   }
-  function build(svg) {
+  function initCemMap() {
+    const root = $("[data-cem-map]");
+    const svg = $("[data-cem-svg]", root || document);
+    if (!root || !svg) return;
+    const title = $("[data-cem-floor-title]", root);
+    const sub = $("[data-cem-floor-sub]", root);
+    const rows = $$("[data-cem-floor]", root);
     svg.textContent = "";
-    el("defs", {}, svg).innerHTML = '<filter id="cem-blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>';
-    const axis = el("g", { class: "cem-axis" }, svg);
-    const lt = proj([345, 175], 5);
-    const lb = proj([345, 175], 0);
-    el("line", { x1: lt[0], y1: lt[1], x2: lb[0], y2: lb[1], stroke: "#c9d0d3", "stroke-dasharray": "2 4" }, axis);
-    const floors = /* @__PURE__ */ new Map();
-    const rooms = /* @__PURE__ */ new Map();
-    const pins = /* @__PURE__ */ new Map();
-    FLOORS.forEach((f) => {
-      const g = el("g", { class: "cem-floor" + (f.ours ? " cem-floor--ours" : ""), "data-floor": f.id }, svg);
-      floors.set(f.id, g);
-      if (f.ours) {
-        drawOurs(g, f.l);
-      } else {
-        el("polygon", { class: "cem-floor__slab", points: pts(BUILDING, f.l) }, g);
-        Object.entries(PLACES).forEach(([id, p]) => {
-          if (p.f !== f.id) return;
-          rooms.set(id, el("polygon", { class: "cem-room", points: pts(p.poly, f.l), "data-place": id }, g));
-        });
-      }
-      const left = BUILDING.reduce((a, b) => proj(b, f.l)[0] < proj(a, f.l)[0] ? b : a);
-      const q = proj(left, f.l, f.ours ? 9 : 0);
-      el("text", { class: "cem-floor__num", x: q[0] - 14, y: q[1] + 4, "text-anchor": "end" }, g).textContent = f.name;
-    });
-    Object.entries(PLACES).forEach(([id, p]) => {
-      const g = floors.get(p.f);
-      const c = proj(p.pin || centroid(p.poly), FLOORS.find((f) => f.id === p.f).l);
-      const pin = el("g", { class: "cem-pin", "data-place": id }, g);
-      el("circle", { class: "cem-pin__dot", cx: c[0].toFixed(1), cy: c[1].toFixed(1), r: 5 }, pin);
-      el("text", { class: "cem-pin__label", x: (c[0] + 10).toFixed(1), y: (c[1] + 4).toFixed(1) }, pin).textContent = p.label;
-      pins.set(id, pin);
-    });
+    const floors = new Map(Object.entries(FLOORS).map(([id, places]) => [id, drawFloor(svg, id, places)]));
     let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
-    svg.querySelectorAll("polygon, text, circle, line").forEach((n) => {
+    svg.querySelectorAll(".cem-floor__top, .cem-core__top, .cem-pin__circle, .cem-pin__label, .cem-floor__side").forEach((n) => {
       const b = n.getBBox();
       x0 = Math.min(x0, b.x);
       y0 = Math.min(y0, b.y);
@@ -1713,37 +1734,14 @@ void main(){
     });
     svg.setAttribute("viewBox", [x0, y0, x1 - x0, y1 - y0].map((v) => v.toFixed(1)).join(" "));
     svg.setAttribute("preserveAspectRatio", "xMinYMid meet");
-    return { floors, rooms, pins, axis };
-  }
-  function initCemMap() {
-    const root = $("[data-cem-map]");
-    const svg = $("[data-cem-svg]", root || document);
-    if (!root || !svg) return;
-    const { floors, rooms, pins, axis } = build(svg);
-    const rows = $$("[data-cem-cat]", root);
-    const placesOf = (row) => $$("[data-cem-place]", row).map((li) => li.dataset.cemPlace);
-    function highlight(row) {
-      const ids = row ? placesOf(row) : [];
-      const active = new Set(ids.map((id) => {
-        var _a;
-        return (_a = PLACES[id]) == null ? void 0 : _a.f;
-      }));
-      floors.forEach((g, f) => g.classList.toggle("is-active", active.has(f)));
-      rooms.forEach((r, id) => r.classList.toggle("is-on", ids.includes(id)));
-      pins.forEach((p, id) => p.classList.toggle("is-on", ids.includes(id)));
-      const few = ids.length <= 3;
-      ids.forEach((id) => {
-        var _a;
-        return (_a = pins.get(id)) == null ? void 0 : _a.classList.toggle("is-hover", few);
-      });
-    }
-    function hoverPlace(id, on) {
-      var _a, _b, _c;
-      const row = rows.find((r) => r.classList.contains("is-open"));
-      const few = row ? placesOf(row).length <= 3 : false;
-      (_a = rooms.get(id)) == null ? void 0 : _a.classList.toggle("is-hover", on);
-      (_b = pins.get(id)) == null ? void 0 : _b.classList.toggle("is-hover", on || few);
-      (_c = $(`[data-cem-place="${id}"]`, root)) == null ? void 0 : _c.classList.toggle("is-hover", on);
+    let current = null;
+    function show(id) {
+      var _a;
+      current = floors.get(id) || floors.get("4");
+      floors.forEach((f, key) => f.g.classList.toggle("is-current", key === id));
+      const row = rows.find((r) => r.dataset.cemFloor === id);
+      if (title) title.textContent = ((_a = $(".cem-acc__title", row)) == null ? void 0 : _a.textContent) || "";
+      if (sub) sub.textContent = (row == null ? void 0 : row.dataset.cemSub) || "";
     }
     function open2(row) {
       rows.forEach((r) => {
@@ -1751,47 +1749,46 @@ void main(){
         r.classList.toggle("is-open", isIt);
         $(".cem-acc__head", r).setAttribute("aria-expanded", String(isIt));
       });
-      highlight(row);
+      show(row.dataset.cemFloor);
+    }
+    function hoverPlace(id, on) {
+      var _a;
+      floors.forEach((f) => {
+        var _a2, _b;
+        (_a2 = f.rooms.get(id)) == null ? void 0 : _a2.classList.toggle("is-hover", on);
+        (_b = f.pins.get(id)) == null ? void 0 : _b.classList.toggle("is-hover", on);
+      });
+      (_a = $(`[data-cem-place="${id}"]`, root)) == null ? void 0 : _a.classList.toggle("is-hover", on);
     }
     rows.forEach((row) => {
       $(".cem-acc__head", row).addEventListener("click", () => {
-        open2(row.classList.contains("is-open") ? null : row);
+        if (!row.classList.contains("is-open")) open2(row);
       });
     });
     $$("[data-cem-place]", root).forEach((li) => {
       li.addEventListener("mouseenter", () => hoverPlace(li.dataset.cemPlace, true));
       li.addEventListener("mouseleave", () => hoverPlace(li.dataset.cemPlace, false));
     });
-    rooms.forEach((r, id) => {
-      r.addEventListener("mouseenter", () => {
-        if (r.closest(".cem-floor.is-active") && r.classList.contains("is-on")) hoverPlace(id, true);
+    floors.forEach((f) => {
+      f.rooms.forEach((r, id) => {
+        r.addEventListener("mouseenter", () => hoverPlace(id, true));
+        r.addEventListener("mouseleave", () => hoverPlace(id, false));
       });
-      r.addEventListener("mouseleave", () => hoverPlace(id, false));
-      r.addEventListener("click", () => {
-        const row = rows.find((rw) => placesOf(rw).includes(id));
-        if (row && !row.classList.contains("is-open")) open2(row);
-      });
-      r.style.cursor = "pointer";
     });
-    highlight(rows.find((r) => r.classList.contains("is-open")));
+    open2(rows.find((r) => r.classList.contains("is-open")) || rows.find((r) => r.dataset.cemFloor === "4"));
     if (reducedMotion.matches || !window.matchMedia("(hover: hover)").matches) return;
     const stage = svg.parentElement;
-    const layers = [...floors.entries()].map(([f, g]) => ({ g, depth: FLOORS.find((x) => x.id === f).l - 2.5 }));
-    layers.push({ g: axis, depth: 0 });
-    const target = { x: 0, y: 0, s: 0 };
-    const cur = { x: 0, y: 0, s: 0 };
+    const target = { x: 0, y: 0 };
+    const cur = { x: 0, y: 0 };
     let raf = 0;
     function tick2() {
       cur.x += (target.x - cur.x) * 0.08;
       cur.y += (target.y - cur.y) * 0.08;
-      cur.s += (target.s - cur.s) * 0.08;
-      layers.forEach(({ g, depth }) => {
-        const dx = cur.x * depth * 4;
-        const dy = cur.y * depth * 3 - cur.s * depth * 6;
-        g.setAttribute("transform", `translate(${dx.toFixed(2)} ${dy.toFixed(2)})`);
+      current.layers.forEach((layer) => {
+        const d = Number(layer.dataset.depth);
+        layer.setAttribute("transform", `translate(${(cur.x * (4 + d * 14)).toFixed(2)} ${(cur.y * (2 + d * 9)).toFixed(2)})`);
       });
-      const moving = Math.abs(target.x - cur.x) + Math.abs(target.y - cur.y) + Math.abs(target.s - cur.s) > 1e-3;
-      raf = moving ? requestAnimationFrame(tick2) : 0;
+      raf = Math.abs(target.x - cur.x) + Math.abs(target.y - cur.y) > 1e-3 ? requestAnimationFrame(tick2) : 0;
     }
     const kick = () => {
       if (!raf) raf = requestAnimationFrame(tick2);
@@ -1800,13 +1797,11 @@ void main(){
       const r = stage.getBoundingClientRect();
       target.x = ((e.clientX - r.left) / r.width - 0.5) * 2;
       target.y = ((e.clientY - r.top) / r.height - 0.5) * 2;
-      target.s = 1;
       kick();
     });
     stage.addEventListener("pointerleave", () => {
       target.x = 0;
       target.y = 0;
-      target.s = 0;
       kick();
     });
   }
@@ -1834,7 +1829,7 @@ void main(){
 
   // js/components/optical-align.js
   var SELECTOR = "[data-optical]";
-  var GAP2 = 0.5;
+  var GAP = 0.5;
   var ctx = document.createElement("canvas").getContext("2d");
   function bearing(el2, char) {
     const cs = getComputedStyle(el2);
@@ -1854,7 +1849,7 @@ void main(){
         if (!on) return;
         const char = line.textContent.trim().charAt(0);
         if (!char) return;
-        const shift = GAP2 - bearing(line, char);
+        const shift = GAP - bearing(line, char);
         if (Math.abs(shift) > 0.3) line.style.marginLeft = `${shift.toFixed(2)}px`;
       });
     });
