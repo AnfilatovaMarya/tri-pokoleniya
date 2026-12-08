@@ -414,35 +414,27 @@
     margin-top: 2.4rem;
   }
 
-  .tour__viewer {
+  .tour__video {
     height: 44rem;
     margin: 2.4rem -2rem 0;
   }
 
-  .tour__caption {
+  .tour__play {
     left: 1.2rem;
-    bottom: 1.2rem;
-    padding: .8rem 1.2rem;
-    font-size: 1.3rem;
-  }
-
-  .tour__controls {
     right: 1.2rem;
     bottom: 1.2rem;
-  }
-
-  .tour__ctrl[data-tour-zoom] {
-    display: none;
-  }
-
-  .tour__hint {
-    top: 1.2rem;
-    bottom: auto;
+    gap: 1.2rem;
     font-size: 1.2rem;
   }
 
-  .tour-pin__card {
-    width: 22rem;
+  .tour__play-icon {
+    width: 4.4rem;
+    height: 4.4rem;
+  }
+
+  .contacts__map {
+    height: 12rem;
+    margin-right: 0;
   }
 
   /* ---------- diagnostics.css — Диагностика ---------- */

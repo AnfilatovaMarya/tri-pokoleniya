@@ -30,7 +30,6 @@ import { initParallax } from "./components/parallax.js";
 import { initMagnetic } from "./components/magnetic.js";
 import { initSmoothScroll } from "./components/smooth-scroll.js";
 import { initContrast } from "./components/contrast.js";
-import { initInteriorTour } from "./components/interior-tour.js";
 import { initGallery } from "./components/gallery.js";
 import { initCemMap, initCemSlider } from "./components/cem-map.js";
 import { initOpticalAlign } from "./components/optical-align.js";
@@ -61,7 +60,6 @@ function initApp() {
   initContrast();
   initCemMap();
   initCemSlider();
-  initInteriorTour();
   initGallery();
   initOpticalAlign();
 

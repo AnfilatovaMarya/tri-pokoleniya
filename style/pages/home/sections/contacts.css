@@ -39,3 +39,24 @@
 .contacts__value a:hover {
   color: var(--color-teal);
 }
+
+/* небольшая карта под адресом (SVG с анимированной меткой); клик — Яндекс Карты */
+.contacts__map {
+  display: block;
+  grid-column: 1 / -1;
+  height: 12rem;
+  margin-right: 4rem;
+  overflow: hidden;
+  background: var(--color-bg-soft);
+}
+
+.contacts__map img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s var(--ease);
+}
+
+.contacts__map:hover img {
+  transform: scale(1.04);
+}
