@@ -109,12 +109,6 @@
   overflow: visible;
 }
 
-.cem__hint {
-  margin-top: 2rem;
-  color: #7c8589;
-  font-size: 1.3rem;
-}
-
 /* ---------- список этажей (в стиле «Направлений»: без подложки и тени) ---------- */
 
 .cem-acc {
@@ -401,6 +395,12 @@
 
 .cem-slider {
   margin-top: 4.8rem;
+}
+
+.cem-slider__title {
+  font-size: 4.2rem; /* как «Что вас беспокоит?» */
+  font-weight: 300;
+  line-height: 5rem;
 }
 
 .cem-slider__head {

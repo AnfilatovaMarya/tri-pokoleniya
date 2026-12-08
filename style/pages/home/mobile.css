@@ -593,6 +593,11 @@
     margin-top: 4rem;
   }
 
+  .cem-slider__title {
+    font-size: 3rem;
+    line-height: 1.15;
+  }
+
   .cem-slider__nav {
     display: none;
   }
