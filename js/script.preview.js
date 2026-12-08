@@ -1388,7 +1388,12 @@ void main(){
     }
     rows.forEach((row) => {
       $(".cem-acc__head", row).addEventListener("click", () => {
-        if (!row.classList.contains("is-open")) open2(row);
+        if (row.classList.contains("is-open")) {
+          row.classList.remove("is-open");
+          $(".cem-acc__head", row).setAttribute("aria-expanded", "false");
+        } else {
+          open2(row);
+        }
       });
     });
     $$("[data-cem-place]", root).forEach((li) => {

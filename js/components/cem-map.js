@@ -255,8 +255,14 @@ export function initCemMap() {
   }
 
   rows.forEach((row) => {
+    // повторный клик по открытому этажу сворачивает его (схема остаётся на этом этаже)
     $(".cem-acc__head", row).addEventListener("click", () => {
-      if (!row.classList.contains("is-open")) open(row);
+      if (row.classList.contains("is-open")) {
+        row.classList.remove("is-open");
+        $(".cem-acc__head", row).setAttribute("aria-expanded", "false");
+      } else {
+        open(row);
+      }
     });
   });
 
