@@ -145,11 +145,6 @@
   color: var(--fl);
 }
 
-/* у открытого этажа подзаголовок не дублируем — состав виден списком */
-.cem-acc__row.is-open .cem-acc__sub {
-  opacity: 0;
-}
-
 .cem-acc__row.is-open .cem-acc__chevron {
   transform: translate(-2px, 2px) rotate(-135deg);
 }
