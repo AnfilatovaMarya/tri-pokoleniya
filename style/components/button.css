@@ -8,7 +8,7 @@
   justify-content: center;
   gap: 1.4rem;
   width: calc(var(--col) * 2 + 1px); /* ровно от линии до линии сетки */
-  height: 5.4rem;
+  height: 5.8rem; /* единая высота кнопок на сайте — по кнопке «Отправить заявку» */
   padding: 0 2rem;
   overflow: hidden;
   border: 1px solid var(--color-ink);
@@ -56,7 +56,7 @@
 .btn--header { width: 19.9rem; height: 4.8rem; }
 .btn--sm { width: 21.4rem; }
 .btn--md { width: 23.2rem; }
-.btn--form { width: 25rem; height: 5.8rem; }
+.btn--form { width: 25rem; }
 .btn--auto { width: auto; padding: 0 2.8rem; }
 
 /* Квадратная кнопка-иконка (поиск, версия для слабовидящих) */
