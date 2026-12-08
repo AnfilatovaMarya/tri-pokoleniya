@@ -5,7 +5,9 @@
   — Плашки-возможности [.assistant-card] медленно плавают и сдвигаются за курсором
     (data-depth — сила сдвига). Двигаем через CSS-свойство translate,
     чтобы не мешать анимации появления (transform).
-  — Кнопка «Спросить помощника» [data-assistant-ask] открывает меню помощника в углу экрана.
+  — Вопрос помощнику [data-assistant-form]: Enter открывает меню помощника в углу экрана.
+    Микрофон [data-assistant-mic] — голосовой ввод через Web Speech API (Chrome, Safari);
+    где его нет — просто ставит курсор в поле. Теги-симптомы [data-assistant-tag] подставляют текст в поле.
 */
 
 import { $, $$ } from "../utils/dom.js";
@@ -16,10 +18,7 @@ export function initAssistant() {
   const stage = $("[data-assistant]");
   if (!stage) return;
 
-  $("[data-assistant-ask]", stage)?.addEventListener("click", () => {
-    const root = $("[data-messenger]");
-    if (root && !root.classList.contains("is-open")) $("[data-messenger-toggle]")?.click();
-  });
+  initAsk(stage);
 
   if (reducedMotion.matches) return;
 
@@ -84,4 +83,69 @@ export function initAssistant() {
     if (visible) requestAnimationFrame(frame);
     else running = false;
   }
+}
+
+/* ---------- вопрос помощнику ---------- */
+function openHelper() {
+  const root = $("[data-messenger]");
+  if (root && !root.classList.contains("is-open")) $("[data-messenger-toggle]")?.click();
+}
+
+function initAsk(stage) {
+  const form = $("[data-assistant-form]", stage);
+  const input = $("[data-assistant-input]", stage);
+  const mic = $("[data-assistant-mic]", stage);
+  const tags = $$("[data-assistant-tag]", stage);
+  if (!form || !input) return;
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!input.value.trim()) {
+      input.focus();
+      return;
+    }
+    openHelper();
+  });
+
+  tags.forEach((tag) => {
+    tag.addEventListener("click", () => {
+      tags.forEach((t) => t.classList.toggle("is-active", t === tag));
+      input.value = tag.textContent.trim();
+      input.focus();
+    });
+  });
+
+  input.addEventListener("input", () => tags.forEach((t) => t.classList.remove("is-active")));
+
+  const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  let rec = null;
+
+  mic?.addEventListener("click", () => {
+    if (!Recognition) {
+      input.focus();
+      return;
+    }
+    if (rec) {
+      rec.stop();
+      return;
+    }
+    rec = new Recognition();
+    rec.lang = "ru-RU";
+    rec.interimResults = true;
+    rec.onresult = (e) => {
+      input.value = [...e.results].map((r) => r[0].transcript).join(" ");
+    };
+    rec.onend = () => {
+      mic.classList.remove("is-listening");
+      rec = null;
+      if (input.value.trim()) input.focus();
+    };
+    mic.classList.add("is-listening");
+    try {
+      rec.start();
+    } catch {
+      mic.classList.remove("is-listening");
+      rec = null;
+    }
+  });
 }

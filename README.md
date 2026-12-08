@@ -134,7 +134,7 @@ Asset::getInstance()->addString('<script type="module" src="' . SITE_TEMPLATE_PA
 | stats              | включаемая область                                | `data-count` — число для анимации |
 | doctors            | `bitrix:news.list`, инфоблок «Врачи»              | фото, ФИО, специальность, возраст пациентов, направление; первые 4 видимы, остальные листаются |
 | diagnostics        | `bitrix:news.list`, инфоблок «Диагностика»        | |
-| symptoms           | `bitrix:news.list`, инфоблок «Симптомы»           | |
+| assistant (теги «Что вас беспокоит?») | `bitrix:news.list`, инфоблок «Симптомы» | теги внутри экрана помощника |
 | booking            | `bitrix:form.result.new` или свой ajax-обработчик | поля: `name`, `phone`, `who`, `direction`, `agree`; список направлений — из инфоблока |
 | contacts, footer   | включаемые области, `bitrix:menu` (bottom)        | |
 | modal-cem          | включаемая область                                | текст и ссылка на сайт ЦЭМ |

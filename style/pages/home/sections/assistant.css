@@ -75,8 +75,90 @@
   color: #3a3a3a;
 }
 
-.assistant__btn {
+/* Вопрос помощнику — поле в стиле формы записи; длина — по заголовку */
+.assistant__ask {
+  width: 46.8rem;
   margin-top: 3.6rem;
+}
+
+.assistant__control {
+  gap: 1.2rem;
+}
+
+.assistant__mic {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 3.2rem;
+  height: 3.2rem;
+  border-radius: 50%;
+  background: var(--color-teal);
+  color: #fff;
+  transition: background .3s, transform .4s var(--ease);
+}
+
+.assistant__mic .icon {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+.assistant__mic:hover {
+  transform: scale(1.08);
+}
+
+/* идёт запись голоса — пульсирует оранжевым */
+.assistant__mic.is-listening {
+  background: var(--color-orange);
+  animation: assistant-mic 1.2s ease-in-out infinite;
+}
+
+@keyframes assistant-mic {
+  50% { box-shadow: 0 0 0 .8rem rgba(255, 90, 31, .18); }
+}
+
+/* «Что вас беспокоит?» — правая колонка, верх по заголовку */
+.assistant__symptoms {
+  position: absolute;
+  top: 28.2rem;
+  right: 0;
+  z-index: 3;
+  width: calc(var(--col) * 2);
+}
+
+.assistant__symptoms-title {
+  font-size: 4.2rem; /* как подзаголовки в «Центрах компетенций» */
+  font-weight: 300;
+  line-height: 5rem;
+}
+
+.assistant__note {
+  margin-top: 1.6rem;
+}
+
+.assistant__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .8rem;
+  margin-top: 2.4rem;
+}
+
+.assistant__tag {
+  height: 3.6rem;
+  padding: 0 1.6rem;
+  border: 1px solid #cfd6d8;
+  border-radius: 1.8rem;
+  background: #fff;
+  font-size: 1.3rem;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color .3s, color .3s;
+}
+
+.assistant__tag:hover,
+.assistant__tag.is-active {
+  border-color: var(--color-teal);
+  color: var(--color-teal);
 }
 
 /* Плашки */
@@ -94,7 +176,7 @@
 }
 
 .assistant-card--voice {
-  top: 21.1rem;
+  top: 17.4rem;
   left: .6rem;
   width: 36rem;
   height: 8rem;
@@ -102,8 +184,8 @@
 }
 
 .assistant-card--slots {
-  top: 19.1rem;
-  right: 0;
+  top: 50rem;
+  left: -2.4rem;
   width: 33.9rem;
   height: 13.4rem;
   flex-direction: column;
@@ -111,15 +193,7 @@
   justify-content: center;
   gap: 1.2rem;
   padding: 1.6rem 2.2rem;
-  border-top-right-radius: 0;
-}
-
-.assistant-card--booking {
-  top: 67.6rem;
-  left: .6rem;
-  width: 27.2rem;
-  height: 8rem;
-  border-top-right-radius: 0;
+  border-top-left-radius: 0;
 }
 
 .assistant-card--match {
@@ -270,8 +344,27 @@
     line-height: 1.5;
   }
 
-  .assistant__btn {
+  .assistant__ask {
+    width: 100%;
     margin-top: 2.4rem;
+  }
+
+  .assistant__symptoms {
+    position: relative;
+    top: auto;
+    right: auto;
+    order: 1;
+    width: 100%;
+    margin-top: 3.2rem;
+  }
+
+  .assistant__symptoms-title {
+    font-size: 3rem;
+    line-height: 1.15;
+  }
+
+  .assistant-card {
+    order: 2;
   }
 
   .assistant-card {

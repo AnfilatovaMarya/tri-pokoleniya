@@ -261,7 +261,6 @@
         <a class="side-nav__link" href="#tour">Клиника изнутри</a>
         <a class="side-nav__link" href="#diagnostics">Диагностика</a>
         <a class="side-nav__link" href="#assistant">Помощник</a>
-        <a class="side-nav__link" href="#symptoms">Симптомы</a>
         <a class="side-nav__link" href="#cem">ЦЭМ</a>
         <a class="side-nav__link" href="#contacts">Контакты</a>
       </div>
@@ -745,7 +744,34 @@
                 <span class="split-line"><span>сервису с AI</span></span>
               </h2>
               <p class="assistant__text" data-reveal>Расскажите помощнику, что вас беспокоит, а он подберёт врача,<br class="only-desktop"> найдёт свободное время и запишет на приём. Отвечает 24/7</p>
-              <button class="assistant__btn btn" type="button" data-assistant-ask data-reveal>Спросить помощника</button>
+              <!-- Вопрос помощнику: Enter — отправить (открывает помощника), микрофон — голосовой ввод (Web Speech API, если браузер умеет) -->
+              <form class="assistant__ask form" action="" data-assistant-form data-reveal>
+                <label class="form__label" for="assistant-q">Ваш вопрос помощнику</label>
+                <div class="form__control assistant__control">
+                  <button class="assistant__mic" type="button" aria-label="Сказать голосом" data-assistant-mic>
+                    <svg class="icon"><use href="#mic"></use></svg>
+                  </button>
+                  <input class="form__input" id="assistant-q" name="q" type="text" placeholder="Опишите, что вас беспокоит…" autocomplete="off" enterkeyhint="send" data-assistant-input>
+                </div>
+              </form>
+            </div>
+
+            <!-- «Что вас беспокоит?» — частые симптомы; клик подставляет симптом в вопрос помощнику.
+                 Битрикс: bitrix:news.list (инфоблок «Симптомы») -->
+            <div class="assistant__symptoms" data-reveal>
+              <h3 class="assistant__symptoms-title">Что вас беспокоит?</h3>
+              <p class="assistant__note note">
+                <svg class="icon"><use href="#info"></use></svg>
+                <span>Если вы не знаете, к&nbsp;кому обратиться,&nbsp;— начните с&nbsp;симптома.</span>
+              </p>
+              <div class="assistant__tags">
+                <button class="assistant__tag" type="button" data-assistant-tag>Головная боль</button>
+                <button class="assistant__tag" type="button" data-assistant-tag>Боль в спине</button>
+                <button class="assistant__tag" type="button" data-assistant-tag>Боль в животе</button>
+                <button class="assistant__tag" type="button" data-assistant-tag>Кашель и насморк</button>
+                <button class="assistant__tag" type="button" data-assistant-tag>Температура у ребёнка</button>
+                <button class="assistant__tag" type="button" data-assistant-tag>Нарушения цикла</button>
+              </div>
             </div>
 
             <!-- Плашки-возможности. data-depth — насколько сильно плашка сдвигается за курсором -->
@@ -761,21 +787,13 @@
               <span class="assistant-card__doctor">
                 <img class="assistant-card__avatar" src="assets/images/home/assistant-doctor-112.webp" alt="" width="56" height="56" loading="lazy">
                 <span class="assistant-card__txt">
-                  <span class="assistant-card__title">Елена Белова</span>
-                  <span class="assistant-card__sub">Педиатр · свободное время</span>
+                  <span class="assistant-card__title">Запись к врачу</span>
+                  <span class="assistant-card__sub">за 1 минуту, без звонка</span>
                 </span>
               </span>
               <span class="assistant-card__chips">
-                <span class="assistant-card__chip is-active">Сегодня 16:30</span>
+                <span class="assistant-card__chip is-active">Сегодня 18:30</span>
                 <span class="assistant-card__chip">Завтра 10:00</span>
-              </span>
-            </div>
-
-            <div class="assistant-card assistant-card--booking" data-depth="1.5" data-reveal>
-              <span class="assistant-card__icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>
-              <span class="assistant-card__txt">
-                <span class="assistant-card__title">Запись к врачу</span>
-                <span class="assistant-card__sub">за 1 минуту, без звонка</span>
               </span>
             </div>
 
@@ -787,36 +805,6 @@
               </span>
             </div>
 
-          </div>
-        </div>
-      </section>
-
-      <!-- ===================== Что вас беспокоит =====================
-           Битрикс: bitrix:news.list (инфоблок «Симптомы») -->
-      <section class="section symptoms" id="symptoms" data-block="symptoms">
-        <div class="container">
-          <div class="content">
-            <div class="symptoms__line section-line" data-reveal="line"></div>
-            <div class="symptoms__grid">
-              <div>
-                <h2 class="symptoms__title title" data-split data-optical>
-                  <span class="split-line"><span>Что вас</span></span>
-                  <span class="split-line"><span>беспокоит?</span></span>
-                </h2>
-                <p class="symptoms__note note" data-reveal>
-                  <svg class="icon"><use href="#info"></use></svg>
-                  <span>Если вы не знаете к кому обратиться —<br>начните с симптома.</span>
-                </p>
-              </div>
-              <ul class="symptoms__list row-list">
-                <li data-reveal><a class="list-row" href="#booking" data-direction="Неврология"><span class="list-row__num">01</span><span class="list-row__text">Головная боль</span><svg class="icon icon--arrow"><use href="#arrow-right"></use></svg></a></li>
-                <li data-reveal><a class="list-row" href="#booking" data-direction="Неврология"><span class="list-row__num">02</span><span class="list-row__text">Боль в спине</span><svg class="icon icon--arrow"><use href="#arrow-right"></use></svg></a></li>
-                <li data-reveal><a class="list-row" href="#booking" data-direction="Гастроэнтерология"><span class="list-row__num">03</span><span class="list-row__text">Боль в животе</span><svg class="icon icon--arrow"><use href="#arrow-right"></use></svg></a></li>
-                <li data-reveal><a class="list-row" href="#booking" data-direction="Оториноларингология"><span class="list-row__num">04</span><span class="list-row__text">Кашель и насморк</span><svg class="icon icon--arrow"><use href="#arrow-right"></use></svg></a></li>
-                <li data-reveal><a class="list-row" href="#booking" data-direction="Педиатрия"><span class="list-row__num">05</span><span class="list-row__text">Температура у ребёнка</span><svg class="icon icon--arrow"><use href="#arrow-right"></use></svg></a></li>
-                <li data-reveal><a class="list-row" href="#booking" data-direction="Акушерство и гинекология"><span class="list-row__num">06</span><span class="list-row__text">Нарушения цикла</span><svg class="icon icon--arrow"><use href="#arrow-right"></use></svg></a></li>
-              </ul>
-            </div>
           </div>
         </div>
       </section>

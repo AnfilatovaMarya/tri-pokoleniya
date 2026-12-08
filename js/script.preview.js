@@ -446,14 +446,9 @@ void main(){
 
   // js/components/assistant.js
   function initAssistant() {
-    var _a;
     const stage = $("[data-assistant]");
     if (!stage) return;
-    (_a = $("[data-assistant-ask]", stage)) == null ? void 0 : _a.addEventListener("click", () => {
-      var _a2;
-      const root = $("[data-messenger]");
-      if (root && !root.classList.contains("is-open")) (_a2 = $("[data-messenger-toggle]")) == null ? void 0 : _a2.click();
-    });
+    initAsk(stage);
     if (reducedMotion.matches) return;
     const sphereBox = $(".assistant__sphere", stage);
     const canvas = $("[data-assistant-sphere]", stage);
@@ -511,6 +506,64 @@ void main(){
       if (visible) requestAnimationFrame(frame);
       else running = false;
     }
+  }
+  function openHelper() {
+    var _a;
+    const root = $("[data-messenger]");
+    if (root && !root.classList.contains("is-open")) (_a = $("[data-messenger-toggle]")) == null ? void 0 : _a.click();
+  }
+  function initAsk(stage) {
+    const form = $("[data-assistant-form]", stage);
+    const input = $("[data-assistant-input]", stage);
+    const mic = $("[data-assistant-mic]", stage);
+    const tags = $$("[data-assistant-tag]", stage);
+    if (!form || !input) return;
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!input.value.trim()) {
+        input.focus();
+        return;
+      }
+      openHelper();
+    });
+    tags.forEach((tag) => {
+      tag.addEventListener("click", () => {
+        tags.forEach((t) => t.classList.toggle("is-active", t === tag));
+        input.value = tag.textContent.trim();
+        input.focus();
+      });
+    });
+    input.addEventListener("input", () => tags.forEach((t) => t.classList.remove("is-active")));
+    const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let rec = null;
+    mic == null ? void 0 : mic.addEventListener("click", () => {
+      if (!Recognition) {
+        input.focus();
+        return;
+      }
+      if (rec) {
+        rec.stop();
+        return;
+      }
+      rec = new Recognition();
+      rec.lang = "ru-RU";
+      rec.interimResults = true;
+      rec.onresult = (e) => {
+        input.value = [...e.results].map((r) => r[0].transcript).join(" ");
+      };
+      rec.onend = () => {
+        mic.classList.remove("is-listening");
+        rec = null;
+        if (input.value.trim()) input.focus();
+      };
+      mic.classList.add("is-listening");
+      try {
+        rec.start();
+      } catch {
+        mic.classList.remove("is-listening");
+        rec = null;
+      }
+    });
   }
 
   // js/components/hero-video.js
