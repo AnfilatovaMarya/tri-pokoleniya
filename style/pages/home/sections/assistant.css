@@ -132,10 +132,6 @@
   line-height: 5rem;
 }
 
-.assistant__note {
-  margin-top: 1.6rem;
-}
-
 .assistant__tags {
   display: flex;
   flex-wrap: wrap;
