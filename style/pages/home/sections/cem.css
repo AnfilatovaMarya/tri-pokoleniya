@@ -129,12 +129,20 @@
 }
 
 .cem-acc__head:hover .cem-acc__title {
-  color: var(--color-teal);
+  color: var(--fl);
   transform: translateX(.8rem);
 }
 
+.cem-acc__row[data-cem-floor="5"] { --fl: #f07d5c; }
+.cem-acc__row[data-cem-floor="4"] { --fl: #607ed8; }
+.cem-acc__row[data-cem-floor="3"] { --fl: #3fae7e; }
+.cem-acc__row[data-cem-floor="2"] { --fl: #2fb7c1; }
+.cem-acc__row[data-cem-floor="1"] { --fl: #e0a23a; }
+.cem-acc__row[data-cem-floor="-1"] { --fl: #7f8fa6; }
+
+/* открытый этаж в списке — того же цвета, что и на схеме */
 .cem-acc__row.is-open .cem-acc__title {
-  color: var(--color-teal);
+  color: var(--fl);
 }
 
 /* у открытого этажа подзаголовок не дублируем — состав виден списком */
@@ -181,7 +189,7 @@
 }
 
 .cem-acc__item.is-hover {
-  color: var(--color-teal);
+  color: var(--fl);
 }
 
 /* ---------- схема этажа ---------- */
@@ -210,42 +218,46 @@
   transition: opacity .6s .1s, transform .9s .1s var(--ease), visibility 0s;
 }
 
+/* у каждого этажа свой цвет (--fl): так сразу видно, что схема сменилась.
+   Светлые заливки и тени считаются от него через color-mix. */
+.cem-floor[data-floor="5"] { --fl: #f07d5c; }
+.cem-floor[data-floor="4"] { --fl: #607ed8; } /* «Три поколения» — сиреневый, как на странице «О центре» */
+.cem-floor[data-floor="3"] { --fl: #3fae7e; }
+.cem-floor[data-floor="2"] { --fl: #2fb7c1; }
+.cem-floor[data-floor="1"] { --fl: #e0a23a; }
+.cem-floor[data-floor="-1"] { --fl: #7f8fa6; }
+
 .cem-floor__shadow {
-  fill: rgba(47, 183, 193, .1);
+  fill: color-mix(in srgb, var(--fl) 12%, transparent);
   filter: blur(22px);
 }
 
 .cem-floor__top {
-  fill: #eef7f8;
-  stroke: var(--color-teal);
+  fill: color-mix(in srgb, var(--fl) 10%, #fff);
+  stroke: var(--fl);
   stroke-width: 1.4;
   stroke-linejoin: round;
 }
 
 .cem-floor__edge {
   fill: none;
-  stroke: var(--color-teal);
-  stroke-width: 1.4;
+  stroke: var(--fl);
+  stroke-width: 1.5;
   stroke-linejoin: round;
 }
 
-.cem-floor--ours .cem-floor__edge {
-  stroke: #607ed8;
-  stroke-width: 1.6;
-}
-
 .cem-floor__side {
-  fill: #f7fbfb;
-  stroke: #cfe7e9;
+  fill: color-mix(in srgb, var(--fl) 4%, #fff);
+  stroke: color-mix(in srgb, var(--fl) 25%, #fff);
   stroke-width: .7;
 }
 
 .cem-floor__dot {
-  fill: #a8dade;
+  fill: color-mix(in srgb, var(--fl) 45%, #fff);
 }
 
 .cem-room {
-  fill: rgba(47, 183, 193, 0);
+  fill: transparent;
   stroke: #fff;
   stroke-width: 2;
   stroke-linejoin: round;
@@ -253,56 +265,29 @@
 }
 
 .cem-room.is-hover {
-  fill: rgba(47, 183, 193, .22);
-}
-
-/* 4 этаж — «Три поколения»: сиреневый, как на странице «О центре» */
-.cem-floor--ours .cem-floor__shadow {
-  fill: rgba(96, 126, 216, .12);
+  fill: color-mix(in srgb, var(--fl) 24%, transparent);
 }
 
 .cem-floor--ours .cem-floor__top {
   fill: #e2e7f8;
-  stroke: #607ed8;
   stroke-width: 1.6;
-}
-
-.cem-floor--ours .cem-floor__side {
-  fill: #f5f6fc;
-  stroke: #cdd4f1;
-}
-
-.cem-floor--ours .cem-floor__dot {
-  fill: #a9b6e8;
 }
 
 .cem-core__side {
   fill: #f6f7f7;
-  stroke: #cdd6d8;
+  stroke: color-mix(in srgb, var(--fl) 22%, #fff);
   stroke-width: .7;
 }
 
 .cem-core__top {
   fill: #fff;
-  stroke: #c3cdd0;
+  stroke: color-mix(in srgb, var(--fl) 30%, #fff);
   stroke-width: .8;
-}
-
-.cem-floor--ours .cem-core__side {
-  stroke: #c3cbee;
-}
-
-.cem-floor--ours .cem-core__top {
-  stroke: #b9c3ec;
 }
 
 /* метки */
 .cem-pin {
-  --pin: var(--color-teal);
-}
-
-.cem-floor--ours .cem-pin {
-  --pin: #607ed8;
+  --pin: var(--fl);
 }
 
 .cem-pin__shadow {
