@@ -28,11 +28,15 @@
 
 /* «Перейти на сайт ЦЭМ» — небольшая кнопка с логотипом ЦЭМ под схемой, слева */
 .cem__link {
-  display: inline-flex;
+  display: flex;
+  width: fit-content;
   align-items: center;
   gap: 1.2rem;
+  position: absolute;
+  top: 50rem; /* в пустой левый нижний угол схемы, под левым краем плиты этажа */
+  left: 0;
+  z-index: 2;
   height: 4.8rem;
-  margin-top: 2.4rem;
   padding: 0 1.8rem 0 0;
   background: #fff;
   font-size: 1.2rem;
@@ -79,6 +83,7 @@
 }
 
 .cem__preview {
+  position: relative;
   padding-right: 6rem;
 }
 

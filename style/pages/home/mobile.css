@@ -547,6 +547,7 @@
   }
 
   .cem__link {
+    position: static;
     margin-top: 1.6rem;
   }
 
