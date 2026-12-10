@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "Oswald";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("../../assets/fonts/oswald-light.ttf") format("truetype");
+}
+
 /*
   Manrope Variable (200–800), self-hosted. Подмножества: кириллица, латиница, греческий (для «α»).
   Второй источник (data:) — запасной: используется, только если файл шрифта не загрузился,

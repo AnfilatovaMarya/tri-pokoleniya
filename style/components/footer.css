@@ -55,6 +55,20 @@
   color: #555;
 }
 
+.footer__disclaimer {
+  --disclaimer-font-size: calc((100vw - var(--gutter) - var(--gutter)) / 29.5);
+  margin: 0 var(--gutter);
+  padding: 2.4rem 0 3.2rem;
+  color: #b8b8b8;
+  font-family: "Oswald", sans-serif;
+  font-size: var(--disclaimer-font-size);
+  font-weight: 300;
+  font-kerning: none;
+  line-height: 1.1;
+  white-space: nowrap;
+  text-indent: calc(var(--disclaimer-font-size) * -.036);
+}
+
 @media (max-width: 1099.98px) {
   .footer {
     margin-top: 4.8rem;

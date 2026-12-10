@@ -88,6 +88,7 @@
 }
 
 .cem__floor-title {
+  color: var(--fl);
   font-size: 5.8rem;
   font-weight: 300;
   line-height: 1;

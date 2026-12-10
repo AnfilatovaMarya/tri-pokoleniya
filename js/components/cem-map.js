@@ -233,7 +233,10 @@ export function initCemMap() {
     current = floors.get(id) || floors.get("4");
     floors.forEach((f, key) => f.g.classList.toggle("is-current", key === id));
     const row = rows.find((r) => r.dataset.cemFloor === id);
-    if (title) title.textContent = $(".cem-acc__title", row)?.textContent || "";
+    if (title) {
+      title.textContent = $(".cem-acc__title", row)?.textContent || "";
+      title.style.setProperty("--fl", row ? getComputedStyle(row).getPropertyValue("--fl") : "");
+    }
     if (sub) sub.textContent = row?.dataset.cemSub || "";
   }
 
