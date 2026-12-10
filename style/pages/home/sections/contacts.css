@@ -49,6 +49,10 @@
   color: var(--color-teal);
 }
 
+.contacts__route {
+  margin-top: 3rem;
+}
+
 /* карта (SVG с анимированной меткой) между колонками; клик — Яндекс Карты */
 .contacts__map {
   display: block;
