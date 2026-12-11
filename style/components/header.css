@@ -233,6 +233,11 @@
   display: none;
 }
 
+/* Знак ЦЭМ в шапке — только мобильная версия (desktop-знак: cem-badge.css) */
+.header__cem {
+  display: none;
+}
+
 @media (max-width: 1099.98px) {
   .header {
     justify-content: space-between;
@@ -251,6 +256,25 @@
     display: none;
   }
 
+  .header__cem {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 4.4rem;
+    height: 4.4rem;
+    margin-left: auto;
+    background: var(--gradient-cem);
+    color: #fff;
+    font-size: 1.4rem;
+    font-weight: 600;
+    letter-spacing: .02em;
+    transition: filter .3s;
+  }
+
+  .header__cem:hover {
+    filter: brightness(1.12);
+  }
+
   .header__burger {
     display: flex;
     flex-direction: column;
@@ -259,6 +283,7 @@
     gap: .6rem;
     width: 4.4rem;
     height: 4.4rem;
+    margin-left: 1.2rem;
     border: 1px solid var(--color-ink);
     border-radius: .2rem;
   }

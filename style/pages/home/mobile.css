@@ -11,7 +11,7 @@
 
   .hero {
     height: auto;
-    padding-top: 2.8rem;
+    padding-top: 3rem;
   }
 
   .hero .container {
@@ -20,11 +20,12 @@
 
   .hero__title {
     padding-top: 0;
-    margin-bottom: 2.2rem;
+    margin-bottom: 3.6rem;
   }
 
+  /* Знак ЦЭМ на мобильном уехал в шапку (.header__cem) */
   .hero__badge {
-    position: static;
+    display: none;
   }
 
   /* На телефоне порядок: текст → кнопка → видео → подписи → «Подобрать врача» */
@@ -41,13 +42,13 @@
   .hero__lead {
     order: 1;
     margin-top: 0;
-    font-size: 2rem;
-    line-height: 1.4;
+    font-size: 1.8rem;
+    line-height: 1.5;
   }
 
   .hero__cta {
     order: 2;
-    margin: 2.2rem 0 2.6rem;
+    margin: 3.6rem 0 2.6rem;
   }
 
   .hero__media {
@@ -84,6 +85,8 @@
     order: 5;
     width: 100%;
     margin-top: 2.4rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--color-ink);
     font-size: 1.3rem;
     font-weight: 600;
   }
