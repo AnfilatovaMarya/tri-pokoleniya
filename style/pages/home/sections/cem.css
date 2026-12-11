@@ -73,18 +73,17 @@
   transform: translateX(.4rem);
 }
 
-/* ---------- превью этажа слева (5 колонок от линии заголовка), список этажей — по линии текста ---------- */
+/* ---------- превью этажа слева (6 колонок от линии заголовка), список этажей — по линии текста ---------- */
 
 .cem__body {
   display: grid;
-  grid-template-columns: calc(var(--col) * 5) 1fr;
+  grid-template-columns: calc(var(--col) * 6) 1fr;
   align-items: start;
   margin-top: 6.4rem;
 }
 
 .cem__preview {
   position: relative;
-  padding-right: 6rem;
 }
 
 .cem__floor-title {
@@ -253,7 +252,7 @@
 .cem-floor[data-floor="-1"] { --fl: #7f8fa6; }
 
 .cem-floor__shadow {
-  fill: color-mix(in srgb, var(--fl) 12%, transparent);
+  fill: color-mix(in srgb, var(--fl) 5%, transparent);
   filter: blur(22px);
 }
 
