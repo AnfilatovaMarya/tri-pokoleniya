@@ -3,8 +3,7 @@
 
   В <svg data-cem-svg> рисуется превью одного этажа в изометрии: плита, помещения,
   ядро (лифты, санузлы) и метки. Справа список этажей [data-cem-floor] — открытый этаж
-  показывается на превью, по умолчанию 4-й («Три поколения»). Наведение на пункт
-  [data-cem-place] подсвечивает помещение, и наоборот. Мышь над схемой — лёгкий параллакс.
+  показывается на превью, по умолчанию 4-й («Три поколения»). Мышь над схемой — лёгкий параллакс.
 
   Координаты помещений — в системе плана здания (ось y вниз), как на странице «О центре».
 */
@@ -273,14 +272,6 @@ export function initCemMap() {
     show(row.dataset.cemFloor);
   }
 
-  function hoverPlace(id, on) {
-    floors.forEach((f) => {
-      f.rooms.get(id)?.classList.toggle("is-hover", on);
-      f.pins.get(id)?.classList.toggle("is-hover", on);
-    });
-    $(`[data-cem-place="${id}"]`, root)?.classList.toggle("is-hover", on);
-  }
-
   rows.forEach((row) => {
     // повторный клик по открытому этажу сворачивает его (схема остаётся на этом этаже)
     $(".cem-acc__head", row).addEventListener("click", () => {
@@ -290,18 +281,6 @@ export function initCemMap() {
       } else {
         open(row);
       }
-    });
-  });
-
-  $$("[data-cem-place]", root).forEach((li) => {
-    li.addEventListener("mouseenter", () => hoverPlace(li.dataset.cemPlace, true));
-    li.addEventListener("mouseleave", () => hoverPlace(li.dataset.cemPlace, false));
-  });
-
-  floors.forEach((f) => {
-    f.rooms.forEach((r, id) => {
-      r.addEventListener("mouseenter", () => hoverPlace(id, true));
-      r.addEventListener("mouseleave", () => hoverPlace(id, false));
     });
   });
 
