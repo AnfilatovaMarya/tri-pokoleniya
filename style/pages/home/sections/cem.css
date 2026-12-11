@@ -212,6 +212,12 @@
 .cem-acc__item {
   font-size: 1.5rem;
   cursor: default;
+  transition: color .25s;
+}
+
+.cem-acc__item:hover,
+.cem-acc__item.is-highlighted {
+  color: var(--fl);
 }
 
 .cem-acc__item span {
@@ -285,12 +291,23 @@
   stroke: #fff;
   stroke-width: 2;
   stroke-linejoin: round;
+  transition: fill .25s, stroke .25s, stroke-width .25s;
+}
+
+.cem-room.is-highlighted {
+  fill: color-mix(in srgb, var(--fl) 34%, #fff);
+  stroke: var(--fl);
+  stroke-width: 2.5;
 }
 
 
 .cem-floor--ours .cem-floor__top {
   fill: #e2e7f8;
   stroke-width: 1.6;
+}
+
+.cem-floor--ours .cem-floor__top.is-highlighted {
+  fill: color-mix(in srgb, var(--fl) 28%, #fff);
 }
 
 .cem-core__side {
