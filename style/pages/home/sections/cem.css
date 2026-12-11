@@ -371,18 +371,18 @@
 .cem-pin__label {
   fill: var(--color-ink);
   font-family: inherit;
-  font-size: 13px;
-  font-weight: 500;
-  stroke: #fff;
-  stroke-width: 4px;
-  stroke-linejoin: round;
-  paint-order: stroke;
+  font-size: 17px;
+  font-weight: 600;
   transition: fill .3s;
 }
 
 .cem-pin--ours .cem-pin__label {
-  font-size: 17px;
+  font-size: 20px;
   font-weight: 600;
+}
+
+.cem-pin__label-bg {
+  fill: rgb(255 255 255 / 84%);
 }
 
 .cem-pin.is-hover .cem-pin__circle {
