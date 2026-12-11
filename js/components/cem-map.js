@@ -281,12 +281,15 @@ export function initCemMap() {
   $$(".cem-acc__item[data-cem-place]", root).forEach((item) => {
     const highlight = (active) => {
       const floorId = item.closest("[data-cem-floor]")?.dataset.cemFloor;
-      const outline = floors.get(floorId)?.highlights.get(item.dataset.cemPlace);
+      const floor = floors.get(floorId);
+      const outline = floor?.highlights.get(item.dataset.cemPlace);
+      const pin = floor?.pins.get(item.dataset.cemPlace);
       if (outline) {
         outline.classList.toggle("is-highlighted", active);
         outline.setAttribute("fill", active ? "color-mix(in srgb, var(--fl) 34%, #fff)" : "transparent");
         outline.setAttribute("stroke", active ? "var(--fl)" : "transparent");
       }
+      pin?.classList.toggle("is-highlighted", active);
       item.classList.toggle("is-highlighted", active);
     };
     item.addEventListener("mouseenter", () => highlight(true));
