@@ -39,7 +39,7 @@ export function initGenerations() {
 
   const update = () => {
     const max = track.scrollWidth - track.clientWidth - 2;
-    if (prev) prev.disabled = track.scrollLeft <= 2;
+    if (prev) prev.classList.toggle("is-hidden", track.scrollLeft < step());
     if (next) next.disabled = track.scrollLeft >= max;
   };
 

@@ -119,6 +119,7 @@
     margin: 0 -2rem;
     padding: 0 2rem .8rem;
     overflow-x: auto;
+    scroll-behavior: smooth;
     scroll-snap-type: x mandatory;
     scroll-padding: 0 2rem;
     scrollbar-width: none;
@@ -193,18 +194,22 @@
     line-height: 1.45;
   }
 
-  /* уменьшенные карточки (Baby Boom, Alpha): горизонтально, как закладки в ленте */
+  /* Baby Boom и Alpha — вертикальные подписи с краёв ленты, как на десктопе */
+  .generations__item--minor {
+    flex: 0 0 auto;
+  }
+
   .gen-card--minor {
+    display: flex;
+    align-items: center;
     height: 100%;
     min-height: 16rem;
-    border-top: 1px solid #555;
+    border-top: 0;
   }
 
   .gen-card__vertical {
     height: auto;
-    padding-top: 1.6rem;
-    writing-mode: horizontal-tb;
-    transform: none;
+    padding-top: 0;
   }
 
   .gen-card__vname {
@@ -249,6 +254,12 @@
 
   .generations__arrow:disabled {
     opacity: .3;
+    pointer-events: none;
+  }
+
+  /* левая стрелка появляется только после прокрутки на одну карточку */
+  .generations__arrow.is-hidden {
+    opacity: 0;
     pointer-events: none;
   }
 

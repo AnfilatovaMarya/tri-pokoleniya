@@ -581,7 +581,7 @@ void main(){
     });
   }
 
-  // js/components/generations.js
+  // js/components/generations.js?v=gen-slider-v2-20261211
   function initGenerations() {
     const cards = $$("[data-gen-card]");
     if (!cards.length) return;
@@ -615,7 +615,7 @@ void main(){
     };
     const update = () => {
       const max = track.scrollWidth - track.clientWidth - 2;
-      if (prev) prev.disabled = track.scrollLeft <= 2;
+      if (prev) prev.classList.toggle("is-hidden", track.scrollLeft < step2());
       if (next) next.disabled = track.scrollLeft >= max;
     };
     prev == null ? void 0 : prev.addEventListener("click", () => track.scrollBy({ left: -step2() }));
