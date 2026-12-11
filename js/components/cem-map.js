@@ -273,7 +273,7 @@ export function initCemMap() {
     show(row.dataset.cemFloor);
   }
 
-  $(".cem-acc__item[data-cem-place]", root).forEach((item) => {
+  $$(".cem-acc__item[data-cem-place]", root).forEach((item) => {
     const highlight = (active) => {
       const floorId = item.closest("[data-cem-floor]")?.dataset.cemFloor;
       floors.get(floorId)?.rooms.get(item.dataset.cemPlace)?.classList.toggle("is-highlighted", active);
