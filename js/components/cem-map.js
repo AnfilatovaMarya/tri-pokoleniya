@@ -165,7 +165,8 @@ function drawFloor(svg, id, places) {
   const sh = proj([392, 430]);
   el("ellipse", { class: "cem-floor__shadow", cx: sh[0], cy: sh[1] + 30, rx: W * 0.36, ry: W * 0.11 }, slab);
   walls(BUILDING, 0, TH, { class: "cem-floor__side" }, slab);
-  el("polygon", { class: "cem-floor__top", points: pts(BUILDING, TH) }, slab);
+  const floorTop = el("polygon", { class: "cem-floor__top", points: pts(BUILDING, TH) }, slab);
+  if (ours) rooms.set("ours", floorTop);
 
   // фактура — редкие точки по плите
   let seed = 7 + Number(id.replace("-", "9"));
@@ -271,6 +272,16 @@ export function initCemMap() {
     });
     show(row.dataset.cemFloor);
   }
+
+  $(".cem-acc__item[data-cem-place]", root).forEach((item) => {
+    const highlight = (active) => {
+      const floorId = item.closest("[data-cem-floor]")?.dataset.cemFloor;
+      floors.get(floorId)?.rooms.get(item.dataset.cemPlace)?.classList.toggle("is-highlighted", active);
+      item.classList.toggle("is-highlighted", active);
+    };
+    item.addEventListener("mouseenter", () => highlight(true));
+    item.addEventListener("mouseleave", () => highlight(false));
+  });
 
   rows.forEach((row) => {
     // повторный клик по открытому этажу сворачивает его (схема остаётся на этом этаже)
