@@ -146,9 +146,9 @@ function pin(parent, at, z, { label, icon, big, id, labelOffsetY = 0 }) {
     el("circle", { class: "cem-pin__dot", cx: base[0], cy, r: 3.2 }, g);
   }
   if (label) {
-    const text = el("text", { class: "cem-pin__label", x: base[0] + r + 16, y: cy + labelOffsetY, "dominant-baseline": "central" }, g);
-    text.textContent = label;
-    el("rect", { class: "cem-pin__label-bg" }, g);
+    const textX = base[0] + r + 20;
+    el("rect", { class: "cem-pin__label-bg", "data-for-label": id || "", x: textX - 10, y: cy + labelOffsetY - 18, width: 0, height: 36, rx: 18 }, g);
+    el("text", { class: "cem-pin__label", x: textX, y: cy + labelOffsetY, "dominant-baseline": "central" }, g).textContent = label;
   }
   return g;
 }
