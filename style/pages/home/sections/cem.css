@@ -213,27 +213,20 @@
 .cem-acc__item {
   font-size: 1.5rem;
   cursor: default;
-  transition: color .3s;
 }
 
 .cem-acc__item span {
   color: #7c8589;
 }
 
-.cem-acc__item.is-hover {
-  color: var(--fl);
-}
 
 /* ---------- схема этажа ---------- */
 
-/* мышь ловят только помещения */
+/* схема не реагирует на наведение указателя */
 .cem__svg * {
   pointer-events: none;
 }
 
-.cem__svg .cem-room {
-  pointer-events: all;
-}
 
 /* показывается один этаж; смена — плавно, плита «опускается» на место */
 .cem-floor {
@@ -293,12 +286,8 @@
   stroke: #fff;
   stroke-width: 2;
   stroke-linejoin: round;
-  transition: fill .35s;
 }
 
-.cem-room.is-hover {
-  fill: color-mix(in srgb, var(--fl) 24%, transparent);
-}
 
 .cem-floor--ours .cem-floor__top {
   fill: #e2e7f8;
@@ -337,7 +326,6 @@
   fill: #fff;
   stroke: var(--pin);
   stroke-width: 1.6;
-  transition: fill .3s;
 }
 
 .cem-pin--ours .cem-pin__circle {
@@ -385,17 +373,6 @@
   fill: rgb(255 255 255 / 84%);
 }
 
-.cem-pin.is-hover .cem-pin__circle {
-  fill: var(--pin);
-}
-
-.cem-pin.is-hover .cem-pin__dot {
-  fill: #fff;
-}
-
-.cem-pin.is-hover .cem-pin__label {
-  fill: var(--pin);
-}
 
 /* ---------- слайдер «Что такое ЦЭМ» ---------- */
 
