@@ -1457,15 +1457,6 @@ void main(){
       });
       show(row.dataset.cemFloor);
     }
-    function hoverPlace(id, on) {
-      var _a2;
-      floors.forEach((f) => {
-        var _a3, _b;
-        (_a3 = f.rooms.get(id)) == null ? void 0 : _a3.classList.toggle("is-hover", on);
-        (_b = f.pins.get(id)) == null ? void 0 : _b.classList.toggle("is-hover", on);
-      });
-      (_a2 = $(`[data-cem-place="${id}"]`, root)) == null ? void 0 : _a2.classList.toggle("is-hover", on);
-    }
     rows.forEach((row) => {
       $(".cem-acc__head", row).addEventListener("click", () => {
         if (row.classList.contains("is-open")) {
@@ -1474,16 +1465,6 @@ void main(){
         } else {
           open2(row);
         }
-      });
-    });
-    $$("[data-cem-place]", root).forEach((li) => {
-      li.addEventListener("mouseenter", () => hoverPlace(li.dataset.cemPlace, true));
-      li.addEventListener("mouseleave", () => hoverPlace(li.dataset.cemPlace, false));
-    });
-    floors.forEach((f) => {
-      f.rooms.forEach((r, id) => {
-        r.addEventListener("mouseenter", () => hoverPlace(id, true));
-        r.addEventListener("mouseleave", () => hoverPlace(id, false));
       });
     });
     open2(rows.find((r) => r.classList.contains("is-open")) || rows.find((r) => r.dataset.cemFloor === "4"));
