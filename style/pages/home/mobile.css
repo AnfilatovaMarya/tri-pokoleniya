@@ -97,7 +97,7 @@
     margin-right: 1.4rem;
   }
 
-  /* ---------- generations.css — «У каждого возраста свои вопросы к врачу» — карточки поколений с видео ---------- */
+  /* ---------- generations.css — «У каждого возраста свои вопросы к врачу»: карточки — слайдер ---------- */
 
   .generations {
     padding: 5.6rem 0 0;
@@ -107,15 +107,35 @@
     margin-top: 0;
   }
 
-  .generations__list {
-    grid-template-columns: 1fr 1fr;
-    gap: 3.4rem 1.6rem;
-    margin: 2.8rem 0 0;
+  /* лента карточек: горизонтальный слайдер со snap-прокруткой */
+  .generations__slider {
+    position: relative;
+    margin-top: 2.8rem;
   }
 
-  .generations__item--offset,
+  .generations__list {
+    display: flex;
+    gap: 1.6rem;
+    margin: 0 -2rem;
+    padding: 0 2rem .8rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 2rem;
+    scrollbar-width: none;
+  }
+
+  .generations__list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .generations__item {
+    flex: 0 0 78%;
+    scroll-snap-align: start;
+  }
+
+  /* Baby Boom и Alpha — компактные карточки по содержимому */
   .generations__item--minor {
-    margin-top: 0;
+    flex: 0 0 auto;
   }
 
   .gen-card {
@@ -173,58 +193,68 @@
     line-height: 1.45;
   }
 
-  /* уменьшенные карточки на телефоне:
-     Baby Boom — строка на всю ширину над X/Y (подпись горизонтально),
-     Alpha — рядом с Z, подпись вертикально на всю высоту */
-  .generations__item:nth-child(n) {
-    grid-column: auto;
-    justify-self: stretch;
-    width: auto;
-  }
-
-  .generations__item--minor:first-child {
-    grid-column: 1 / -1;
-  }
-
-  .generations__item--minor:last-child {
-    align-self: stretch;
-  }
-
+  /* уменьшенные карточки (Baby Boom, Alpha): горизонтально, как закладки в ленте */
   .gen-card--minor {
-    position: relative;
     height: 100%;
     min-height: 16rem;
+    border-top: 1px solid #555;
   }
 
-  /* вертикальная подпись не влияет на высоту ряда — прижата к низу ячейки рядом с Z */
   .gen-card__vertical {
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    height: max-content;
+    height: auto;
+    padding-top: 1.6rem;
+    writing-mode: horizontal-tb;
+    transform: none;
   }
 
   .gen-card__vname {
-    font-size: 3.2rem;
+    font-size: 2.6rem;
   }
 
   .gen-card__vage {
     font-size: 1.2rem;
   }
 
-  .generations__item--minor:first-child .gen-card {
-    min-height: 0;
+  /* стрелки слайдера: по краям ленты, как у слайдера врачей */
+  .generations__nav {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 1.2rem;
+    transform: translateY(-50%);
+    pointer-events: none;
   }
 
-  .generations__item--minor:first-child .gen-card__vertical {
-    position: static;
-    align-items: baseline;
-    gap: 1.6rem;
-    min-height: 0;
-    padding-top: 1.2rem;
-    border-top: 1px solid #555;
-    writing-mode: horizontal-tb;
-    transform: none;
+  .generations__arrow {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 4.4rem;
+    height: 4.4rem;
+    border: 1px solid var(--color-ink);
+    background: rgba(255, 255, 255, .88);
+    transition: background .4s, color .4s, border-color .4s, opacity .4s;
+  }
+
+  .generations__arrow:hover {
+    background: var(--color-orange);
+    border-color: var(--color-orange);
+    color: #fff;
+  }
+
+  .generations__arrow:disabled {
+    opacity: .3;
+    pointer-events: none;
+  }
+
+  .generations__arrow .icon {
+    width: 1.1rem;
+    height: 2rem;
   }
 
   /* ---------- centers.css — «Центры компетенций» ---------- */

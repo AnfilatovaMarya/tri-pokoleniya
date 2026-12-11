@@ -7,5 +7,5 @@
   На мобильных и планшетах (<1100px) 1rem = 10px.
 */
 
-@import url("./common.css");
-@import url("./pages/home/home.css?v=cem-dent-label-v2-20261211");
+@import url("./common.css?v=gen-slider-v1-20261211");
+@import url("./pages/home/home.css?v=gen-slider-v1-20261211");

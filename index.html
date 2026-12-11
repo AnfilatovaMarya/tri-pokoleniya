@@ -38,8 +38,8 @@
   <link rel="preload" href="assets/fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" type="image/png" href="assets/images/common/favicon.png">
-  <link rel="stylesheet" href="style/style.css?v=cem-dent-label-v2-20261211">
-  <script type="module" src="js/script.js?v=cem-dent-label-v3-20261211"></script>
+  <link rel="stylesheet" href="style/style.css?v=gen-slider-v1-20261211">
+  <script type="module" src="js/script.js?v=gen-slider-v1-20261211"></script>
   <script>
     /* Если страницу открыли с диска двойным кликом (file://), браузер не запускает ES-модули.
        Тогда подключаем ту же логику одним файлом. На сервере эта строка ничего не делает. */
@@ -342,8 +342,9 @@
                Baby Boom и Alpha — второстепенные (gen-card--minor): только название и возраст, вертикально.
                Крупность людей в видео: --zoom (увеличение), --focus (object-position),
                --origin (точка, к которой приближаем) — задаются у .gen-card__media -->
-          <ul class="generations__list">
-            <li class="generations__item generations__item--minor" data-reveal>
+          <div class="generations__slider">
+            <ul class="generations__list" data-gen-slider>
+              <li class="generations__item generations__item--minor" data-reveal>
               <article class="gen-card gen-card--minor" data-gen-card>
                 <div class="gen-card__vertical">
                   <h3 class="gen-card__vname" lang="en">Baby Boom</h3>
@@ -413,7 +414,18 @@
                 </div>
               </article>
             </li>
-          </ul>
+            </ul>
+
+            <!-- Стрелки слайдера: только мобильная версия, листают ленту поколений -->
+            <div class="generations__nav only-mobile">
+              <button class="generations__arrow generations__arrow--prev" type="button" aria-label="Предыдущее поколение" data-gen-prev>
+                <svg class="icon"><use href="#chevron-left"></use></svg>
+              </button>
+              <button class="generations__arrow generations__arrow--next" type="button" aria-label="Следующее поколение" data-gen-next>
+                <svg class="icon"><use href="#chevron-right"></use></svg>
+              </button>
+            </div>
+          </div>
         </div>
       </section>
 

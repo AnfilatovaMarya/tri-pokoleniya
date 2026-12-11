@@ -16,7 +16,7 @@ import { initCemBadge } from "./components/cem-badge.js";
 import { initHeaderSearch } from "./components/header-search.js";
 import { initAssistant } from "./components/assistant.js";
 import { initHeroVideo } from "./components/hero-video.js";
-import { initGenerations } from "./components/generations.js";
+import { initGenerations } from "./components/generations.js?v=gen-slider-v1-20261211";
 import { initTabs } from "./components/tabs.js";
 import { initCounters } from "./components/counters.js";
 import { initDoctorsSlider } from "./components/doctors-slider.js";

@@ -605,6 +605,24 @@ void main(){
         });
       });
     });
+    const track = $("[data-gen-slider]");
+    if (!track) return;
+    const prev = $("[data-gen-prev]");
+    const next = $("[data-gen-next]");
+    const step2 = () => {
+      const card = track.firstElementChild;
+      return card ? card.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0) : 300;
+    };
+    const update = () => {
+      const max = track.scrollWidth - track.clientWidth - 2;
+      if (prev) prev.disabled = track.scrollLeft <= 2;
+      if (next) next.disabled = track.scrollLeft >= max;
+    };
+    prev == null ? void 0 : prev.addEventListener("click", () => track.scrollBy({ left: -step2() }));
+    next == null ? void 0 : next.addEventListener("click", () => track.scrollBy({ left: step2() }));
+    track.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
   }
 
   // js/components/tabs.js
@@ -1233,7 +1251,7 @@ void main(){
     });
   }
 
-  // js/components/cem-map.js
+  // js/components/cem-map.js?v=cem-dent-label-v3-20261211
   var NS = "http://www.w3.org/2000/svg";
   var ARC = [[718, 262], [700, 282], [640, 288], [585, 300], [535, 322], [495, 355], [462, 395], [440, 430], [425, 465], [412, 500]];
   var BUILDING = [[75, 66], [700, 66], [718, 84], ...ARC, [458, 640], [450, 665], [262, 705], [245, 698], [66, 100]];
@@ -1259,7 +1277,7 @@ void main(){
     ],
     "3": [
       { id: "office3", label: "\u041E\u0444\u0438\u0441\u044B", poly: TL },
-      { id: "dent", label: "\u0421\u0442\u043E\u043C\u0430\u0442\u043E\u043B\u043E\u0433\u0438\u044F \xAB\u0422\u0440\u0438 \u043F\u043E\u043A\u043E\u043B\u0435\u043D\u0438\u044F\xBB", poly: MID_TR, pin: [540, 200] },
+      { id: "dent", label: "\u0421\u0442\u043E\u043C\u0430\u0442\u043E\u043B\u043E\u0433\u0438\u044F \xAB\u0422\u0440\u0438 \u043F\u043E\u043A\u043E\u043B\u0435\u043D\u0438\u044F\xBB", poly: MID_TR, pin: [450, 200] },
       { id: "kidsdent", label: "\u0414\u0435\u0442\u0441\u043A\u0430\u044F \u0441\u0442\u043E\u043C\u0430\u0442\u043E\u043B\u043E\u0433\u0438\u044F", poly: LW, pin: [340, 590] }
     ],
     "2": [
@@ -1369,7 +1387,8 @@ void main(){
     const sh = proj([392, 430]);
     el("ellipse", { class: "cem-floor__shadow", cx: sh[0], cy: sh[1] + 30, rx: W * 0.36, ry: W * 0.11 }, slab);
     walls(BUILDING, 0, TH, { class: "cem-floor__side" }, slab);
-    el("polygon", { class: "cem-floor__top", points: pts(BUILDING, TH) }, slab);
+    const floorTop = el("polygon", { class: "cem-floor__top", points: pts(BUILDING, TH) }, slab);
+    if (ours) rooms.set("ours", floorTop);
     let seed = 7 + Number(id.replace("-", "9"));
     const rnd2 = () => {
       seed = (seed * 9301 + 49297) % 233280;
@@ -1387,7 +1406,12 @@ void main(){
         rooms.set(p.id, el("polygon", { class: "cem-room", points: pts(p.poly, TH), "data-place": p.id }, slab));
       });
     }
+    const highlights = /* @__PURE__ */ new Map();
     el("polygon", { class: "cem-floor__edge", points: pts(BUILDING, TH) }, slab);
+    const highlightLayer = el("g", { class: "cem-room-highlights", "aria-hidden": "true" }, slab);
+    places.forEach((p) => {
+      highlights.set(p.id, el("polygon", { class: "cem-room-highlight", points: pts(p.poly, TH), fill: "transparent", stroke: "transparent", "stroke-width": 2.5, "stroke-linejoin": "round" }, highlightLayer));
+    });
     CORES.forEach((c) => {
       walls(c.poly, TH, TH + 26, { class: "cem-core__side" }, mid);
       el("polygon", { class: "cem-core__top", points: pts(c.poly, TH + 26) }, mid);
@@ -1397,7 +1421,7 @@ void main(){
       const labelOffsetY = p.id === "para" ? -24 : p.id === "invitro" ? 12 : 0;
       pins.set(p.id, pin(top, p.pin || centroid(p.poly), TH, { label: p.label, big: p.ours, id: p.id, labelOffsetY }));
     });
-    return { g, rooms, pins, layers: [slab, mid, top] };
+    return { g, rooms, highlights, pins, layers: [slab, mid, top] };
   }
   function initCemMap() {
     var _a;
@@ -1457,6 +1481,24 @@ void main(){
       });
       show(row.dataset.cemFloor);
     }
+    $$(".cem-acc__item[data-cem-place]", root).forEach((item) => {
+      const highlight = (active) => {
+        var _a2;
+        const floorId = (_a2 = item.closest("[data-cem-floor]")) == null ? void 0 : _a2.dataset.cemFloor;
+        const floor = floors.get(floorId);
+        const outline = floor == null ? void 0 : floor.highlights.get(item.dataset.cemPlace);
+        const pin2 = floor == null ? void 0 : floor.pins.get(item.dataset.cemPlace);
+        if (outline) {
+          outline.classList.toggle("is-highlighted", active);
+          outline.setAttribute("fill", active ? "color-mix(in srgb, var(--fl) 34%, #fff)" : "transparent");
+          outline.setAttribute("stroke", active ? "var(--fl)" : "transparent");
+        }
+        pin2 == null ? void 0 : pin2.classList.toggle("is-highlighted", active);
+        item.classList.toggle("is-highlighted", active);
+      };
+      item.addEventListener("mouseenter", () => highlight(true));
+      item.addEventListener("mouseleave", () => highlight(false));
+    });
     rows.forEach((row) => {
       $(".cem-acc__head", row).addEventListener("click", () => {
         if (row.classList.contains("is-open")) {
