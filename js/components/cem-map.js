@@ -194,7 +194,7 @@ function drawFloor(svg, id, places) {
   el("polygon", { class: "cem-floor__edge", points: pts(BUILDING, TH) }, slab);
   const highlightLayer = el("g", { class: "cem-room-highlights", "aria-hidden": "true" }, slab);
   places.forEach((p) => {
-    highlights.set(p.id, el("polygon", { class: "cem-room-highlight", points: pts(p.poly, TH) }, highlightLayer));
+    highlights.set(p.id, el("polygon", { class: "cem-room-highlight", points: pts(p.poly, TH), fill: "transparent", stroke: "transparent", "stroke-width": 2.5, "stroke-linejoin": "round" }, highlightLayer));
   });
 
   // ядро: лифты и санузлы — белые объёмы
@@ -281,7 +281,12 @@ export function initCemMap() {
   $$(".cem-acc__item[data-cem-place]", root).forEach((item) => {
     const highlight = (active) => {
       const floorId = item.closest("[data-cem-floor]")?.dataset.cemFloor;
-      floors.get(floorId)?.highlights.get(item.dataset.cemPlace)?.classList.toggle("is-highlighted", active);
+      const outline = floors.get(floorId)?.highlights.get(item.dataset.cemPlace);
+      if (outline) {
+        outline.classList.toggle("is-highlighted", active);
+        outline.setAttribute("fill", active ? "color-mix(in srgb, var(--fl) 34%, #fff)" : "transparent");
+        outline.setAttribute("stroke", active ? "var(--fl)" : "transparent");
+      }
       item.classList.toggle("is-highlighted", active);
     };
     item.addEventListener("mouseenter", () => highlight(true));
