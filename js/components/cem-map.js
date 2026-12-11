@@ -189,8 +189,13 @@ function drawFloor(svg, id, places) {
     });
   }
 
-  // контур плиты — поверх перегородок
+  // Контуры подсветки рисуются отдельным верхним слоем, поверх линий соседних помещений.
+  const highlights = new Map();
   el("polygon", { class: "cem-floor__edge", points: pts(BUILDING, TH) }, slab);
+  const highlightLayer = el("g", { class: "cem-room-highlights", "aria-hidden": "true" }, slab);
+  places.forEach((p) => {
+    highlights.set(p.id, el("polygon", { class: "cem-room-highlight", points: pts(p.poly, TH) }, highlightLayer));
+  });
 
   // ядро: лифты и санузлы — белые объёмы
   CORES.forEach((c) => {
@@ -205,7 +210,7 @@ function drawFloor(svg, id, places) {
     pins.set(p.id, pin(top, p.pin || centroid(p.poly), TH, { label: p.label, big: p.ours, id: p.id, labelOffsetY }));
   });
 
-  return { g, rooms, pins, layers: [slab, mid, top] };
+  return { g, rooms, highlights, pins, layers: [slab, mid, top] };
 }
 
 export function initCemMap() {
@@ -276,7 +281,7 @@ export function initCemMap() {
   $$(".cem-acc__item[data-cem-place]", root).forEach((item) => {
     const highlight = (active) => {
       const floorId = item.closest("[data-cem-floor]")?.dataset.cemFloor;
-      floors.get(floorId)?.rooms.get(item.dataset.cemPlace)?.classList.toggle("is-highlighted", active);
+      floors.get(floorId)?.highlights.get(item.dataset.cemPlace)?.classList.toggle("is-highlighted", active);
       item.classList.toggle("is-highlighted", active);
     };
     item.addEventListener("mouseenter", () => highlight(true));

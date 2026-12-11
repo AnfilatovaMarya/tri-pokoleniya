@@ -310,6 +310,20 @@
   fill: color-mix(in srgb, var(--fl) 28%, #fff);
 }
 
+.cem-room-highlight {
+  fill: transparent;
+  stroke: transparent;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  pointer-events: none;
+  transition: fill .25s, stroke .25s;
+}
+
+.cem-room-highlight.is-highlighted {
+  fill: color-mix(in srgb, var(--fl) 34%, #fff);
+  stroke: var(--fl);
+}
+
 .cem-core__side {
   fill: #f6f7f7;
   stroke: color-mix(in srgb, var(--fl) 22%, #fff);
