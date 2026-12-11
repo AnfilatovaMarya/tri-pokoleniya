@@ -403,17 +403,11 @@
   fill: rgb(255 255 255 / 84%);
 }
 
-.cem-pin[data-place="pharmacy"] .cem-pin__label-bg,
-.cem-pin[data-place="cafe"] .cem-pin__label-bg,
-.cem-pin[data-place="hall"] .cem-pin__label-bg,
-.cem-pin[data-place="mrt"] .cem-pin__label-bg {
+.cem-pin.is-highlighted .cem-pin__label-bg {
   fill: var(--pin);
 }
 
-.cem-pin[data-place="pharmacy"] .cem-pin__label,
-.cem-pin[data-place="cafe"] .cem-pin__label,
-.cem-pin[data-place="hall"] .cem-pin__label,
-.cem-pin[data-place="mrt"] .cem-pin__label {
+.cem-pin.is-highlighted .cem-pin__label {
   fill: #fff;
 }
 
