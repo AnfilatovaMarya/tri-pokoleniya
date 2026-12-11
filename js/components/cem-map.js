@@ -40,7 +40,7 @@ const FLOORS = {
   ],
   "3": [
     { id: "office3", label: "Офисы", poly: TL },
-    { id: "dent", label: "Стоматология «Три поколения»", poly: MID_TR, pin: [540, 200] },
+    { id: "dent", label: "Стоматология «Три поколения»", poly: MID_TR, pin: [490, 200] },
     { id: "kidsdent", label: "Детская стоматология", poly: LW, pin: [340, 590] }
   ],
   "2": [
