@@ -1333,7 +1333,7 @@ void main(){
     });
     faces.sort((m, n) => m.depth - n.depth).forEach((f) => el("polygon", { points: f.pts, ...attrs }, parent));
   }
-  function pin(parent, at, z, { label, icon, big, id }) {
+  function pin(parent, at, z, { label, icon, big, id, labelOffsetY = 0 }) {
     const base = proj(at, z);
     const r = big ? 15 : icon ? 12 : 9;
     const h = big ? 38 : icon ? 30 : 24;
@@ -1351,7 +1351,11 @@ void main(){
     } else {
       el("circle", { class: "cem-pin__dot", cx: base[0], cy, r: 3.2 }, g);
     }
-    if (label) el("text", { class: "cem-pin__label", x: base[0] + r + 7, y: cy + 5 }, g).textContent = label;
+    if (label) {
+      const text = el("text", { class: "cem-pin__label", x: base[0] + r + 16, y: cy + labelOffsetY, "dominant-baseline": "central" }, g);
+      text.textContent = label;
+      el("rect", { class: "cem-pin__label-bg" }, g);
+    }
     return g;
   }
   function drawFloor(svg, id, places) {
@@ -1390,11 +1394,13 @@ void main(){
     });
     CORES.forEach((c) => pin(top, c.pin, TH + 26, { icon: c.icon }));
     places.forEach((p) => {
-      pins.set(p.id, pin(top, p.pin || centroid(p.poly), TH, { label: p.label, big: p.ours, id: p.id }));
+      const labelOffsetY = p.id === "para" ? -24 : p.id === "invitro" ? 12 : 0;
+      pins.set(p.id, pin(top, p.pin || centroid(p.poly), TH, { label: p.label, big: p.ours, id: p.id, labelOffsetY }));
     });
     return { g, rooms, pins, layers: [slab, mid, top] };
   }
   function initCemMap() {
+    var _a;
     const root = $("[data-cem-map]");
     const svg = $("[data-cem-svg]", root || document);
     if (!root || !svg) return;
@@ -1403,23 +1409,44 @@ void main(){
     const rows = $$("[data-cem-floor]", root);
     svg.textContent = "";
     const floors = new Map(Object.entries(FLOORS).map(([id, places]) => [id, drawFloor(svg, id, places)]));
-    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
-    svg.querySelectorAll(".cem-floor__top, .cem-core__top, .cem-pin__circle, .cem-pin__label, .cem-floor__side").forEach((n) => {
-      const b = n.getBBox();
-      x0 = Math.min(x0, b.x);
-      y0 = Math.min(y0, b.y);
-      x1 = Math.max(x1, b.x + b.width);
-      y1 = Math.max(y1, b.y + b.height);
-    });
-    svg.setAttribute("viewBox", [x0, y0, x1 - x0, y1 - y0].map((v) => v.toFixed(1)).join(" "));
+    function measureLabelsAndViewBox() {
+      const labels = svg.querySelectorAll(".cem-pin__label");
+      labels.forEach((text) => {
+        const box = text.getBBox();
+        const bg = text.previousElementSibling;
+        const x = box.x - 10;
+        const y = box.y - 4;
+        const width = box.width + 20;
+        const height = box.height + 8;
+        bg.setAttribute("x", x);
+        bg.setAttribute("y", y);
+        bg.setAttribute("width", width);
+        bg.setAttribute("height", height);
+        bg.setAttribute("rx", height / 2);
+      });
+      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      svg.querySelectorAll(".cem-floor__top, .cem-core__top, .cem-pin__circle, .cem-pin__label-bg, .cem-floor__side").forEach((n) => {
+        const b = n.getBBox();
+        x0 = Math.min(x0, b.x);
+        y0 = Math.min(y0, b.y);
+        x1 = Math.max(x1, b.x + b.width);
+        y1 = Math.max(y1, b.y + b.height);
+      });
+      svg.setAttribute("viewBox", [x0, y0, x1 - x0, y1 - y0].map((v) => v.toFixed(1)).join(" "));
+    }
+    measureLabelsAndViewBox();
+    (_a = document.fonts) == null ? void 0 : _a.ready.then(measureLabelsAndViewBox);
     svg.setAttribute("preserveAspectRatio", "xMinYMid meet");
     let current = null;
     function show(id) {
-      var _a;
+      var _a2;
       current = floors.get(id) || floors.get("4");
       floors.forEach((f, key) => f.g.classList.toggle("is-current", key === id));
       const row = rows.find((r) => r.dataset.cemFloor === id);
-      if (title) title.textContent = ((_a = $(".cem-acc__title", row)) == null ? void 0 : _a.textContent) || "";
+      if (title) {
+        title.textContent = ((_a2 = $(".cem-acc__title", row)) == null ? void 0 : _a2.textContent) || "";
+        title.style.setProperty("--fl", row ? getComputedStyle(row).getPropertyValue("--fl") : "");
+      }
       if (sub) sub.textContent = (row == null ? void 0 : row.dataset.cemSub) || "";
     }
     function open2(row) {
@@ -1431,13 +1458,13 @@ void main(){
       show(row.dataset.cemFloor);
     }
     function hoverPlace(id, on) {
-      var _a;
+      var _a2;
       floors.forEach((f) => {
-        var _a2, _b;
-        (_a2 = f.rooms.get(id)) == null ? void 0 : _a2.classList.toggle("is-hover", on);
+        var _a3, _b;
+        (_a3 = f.rooms.get(id)) == null ? void 0 : _a3.classList.toggle("is-hover", on);
         (_b = f.pins.get(id)) == null ? void 0 : _b.classList.toggle("is-hover", on);
       });
-      (_a = $(`[data-cem-place="${id}"]`, root)) == null ? void 0 : _a.classList.toggle("is-hover", on);
+      (_a2 = $(`[data-cem-place="${id}"]`, root)) == null ? void 0 : _a2.classList.toggle("is-hover", on);
     }
     rows.forEach((row) => {
       $(".cem-acc__head", row).addEventListener("click", () => {
