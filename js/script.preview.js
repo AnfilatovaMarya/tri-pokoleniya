@@ -609,18 +609,25 @@ void main(){
     if (!track) return;
     const prev = $("[data-gen-prev]");
     const next = $("[data-gen-next]");
+    const primaryCards = () => [...track.children].filter((card) => !card.classList.contains("generations__item--minor"));
+    const currentIndex = () => {
+      const cards = primaryCards();
+      let index = 0;
+      cards.forEach((card, i) => {
+        if (card.offsetLeft <= track.scrollLeft + 2) index = i;
+      });
+      return index;
+    };
     const move = (direction) => {
-      const cards = [...track.children];
-      const current = track.scrollLeft;
-      const target = direction > 0
-        ? cards.find((card) => card.offsetLeft > current + 2)
-        : cards.slice().reverse().find((card) => card.offsetLeft < current - 2);
+      const cards = primaryCards();
+      const target = cards[currentIndex() + direction];
       if (target) track.scrollTo({ left: target.offsetLeft, behavior: "smooth" });
     };
     const update = () => {
-      const max = track.scrollWidth - track.clientWidth - 2;
-      if (prev) prev.classList.toggle("is-hidden", track.scrollLeft <= 2);
-      if (next) next.disabled = track.scrollLeft >= max;
+      const cards = primaryCards();
+      const index = currentIndex();
+      if (prev) prev.classList.toggle("is-hidden", index <= 0);
+      if (next) next.disabled = index >= cards.length - 1;
     };
     prev == null ? void 0 : prev.addEventListener("click", () => move(-1));
     next == null ? void 0 : next.addEventListener("click", () => move(1));
