@@ -33,7 +33,7 @@ export function initGenerations() {
   const prev = $("[data-gen-prev]");
   const next = $("[data-gen-next]");
   const step = () => {
-    const card = track.firstElementChild;
+    const card = track.querySelector(".generations__item:not(.generations__item--minor)") || track.firstElementChild;
     return card ? card.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0) : 300;
   };
 
