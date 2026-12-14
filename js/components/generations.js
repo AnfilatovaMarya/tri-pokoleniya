@@ -35,11 +35,11 @@ export function initGenerations() {
   const primaryCards = () => [...track.children].filter((card) => !card.classList.contains("generations__item--minor"));
   const currentIndex = () => {
     const cards = primaryCards();
-    let index = 0;
-    cards.forEach((card, i) => {
-      if (card.offsetLeft <= track.scrollLeft + 2) index = i;
-    });
-    return index;
+    return cards.reduce((nearest, card, index) => {
+      const nearestDistance = Math.abs(cards[nearest].offsetLeft - track.scrollLeft);
+      const cardDistance = Math.abs(card.offsetLeft - track.scrollLeft);
+      return cardDistance < nearestDistance ? index : nearest;
+    }, 0);
   };
 
   const move = (direction) => {
