@@ -620,7 +620,12 @@ void main(){
     };
     const move = (direction) => {
       const cards = primaryCards();
-      const target = cards[currentIndex() + direction];
+      const index = currentIndex();
+      if (direction < 0 && index === 1) {
+        track.scrollTo({ left: 0, behavior: "smooth" });
+        return;
+      }
+      const target = cards[index + direction];
       if (target) track.scrollTo({ left: target.offsetLeft, behavior: "smooth" });
     };
     const update = () => {
