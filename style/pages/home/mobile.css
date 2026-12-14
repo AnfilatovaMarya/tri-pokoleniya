@@ -271,8 +271,17 @@
   /* ---------- centers.css — «Центры компетенций» ---------- */
 
   .centers {
-    padding-top: 4.8rem;
+    padding-top: 6.4rem;
     padding-bottom: 0;
+  }
+
+  .centers .container::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: var(--gutter);
+    left: var(--gutter);
+    border-top: 1px solid var(--color-line);
   }
 
   .centers__all {
@@ -280,11 +289,11 @@
   }
 
   .centers__lead {
-    margin-top: 0;
+    margin-top: 3.2rem;
   }
 
   .centers__list {
-    margin-top: 2.8rem;
+    margin-top: 4.8rem;
     border-top: 1px solid var(--color-line);
   }
 
