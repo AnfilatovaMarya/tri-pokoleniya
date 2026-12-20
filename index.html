@@ -38,13 +38,13 @@
   <link rel="preload" href="assets/fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" type="image/png" href="assets/images/common/favicon.png">
-  <link rel="stylesheet" href="style/style.css?v=ai-visor-v5-20261220">
-  <script type="module" src="js/script.js?v=ai-visor-v2-20261220"></script>
+  <link rel="stylesheet" href="style/style.css?v=ai-icon-v1-20261220">
+  <script type="module" src="js/script.js?v=ai-icon-v1-20261220"></script>
   <script>
     /* Если страницу открыли с диска двойным кликом (file://), браузер не запускает ES-модули.
        Тогда подключаем ту же логику одним файлом. На сервере эта строка ничего не делает. */
     if (location.protocol === 'file:') {
-      document.write('<script src="js/script.preview.js?v=ai-visor-v2-20261220" defer><\/script>');
+      document.write('<script src="js/script.preview.js?v=ai-icon-v1-20261220" defer><\/script>');
     }
     /* Страховка: если скрипты не запустились за 5 секунд — показываем страницу без анимаций */
     setTimeout(function () {
@@ -1309,12 +1309,100 @@
     </div>
     <!-- Подсказка-напоминание (раз в 2–3 минуты, js/components/ai-orb.js) -->
     <button class="ai-hint" type="button" data-ai-hint tabindex="-1">Спросите меня — помогу записаться к врачу</button>
-    <!-- Стеклянная сфера помощника: рисует WebGL (js/components/ai-sphere.js), оживляет js/components/ai-orb.js.
-         Картинка ai-sphere.webp — заглушка, пока сфера не нарисована или если WebGL недоступен -->
+    <!-- Мини-версия основного помощника; упругие движения и взгляд — js/components/ai-orb.js -->
     <button class="messenger__toggle ai-orb" type="button" aria-label="Помощник клиники и мессенджеры" aria-controls="messenger-list" aria-expanded="false" data-messenger-toggle>
       <span class="ai-orb__body" aria-hidden="true" data-ai-orb>
-        <img class="ai-orb__img" src="assets/images/common/ai-sphere.webp" alt="" width="360" height="360" decoding="async" draggable="false">
-        <canvas class="ai-orb__canvas" data-ai-sphere></canvas>
+        <svg class="ai-orb__bot" viewBox="175 195 904 890" role="img" aria-labelledby="ai-orb-assistant-title" xmlns="http://www.w3.org/2000/svg">
+                        <title id="ai-orb-assistant-title">Помощник клиники</title>
+                        <defs>
+                          <path data-outline id="ai-orb-silhouette" d="M627 228 C859 228 1047 404 1047 622 C1047 840 859 1016 627 1016 C395 1016 207 840 207 622 C207 404 395 228 627 228"/>
+                          <mask id="ai-orb-shell-fade" maskUnits="userSpaceOnUse" x="0" y="0" width="1254" height="1254">
+                            <use href="#ai-orb-silhouette" fill="white" filter="url(#ai-orb-edge-feather)"/>
+                          </mask>
+                          <clipPath id="ai-orb-visor-clip"><path d="M288 600 C294 471 355 412 515 404 C637 396 776 398 853 426 C927 453 959 519 960 613 C960 732 911 785 798 795 C675 806 526 803 436 794 C332 784 278 726 288 600 Z"/></clipPath>
+                          <linearGradient id="ai-orb-glass" x2=".82" y2="1">
+                            <stop stop-color="#7ee9ff"/><stop offset=".27" stop-color="#a8c9f8"/><stop offset=".52" stop-color="#9aa9ed"/><stop offset=".74" stop-color="#7bc9f5"/><stop offset="1" stop-color="#b9a2ff"/>
+                          </linearGradient>
+                          <radialGradient id="ai-orb-cyan"><stop stop-color="#06e2ef"/><stop offset=".56" stop-color="#41e6fb" stop-opacity=".85"/><stop offset="1" stop-color="#4ac9ff" stop-opacity="0"/></radialGradient>
+                          <radialGradient id="ai-orb-peach"><stop stop-color="#ffd8b3"/><stop offset=".54" stop-color="#ffc0a8" stop-opacity=".9"/><stop offset="1" stop-color="#ffc4b7" stop-opacity="0"/></radialGradient>
+                          <radialGradient id="ai-orb-pink"><stop stop-color="#ffdcff"/><stop offset=".55" stop-color="#eab0ff" stop-opacity=".85"/><stop offset="1" stop-color="#d7a4ff" stop-opacity="0"/></radialGradient>
+                          <radialGradient id="ai-orb-blue"><stop stop-color="#147bda"/><stop offset=".61" stop-color="#589cec" stop-opacity=".78"/><stop offset="1" stop-color="#589cec" stop-opacity="0"/></radialGradient>
+                          <linearGradient id="ai-orb-edge" x1="0" y1=".15" x2=".87" y2="1">
+                            <stop stop-color="#52ddff"/><stop offset=".2" stop-color="#fcf1ff"/><stop offset=".41" stop-color="#bcb0f5"/><stop offset=".64" stop-color="#54ccf1"/><stop offset=".83" stop-color="#e4d7ff"/><stop offset="1" stop-color="#ada4ee"/>
+                          </linearGradient>
+                          <linearGradient id="ai-orb-lip-light" x1="0" y1=".22" x2="1" y2=".86">
+                            <stop stop-color="#f8ffff" stop-opacity=".85"/>
+                            <stop offset=".26" stop-color="#fff5ff" stop-opacity=".24"/>
+                            <stop offset=".53" stop-color="#f0efff" stop-opacity=".63"/>
+                            <stop offset=".75" stop-color="#fff" stop-opacity=".08"/>
+                            <stop offset="1" stop-color="#edffff" stop-opacity=".88"/>
+                          </linearGradient>
+                          <linearGradient id="ai-orb-rim" x1="0" y1="0" x2="1" y2="1">
+                            <stop stop-color="#fff" stop-opacity="0"/><stop offset=".19" stop-color="#fff" stop-opacity=".91"/><stop offset=".35" stop-color="#fff" stop-opacity=".24"/><stop offset=".58" stop-color="#fff" stop-opacity=".04"/><stop offset=".78" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity=".12"/>
+                          </linearGradient>
+                          <linearGradient id="ai-orb-sweep" x1="0" y1="1" x2="1" y2="0">
+                            <stop stop-color="#fff" stop-opacity=".12"/><stop offset=".35" stop-color="#fff" stop-opacity=".54"/><stop offset=".75" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity=".30"/>
+                          </linearGradient>
+                          <linearGradient id="ai-orb-frost" x1=".2" y1="0" x2=".68" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#f3f8ff"/></linearGradient>
+                          <linearGradient id="ai-orb-visor-edge" x1=".4" y1="0" x2=".65" y2="1">
+                            <stop stop-color="#fff" stop-opacity=".96"/><stop offset=".49" stop-color="#fff" stop-opacity=".62"/><stop offset="1" stop-color="#e4faff" stop-opacity=".22"/>
+                          </linearGradient>
+                          <filter id="ai-orb-edge-feather" x="-25%" y="-25%" width="150%" height="150%">
+                            <feGaussianBlur stdDeviation="3.2"/>
+                          </filter>
+                          <filter id="ai-orb-aura" x="-35%" y="-35%" width="170%" height="170%"><feGaussianBlur stdDeviation="12"/></filter>
+                          <filter id="ai-orb-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
+                          <filter id="ai-orb-polish" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="2.3"/></filter>
+                          <filter id="ai-orb-glow" x="-70%" y="-100%" width="240%" height="300%">
+                            <feGaussianBlur in="SourceAlpha" stdDeviation="6" result="blur"/>
+                            <feFlood flood-color="#aafffa" flood-opacity=".82"/>
+                            <feComposite in2="blur" operator="in"/>
+                            <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+                          </filter>
+                          <path id="ai-orb-visor-shape" d="M288 600 C294 471 355 412 515 404 C637 396 776 398 853 426 C927 453 959 519 960 613 C960 732 911 785 798 795 C675 806 526 803 436 794 C332 784 278 726 288 600 Z"/>
+                          <path id="ai-orb-eye-shape" d="M-36 22 C-38 6 -29 -25 -17 -39 C-8 -50 7 -51 17 -38 C30 -22 38 6 36 23 C34 38 25 36 14 33 C3 29 -6 29 -18 33 C-31 38 -36 32 -36 22 Z"/>
+                        </defs>
+
+                        <g data-motion>
+                          <use class="glaze" href="#ai-orb-silhouette" fill="none" stroke="url(#ai-orb-edge)" stroke-width="12" filter="url(#ai-orb-aura)" opacity=".32"/>
+                          <g data-body>
+                            <use href="#ai-orb-silhouette" fill="transparent"/>
+                            <g class="glaze" mask="url(#ai-orb-shell-fade)">
+                              <rect x="145" y="165" width="960" height="920" fill="url(#ai-orb-glass)"/>
+                              <g data-light>
+                                <ellipse cx="631" cy="650" rx="415" ry="400" fill="url(#ai-orb-blue)"/>
+                                <ellipse cx="349" cy="375" rx="260" ry="179" fill="url(#ai-orb-cyan)" transform="rotate(-32 349 375)"/>
+                                <ellipse cx="820" cy="365" rx="257" ry="190" fill="url(#ai-orb-peach)" transform="rotate(29 820 365)"/>
+                                <ellipse cx="252" cy="637" rx="190" ry="220" fill="url(#ai-orb-pink)"/>
+                                <ellipse cx="588" cy="863" rx="293" ry="228" fill="url(#ai-orb-cyan)" transform="rotate(-19 588 863)"/>
+                                <ellipse cx="865" cy="850" rx="263" ry="146" fill="url(#ai-orb-pink)" opacity=".74" transform="rotate(-29 865 850)"/>
+                                <ellipse cx="373" cy="925" rx="204" ry="170" fill="url(#ai-orb-pink)" opacity=".7"/>
+                                <ellipse cx="928" cy="617" rx="254" ry="220" fill="url(#ai-orb-cyan)" opacity=".36"/>
+                              </g>
+                              <use href="#ai-orb-silhouette" fill="none" stroke="url(#ai-orb-edge)" stroke-width="48" opacity=".85" filter="url(#ai-orb-soft)"/>
+                              <use href="#ai-orb-silhouette" fill="none" stroke="url(#ai-orb-lip-light)" stroke-width="11" filter="url(#ai-orb-polish)"/>
+                              <path d="M250 570 C267 408 423 258 600 250 C759 242 904 332 973 466 M242 669 C267 794 378 916 482 950 C592 986 657 955 741 905 C821 859 941 865 1002 745" fill="none" stroke="url(#ai-orb-rim)" stroke-width="21" stroke-linecap="round" opacity=".8" filter="url(#ai-orb-soft)"/>
+                              <path d="M241 581 C267 501 322 465 396 409 C445 372 470 324 510 310 C547 298 519 365 472 409 C391 486 294 499 249 635 Z" fill="url(#ai-orb-sweep)" opacity=".87" filter="url(#ai-orb-polish)"/>
+                              <path d="M235 565 C225 623 237 689 284 749 C301 763 307 742 293 713 C263 661 254 620 251 585 C247 567 242 562 235 565 Z" fill="#fffaff" opacity=".9" filter="url(#ai-orb-polish)"/>
+                              <path d="M851 352 C932 395 990 477 998 551 C996 569 984 565 979 545 C961 471 912 410 851 352 Z" fill="#fff8e4" opacity=".73" filter="url(#ai-orb-polish)"/>
+                              <path d="M473 274 C597 225 767 262 862 360 C789 307 674 257 564 268 Z" fill="#fffffb" opacity=".77" filter="url(#ai-orb-polish)"/>
+                              <path d="M328 775 C405 860 489 901 573 882 C646 865 692 827 766 812 C702 852 657 889 578 898 C474 919 377 869 328 775 Z" fill="url(#ai-orb-rim)" opacity=".9" filter="url(#ai-orb-polish)"/>
+
+                              <g data-visor>
+                                <use href="#ai-orb-visor-shape" transform="translate(0 13)" fill="#367bc6" opacity=".36" filter="url(#ai-orb-soft)"/>
+                                <use href="#ai-orb-visor-shape" fill="url(#ai-orb-frost)"/>
+                                <use href="#ai-orb-visor-shape" fill="none" stroke="url(#ai-orb-visor-edge)" stroke-width="2" opacity=".8"/>
+                                <path d="M300 615 C303 490 370 428 507 415 C438 430 383 439 347 479 C312 519 307 576 300 615 Z M748 433 C850 422 900 454 922 529 C910 502 880 490 846 478 C825 457 799 447 748 433 Z" fill="white" opacity=".82" filter="url(#ai-orb-polish)"/>
+                                <path data-orb-mouth d="M578 626 Q627 652 676 626" fill="none" stroke="#1392F2" stroke-width="11" stroke-linecap="round" filter="url(#ai-orb-glow)"/>
+                                <g data-orb-gaze fill="#1392F2">
+                                  <g transform="translate(499 577)"><g data-eye filter="url(#ai-orb-glow)"><use href="#ai-orb-eye-shape"/></g></g>
+                                  <g transform="translate(754 577)"><g data-eye filter="url(#ai-orb-glow)"><use href="#ai-orb-eye-shape"/></g></g>
+                                </g>
+                              </g>
+                            </g>
+                          </g>
+                        </g>
+                      </svg>
       </span>
       <svg class="icon messenger__icon-close"><use href="#close"></use></svg>
     </button>

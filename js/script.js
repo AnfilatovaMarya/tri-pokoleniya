@@ -24,7 +24,7 @@ import { initModals } from "./components/modal.js";
 import { initBookingForm } from "./components/booking-form.js";
 import { initDirectionPrefill } from "./components/direction-prefill.js";
 import { initMessenger } from "./components/messenger.js";
-import { initAiOrb } from "./components/ai-orb.js";
+import { initAiOrb } from "./components/ai-orb.js?v=ai-orb-icon-v1-20261220";
 import { initCursor } from "./components/cursor.js";
 import { initParallax } from "./components/parallax.js";
 import { initMagnetic } from "./components/magnetic.js";

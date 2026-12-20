@@ -74,30 +74,37 @@
   vertical-align: 1px;
 }
 
-/* Тело сферы: холст чуть больше кнопки (сама сфера ≈ размер кнопки).
-   transform задаёт ai-orb.js */
+/* Тело персонажа: transform и взгляд задаёт ai-orb.js */
 .ai-orb__body {
   position: absolute;
-  inset: -14%;
+  inset: -4%;
   display: block;
   pointer-events: none;
   will-change: transform;
 }
 
-.ai-orb__img,
-.ai-orb__canvas {
+.ai-orb__bot {
   position: absolute;
   inset: 0;
   display: block;
   width: 100%;
   height: 100%;
+  overflow: visible;
   user-select: none;
 }
 
-/* когда WebGL нарисовал первый кадр — заглушку прячем */
-.ai-orb__canvas { opacity: 0; }
-.ai-orb__body.is-live .ai-orb__canvas { opacity: 1; }
-.ai-orb__body.is-live .ai-orb__img { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .ai-orb__bot [data-eye] {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ai-orb-blink 5.4s infinite;
+  }
+}
+
+@keyframes ai-orb-blink {
+  0%, 74%, 79.5%, 100% { transform: scaleY(1); }
+  76%, 76.6% { transform: scaleY(.1); }
+}
 
 .ai-orb:focus-visible {
   outline: 2px solid var(--color-teal);
