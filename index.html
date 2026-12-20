@@ -38,13 +38,13 @@
   <link rel="preload" href="assets/fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" type="image/png" href="assets/images/common/favicon.png">
-  <link rel="stylesheet" href="style/style.css?v=ai-icon-v1-20261220">
-  <script type="module" src="js/script.js?v=ai-icon-v1-20261220"></script>
+  <link rel="stylesheet" href="style/style.css?v=cem-flat-v12-20261220">
+  <script type="module" src="js/script.js?v=cem-flat-v12-20261220"></script>
   <script>
     /* Если страницу открыли с диска двойным кликом (file://), браузер не запускает ES-модули.
        Тогда подключаем ту же логику одним файлом. На сервере эта строка ничего не делает. */
     if (location.protocol === 'file:') {
-      document.write('<script src="js/script.preview.js?v=ai-icon-v1-20261220" defer><\/script>');
+      document.write('<script src="js/script.preview.js?v=cem-flat-v12-20261220" defer><\/script>');
     }
     /* Страховка: если скрипты не запустились за 5 секунд — показываем страницу без анимаций */
     setTimeout(function () {
@@ -1023,123 +1023,36 @@
                 <span class="split-line"><span>«Три поколения»</span></span>
                 <span class="split-line"><span>в&nbsp;составе ЦЭМ</span></span>
               </h2>
-            </div>
-
-            <!-- Поэтажная схема ЦЭМ: слева превью выбранного этажа (рисует js/components/cem-map.js,
-                 координаты помещений — там же), справа список этажей. Пункты связаны со схемой через data-cem-place. -->
-            <div class="cem__body" data-cem-map>
-              <div class="cem__preview" data-reveal="fade">
-                <div class="cem__floor-head" aria-live="polite">
-                  <div class="cem__floor-title" data-cem-floor-title>4 этаж</div>
-                  <div class="cem__floor-sub" data-cem-floor-sub>«Три поколения»</div>
-                </div>
-                <div class="cem__stage">
-                  <svg class="cem__svg" data-cem-svg role="img" aria-label="Схема этажа ЦЭМ"></svg>
-                </div>
+              <div class="section-head__aside cem__aside" data-reveal>
+                <p class="cem__lead text-lead">Центр экспертной медицины (ЦЭМ)&nbsp;— самый большой медицинский кластер Санкт-Петербурга. Если нужного специалиста нет у&nbsp;нас, направим к&nbsp;коллегам в&nbsp;том же здании.</p>
                 <a class="cem__link" href="https://cem-cl164407.tw1.ru/" target="_blank" rel="noopener">
                   <span class="cem__link-logo" aria-hidden="true">ЦЭМ</span>
                   <span>Перейти на сайт ЦЭМ</span>
                   <svg class="icon icon--arrow"><use href="#arrow-right"></use></svg>
                 </a>
               </div>
+            </div>
 
-              <div class="cem__side">
-                <div class="cem__aside" data-reveal>
-                  <p class="cem__lead text-lead">Центр экспертной медицины (ЦЭМ)&nbsp;— самый большой медицинский кластер Санкт-Петербурга. Если нужного специалиста нет у&nbsp;нас, направим к&nbsp;коллегам в&nbsp;том же здании.</p>
+            <!-- Лёгкая поэтажная схема ЦЭМ: плоская геометрия без объёма, иконки и подписи
+                 внутри помещений (рисует js/components/cem-map.js), справа переключатель этажей. -->
+            <div class="cem__body" data-cem-map>
+              <div class="cem__preview" data-reveal="fade">
+                <div class="cem__floor-head" aria-live="polite">
+                  <div class="cem__floor-title" data-cem-floor-title>4 Этаж</div>
+                  <div class="cem__floor-sub" data-cem-floor-sub>«Три поколения»</div>
                 </div>
+                <div class="cem__stage">
+                  <svg class="cem__svg" data-cem-svg role="img" aria-label="Схема 4 этажа ЦЭМ"></svg>
+                </div>
+              </div>
 
-                <div class="cem-acc" data-reveal>
-                  <div class="cem-acc__row" data-cem-floor="5" data-cem-sub="Реабилитация, ВРТ, детская зона">
-                    <button class="cem-acc__head" type="button" aria-expanded="false" aria-controls="cem-floor-5" id="cem-floor-5-head">
-                      <span class="cem-acc__title">5 этаж</span>
-                      <span class="cem-acc__sub">Реабилитация, ВРТ, детская зона</span>
-                      <span class="cem-acc__chevron" aria-hidden="true"></span>
-                    </button>
-                    <div class="cem-acc__body" id="cem-floor-5" role="region" aria-labelledby="cem-floor-5-head">
-                      <ul class="cem-acc__list">
-                        <li class="cem-acc__item" data-cem-place="rehab">Клиника реабилитации</li>
-                        <li class="cem-acc__item" data-cem-place="vrt">Клиника ВРТ</li>
-                        <li class="cem-acc__item" data-cem-place="tricho">Клиника трихологии</li>
-                        <li class="cem-acc__item" data-cem-place="para">Кабинеты парамедицины</li>
-                        <li class="cem-acc__item" data-cem-place="play">Детская игровая зона</li>
-                        <li class="cem-acc__item" data-cem-place="onlog">Офис компании «Онлог»</li>
-                        <li class="cem-acc__item" data-cem-place="mrtoffice">Офис «МРТ-Эксперт»</li>
-                      </ul>
-                    </div>
-                  </div>
-                  <div class="cem-acc__row is-open" data-cem-floor="4" data-cem-sub="«Три поколения»">
-                    <button class="cem-acc__head" type="button" aria-expanded="true" aria-controls="cem-floor-4" id="cem-floor-4-head">
-                      <span class="cem-acc__title">4 этаж</span>
-                      <span class="cem-acc__sub">«Три поколения»</span>
-                      <span class="cem-acc__chevron" aria-hidden="true"></span>
-                    </button>
-                    <div class="cem-acc__body" id="cem-floor-4" role="region" aria-labelledby="cem-floor-4-head">
-                      <ul class="cem-acc__list">
-                        <li class="cem-acc__item" data-cem-place="ours">Многопрофильная семейная клиника <span>/ весь этаж</span></li>
-                      </ul>
-                    </div>
-                  </div>
-                  <div class="cem-acc__row" data-cem-floor="3" data-cem-sub="Стоматология">
-                    <button class="cem-acc__head" type="button" aria-expanded="false" aria-controls="cem-floor-3" id="cem-floor-3-head">
-                      <span class="cem-acc__title">3 этаж</span>
-                      <span class="cem-acc__sub">Стоматология</span>
-                      <span class="cem-acc__chevron" aria-hidden="true"></span>
-                    </button>
-                    <div class="cem-acc__body" id="cem-floor-3" role="region" aria-labelledby="cem-floor-3-head">
-                      <ul class="cem-acc__list">
-                        <li class="cem-acc__item" data-cem-place="dent">Стоматология «Три поколения»</li>
-                        <li class="cem-acc__item" data-cem-place="kidsdent">Клиника детской стоматологии</li>
-                        <li class="cem-acc__item" data-cem-place="office3">Управляющая компания и&nbsp;офисы</li>
-                      </ul>
-                    </div>
-                  </div>
-                  <div class="cem-acc__row" data-cem-floor="2" data-cem-sub="Офтальмология, косметология">
-                    <button class="cem-acc__head" type="button" aria-expanded="false" aria-controls="cem-floor-2" id="cem-floor-2-head">
-                      <span class="cem-acc__title">2 этаж</span>
-                      <span class="cem-acc__sub">Офтальмология, косметология</span>
-                      <span class="cem-acc__chevron" aria-hidden="true"></span>
-                    </button>
-                    <div class="cem-acc__body" id="cem-floor-2" role="region" aria-labelledby="cem-floor-2-head">
-                      <ul class="cem-acc__list">
-                        <li class="cem-acc__item" data-cem-place="eye">Клиника офтальмологии «Зрение»</li>
-                        <li class="cem-acc__item" data-cem-place="lifemed">LifeMed&nbsp;— превентивная медицина</li>
-                        <li class="cem-acc__item" data-cem-place="cosmo">Клиника косметологии</li>
-                        <li class="cem-acc__item" data-cem-place="psy">Клиника психотерапии «Династия»</li>
-                        <li class="cem-acc__item" data-cem-place="office2">Офисы</li>
-                      </ul>
-                    </div>
-                  </div>
-                  <div class="cem-acc__row" data-cem-floor="1" data-cem-sub="Анализы, МРТ, аптека, кафе">
-                    <button class="cem-acc__head" type="button" aria-expanded="false" aria-controls="cem-floor-1" id="cem-floor-1-head">
-                      <span class="cem-acc__title">1 этаж</span>
-                      <span class="cem-acc__sub">Анализы, МРТ, аптека, кафе</span>
-                      <span class="cem-acc__chevron" aria-hidden="true"></span>
-                    </button>
-                    <div class="cem-acc__body" id="cem-floor-1" role="region" aria-labelledby="cem-floor-1-head">
-                      <ul class="cem-acc__list">
-                        <li class="cem-acc__item" data-cem-place="invitro">Пункт забора анализов «Инвитро»</li>
-                        <li class="cem-acc__item" data-cem-place="mrt">Центр рентгенологии «МРТ-Эксперт»</li>
-                        <li class="cem-acc__item" data-cem-place="pharmacy">Аптека «Фармсервис»</li>
-                        <li class="cem-acc__item" data-cem-place="optics">Салон оптики «Зрение»</li>
-                        <li class="cem-acc__item" data-cem-place="cafe">Кафе для посетителей</li>
-                        <li class="cem-acc__item" data-cem-place="hall">Холл, ресепшен и&nbsp;гардероб</li>
-                      </ul>
-                    </div>
-                  </div>
-                  <div class="cem-acc__row" data-cem-floor="-1" data-cem-sub="Паркинг">
-                    <button class="cem-acc__head" type="button" aria-expanded="false" aria-controls="cem-floor--1" id="cem-floor--1-head">
-                      <span class="cem-acc__title">−1 этаж</span>
-                      <span class="cem-acc__sub">Паркинг</span>
-                      <span class="cem-acc__chevron" aria-hidden="true"></span>
-                    </button>
-                    <div class="cem-acc__body" id="cem-floor--1" role="region" aria-labelledby="cem-floor--1-head">
-                      <ul class="cem-acc__list">
-                        <li class="cem-acc__item" data-cem-place="parking">Подземный паркинг</li>
-                        <li class="cem-acc__item" data-cem-place="service">Служебные помещения</li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
+              <div class="cem__floors" role="group" aria-label="Выбор этажа" data-reveal="fade">
+                <button class="cem-floor-btn" type="button" data-cem-floor-btn="5" aria-pressed="false" aria-label="5 этаж"><span>5</span></button>
+                <button class="cem-floor-btn is-active" type="button" data-cem-floor-btn="4" aria-pressed="true" aria-label="4 этаж"><span>4</span></button>
+                <button class="cem-floor-btn" type="button" data-cem-floor-btn="3" aria-pressed="false" aria-label="3 этаж"><span>3</span></button>
+                <button class="cem-floor-btn" type="button" data-cem-floor-btn="2" aria-pressed="false" aria-label="2 этаж"><span>2</span></button>
+                <button class="cem-floor-btn" type="button" data-cem-floor-btn="1" aria-pressed="false" aria-label="1 этаж"><span>1</span></button>
+                <button class="cem-floor-btn" type="button" data-cem-floor-btn="-1" aria-pressed="false" aria-label="−1 этаж"><span>−1</span></button>
               </div>
             </div>
 
