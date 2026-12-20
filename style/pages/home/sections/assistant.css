@@ -172,10 +172,10 @@
 .assistant-hello {
   position: absolute;
   top: 3.6rem;
-  left: 15.3rem;
+  left: 3.5rem;
   z-index: 3;
   padding: 1.4rem 2.8rem;
-  border-radius: 2.8rem 2.8rem .5rem 2.8rem;
+  border-radius: 2.8rem 2.8rem 0 2.8rem;
   background: #fff;
   box-shadow: -1.2rem 1.2rem 3.2rem rgba(64, 80, 90, .1);
   font-size: 2rem;
