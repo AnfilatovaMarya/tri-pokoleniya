@@ -198,7 +198,7 @@
 }
 
 .assistant-card--voice {
-  top: 51rem;
+  top: 57rem;
   left: 41.7rem;
   width: 28.5rem;
   height: 8rem;
@@ -207,7 +207,7 @@
 
 .assistant-card--slots {
   top: 44.8rem;
-  left: 2.8rem;
+  left: -14rem;
   width: 30.6rem;
   min-height: 13.2rem;
   flex-direction: column;
