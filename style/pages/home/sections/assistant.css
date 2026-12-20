@@ -1,88 +1,112 @@
 /*
-  «Помощь по сервису с AI» — презентация помощника клиники.
-  Десктоп: сцена-холст, элементы расставлены по макету (координаты от левого края контента).
-  Сфера — WebGL, сверху белый размытый круг-градиент, на нём текст.
-  Плашки двигает js/components/assistant.js (свойство translate: плавание + сдвиг за курсором).
+  «Помощь по сервису с AI» — новый экран помощника.
+  Десктоп: слева персонаж и плавающие сообщения, справа заголовок, вопрос и теги.
+  Плавание и параллакс сообщений — js/components/assistant.js (CSS translate, data-depth).
+  Анимация персонажа — js/components/ai-visor.js.
 */
+
+.assistant {
+  overflow-x: clip;
+}
 
 .assistant__stage {
   position: relative;
-  height: 95.4rem; /* линия следующего экрана — на месте нижней линии макета */
+  height: 78rem;
 }
 
 .assistant__line {
   position: absolute;
-  top: 5.9rem;
-  left: 44.7rem;
-  right: calc(var(--gutter) * -1);
+  top: 6rem;
+  left: 74.5rem;
+  right: 0;
 }
 
-/* Сфера: холст 92rem, сама сфера ≈ 72rem (центр — как на макете) */
-.assistant__sphere {
-  position: absolute;
-  top: 5.25rem;
-  left: 6.85rem;
-  width: 92rem;
-  height: 92rem;
-  pointer-events: none;
-}
-
-.assistant__sphere-img,
-.assistant__canvas {
+.assistant__scene {
   position: absolute;
   inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.assistant__visual {
+  position: absolute;
+  top: -9.2rem;
+  left: 2.6rem;
+  width: 78rem;
+  height: 78rem;
+  pointer-events: none;
+}
+
+.assistant__visual::before {
+  content: "";
+  position: absolute;
+  inset: 8%;
+  background: radial-gradient(ellipse at 62% 72%, rgba(47, 222, 236, .32) 0%, rgba(121, 229, 248, .18) 38%, rgba(255, 255, 255, 0) 72%);
+  filter: blur(2rem);
+  pointer-events: none;
+}
+
+.ai-visor {
+  position: relative;
+  z-index: 1;
+  display: block;
   width: 100%;
   height: 100%;
+  overflow: visible;
 }
 
-.assistant__sphere-img {
-  inset: 10.6%;
-  width: 78.8%;
-  height: 78.8%;
+.ai-visor [data-body] {
+  touch-action: pan-y;
+  pointer-events: auto;
 }
 
-.assistant__canvas { opacity: 0; transition: opacity .6s; }
-.assistant__sphere.is-live .assistant__canvas { opacity: 1; }
-.assistant__sphere.is-live .assistant__sphere-img { opacity: 0; }
-
-/* Белый градиент поверх правой части сферы — под текстом */
-.assistant__veil {
-  position: absolute;
-  top: 7rem;
-  left: 22.8rem;
-  width: 76rem;
-  height: 76rem;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, #fff 0%, #fff 66%, rgba(255, 255, 255, .8) 80%, rgba(255, 255, 255, 0) 100%);
+.ai-visor .glaze {
   pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ai-visor [data-eye] {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ai-visor-blink 5.4s infinite;
+  }
+}
+
+@keyframes ai-visor-blink {
+  0%, 74%, 79.5%, 100% { transform: scaleY(1); }
+  76%, 76.6% { transform: scaleY(.1); }
 }
 
 .assistant__body {
   position: absolute;
-  top: 28.2rem;
-  left: 44.7rem;
+  top: 11.4rem;
+  left: 74.5rem;
+  right: 0;
   z-index: 2;
 }
 
 .assistant__title {
-  margin-left: -.4rem;
+  margin-left: 0;
 }
 
 .assistant__text {
-  margin-top: 3.3rem;
+  margin-top: 3.2rem;
   font-size: 1.5rem;
   line-height: 2.3rem;
   color: #3a3a3a;
 }
 
-/* Вопрос помощнику — поле в стиле формы записи; длина — по заголовку */
 .assistant__ask {
   width: 46.8rem;
-  margin-top: 3.6rem;
+  margin-top: 3.2rem;
 }
 
 .assistant__control {
-  gap: 1.2rem;
+  gap: 1.4rem;
+}
+
+.assistant__ask .form__input {
+  font-size: 1.5rem;
 }
 
 .assistant__mic {
@@ -107,7 +131,6 @@
   transform: scale(1.08);
 }
 
-/* идёт запись голоса — пульсирует оранжевым */
 .assistant__mic.is-listening {
   background: var(--color-orange);
   animation: assistant-mic 1.2s ease-in-out infinite;
@@ -117,38 +140,26 @@
   50% { box-shadow: 0 0 0 .8rem rgba(255, 90, 31, .18); }
 }
 
-/* «Что вас беспокоит?» — правая колонка, верх по заголовку */
-.assistant__symptoms {
-  position: absolute;
-  top: 28.2rem;
-  right: 0;
-  z-index: 3;
-  width: calc(var(--col) * 2);
-}
-
-.assistant__symptoms-title {
-  font-size: 4.2rem; /* как подзаголовки в «Центрах компетенций» */
-  font-weight: 300;
-  line-height: 5rem;
-}
-
 .assistant__tags {
   display: flex;
   flex-wrap: wrap;
-  gap: .8rem;
-  margin-top: 2.4rem;
+  width: 46.8rem;
+  margin-top: 2.2rem;
+  gap: 1rem 1.2rem;
 }
 
 .assistant__tag {
-  height: 3.6rem;
-  padding: 0 1.6rem;
-  border: 1px solid #cfd6d8;
-  border-radius: 1.8rem;
+  height: 3.4rem;
+  padding: 0 1.5rem;
+  border: 1px solid #d5d5d5;
+  border-radius: 2rem;
   background: #fff;
-  font-size: 1.3rem;
+  font-size: 1.2rem;
+  font-weight: 400;
+  line-height: 1.4rem;
   white-space: nowrap;
   cursor: pointer;
-  transition: border-color .3s, color .3s;
+  transition: border-color .3s, color .3s, background .3s;
 }
 
 .assistant__tag:hover,
@@ -157,47 +168,54 @@
   color: var(--color-teal);
 }
 
-/* Плашки */
+/* Плавающие сообщения вокруг помощника */
+.assistant-hello {
+  position: absolute;
+  top: 3.6rem;
+  left: 15.3rem;
+  z-index: 3;
+  padding: 1.4rem 2.8rem;
+  border-radius: 2.8rem 2.8rem .5rem 2.8rem;
+  background: #fff;
+  box-shadow: -1.2rem 1.2rem 3.2rem rgba(64, 80, 90, .1);
+  font-size: 2rem;
+  line-height: 2.8rem;
+  white-space: nowrap;
+  will-change: translate;
+}
+
 .assistant-card {
   position: absolute;
   z-index: 3;
   display: flex;
   align-items: center;
   gap: 1.4rem;
-  padding: 1.4rem 2.4rem 1.4rem 1.8rem;
+  padding: 1.4rem 2.2rem 1.4rem 1.6rem;
   background: #fff;
   border-radius: 3rem;
-  box-shadow: -1.6rem 1.3rem 2.9rem #e7eaea;
+  box-shadow: -1.2rem 1.2rem 3.2rem rgba(64, 80, 90, .1);
   will-change: translate;
 }
 
 .assistant-card--voice {
-  top: 17.4rem;
-  left: .6rem;
-  width: 36rem;
+  top: 51rem;
+  left: 41.7rem;
+  width: 28.5rem;
   height: 8rem;
-  border-bottom-right-radius: 0;
-}
-
-.assistant-card--slots {
-  top: 50rem;
-  left: -2.4rem;
-  width: 33.9rem;
-  height: 13.4rem;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 1.2rem;
-  padding: 1.6rem 2.2rem;
   border-top-left-radius: 0;
 }
 
-.assistant-card--match {
-  top: 70.2rem;
-  left: 72.8rem;
-  width: 43.9rem;
-  height: 8rem;
-  border-bottom-left-radius: 0;
+.assistant-card--slots {
+  top: 44.8rem;
+  left: 2.8rem;
+  width: 30.6rem;
+  min-height: 13.2rem;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1.1rem;
+  padding: 1.6rem 2rem;
+  border-top-right-radius: 0;
 }
 
 .assistant-card__icon {
@@ -205,29 +223,20 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 4.6rem;
-  height: 4.6rem;
-  border: 1px solid #d9e6e8;
+  width: 4rem;
+  height: 4rem;
   border-radius: 50%;
   color: var(--color-teal);
 }
 
 .assistant-card__icon .icon {
-  width: 2.2rem;
-  height: 2.2rem;
+  width: 2rem;
+  height: 2rem;
 }
 
 .assistant-card__icon--accent {
-  border: 0;
-  background: linear-gradient(135deg, #2fb7c1, #6fd8e0);
+  background: var(--color-teal);
   color: #fff;
-  box-shadow: 0 0 0 0 rgba(47, 183, 193, .45);
-  animation: assistant-ping 2.6s var(--ease) infinite;
-}
-
-@keyframes assistant-ping {
-  0% { box-shadow: 0 0 0 0 rgba(47, 183, 193, .45); }
-  70%, 100% { box-shadow: 0 0 0 1.2rem rgba(47, 183, 193, 0); }
 }
 
 .assistant-card__txt {
@@ -238,15 +247,15 @@
 }
 
 .assistant-card__title {
-  font-size: 1.5rem;
+  font-size: 1.4rem;
   font-weight: 600;
-  line-height: 1.9rem;
+  line-height: 1.8rem;
   white-space: nowrap;
 }
 
 .assistant-card__sub {
-  font-size: 1.3rem;
-  line-height: 1.7rem;
+  font-size: 1.2rem;
+  line-height: 1.6rem;
   color: #7c8589;
   white-space: nowrap;
 }
@@ -259,8 +268,8 @@
 
 .assistant-card__avatar {
   flex: none;
-  width: 4.6rem;
-  height: 4.6rem;
+  width: 3.8rem;
+  height: 3.8rem;
   border-radius: 50%;
   object-fit: cover;
 }
@@ -271,13 +280,12 @@
 }
 
 .assistant-card__chip {
-  padding: .7rem 1.2rem;
+  padding: .6rem 1.1rem;
   border: 1px solid #d6dcde;
   border-radius: 2rem;
-  font-size: 1.2rem;
+  font-size: 1.1rem;
   font-weight: 600;
   line-height: 1.4rem;
-  letter-spacing: .02em;
   white-space: nowrap;
 }
 
@@ -287,57 +295,39 @@
   color: #fff;
 }
 
-/* маленькая сфера-аватар помощника в плашке подбора */
-.assistant-card__orb {
-  flex: none;
-  width: 4.6rem;
-  height: 4.6rem;
-  border-radius: 50%;
-  background: url("../../../../assets/images/common/ai-sphere.webp") center / 128% no-repeat;
-}
-
 /* ---------- Планшет и телефон ---------- */
 @media (max-width: 1099.98px) {
   .assistant__stage {
     display: flex;
     flex-direction: column;
     height: auto;
-    padding: 2rem 0 4rem;
+    padding: 0 0 4rem;
   }
 
   .assistant__line {
     position: static;
-    margin-right: 0;
-  }
-
-  .assistant__sphere {
-    position: relative;
-    top: auto;
-    left: auto;
-    align-self: center;
-    width: min(38rem, 84vw);
-    height: min(38rem, 84vw);
-    margin: 1rem 0 0;
-  }
-
-  .assistant__veil {
-    display: none;
+    margin: 0 0 2.8rem;
+    order: 0;
   }
 
   .assistant__body {
     position: relative;
     top: auto;
     left: auto;
+    right: auto;
+    order: 1;
   }
 
   .assistant__title {
     margin-left: 0;
+    font-size: clamp(4rem, 10.5vw, 6.4rem);
+    line-height: 1.04;
   }
 
   .assistant__text {
     margin-top: 1.8rem;
     font-size: 1.6rem;
-    line-height: 1.5;
+    line-height: 1.45;
   }
 
   .assistant__ask {
@@ -345,39 +335,58 @@
     margin-top: 2.4rem;
   }
 
-  .assistant__symptoms {
-    position: relative;
-    top: auto;
-    right: auto;
-    order: 1;
+  .assistant__tags {
     width: 100%;
-    margin-top: 3.2rem;
+    margin-top: 2rem;
+    gap: .8rem;
   }
 
-  .assistant__symptoms-title {
-    font-size: 3rem;
-    line-height: 1.15;
+  .assistant__tag {
+    height: 3.4rem;
+    padding: 0 1.3rem;
+    font-size: 1.2rem;
   }
 
-  .assistant-card {
+  .assistant__scene {
+    position: relative;
+    inset: auto;
     order: 2;
+    height: 61rem;
+    margin-top: 3rem;
   }
 
-  .assistant-card {
-    position: relative;
-    top: auto;
-    left: auto;
+  .assistant__visual {
+    top: -2rem;
+    left: 50%;
+    width: 54rem;
+    height: 54rem;
+    transform: translateX(-50%);
+  }
+
+  .assistant-hello {
+    top: 0;
+    left: 50%;
+    padding: 1.2rem 2rem;
+    font-size: 1.6rem;
+    line-height: 2.2rem;
+    transform: translateX(-50%);
+  }
+
+  .assistant-card--slots {
+    top: 31rem;
+    left: 0;
     right: auto;
-    width: 100%;
-    max-width: 44rem;
-    height: auto;
-    min-height: 7.2rem;
-    margin-top: 1.4rem;
-    box-shadow: -.8rem .8rem 2.2rem #e7eaea;
+    width: min(31rem, 96%);
+    min-height: 13.2rem;
   }
 
   .assistant-card--voice {
-    margin-top: 3.2rem;
+    top: 46.5rem;
+    left: auto;
+    right: 0;
+    width: min(30rem, 100%);
+    height: auto;
+    min-height: 8.4rem;
   }
 
   .assistant-card__title,

@@ -1,30 +1,28 @@
 /*
   Экран «Помощь по сервису с AI».
-  — Большая стеклянная сфера (WebGL, ai-sphere.js) рисуется только пока экран виден;
-    содержимое сферы поворачивается вслед за курсором.
-  — Плашки-возможности [.assistant-card] медленно плавают и сдвигаются за курсором
-    (data-depth — сила сдвига). Двигаем через CSS-свойство translate,
-    чтобы не мешать анимации появления (transform).
+  — SVG-персонаж анимируется модулем ai-visor.js.
+  — Сообщения вокруг помощника [data-assistant-parallax] медленно плавают и сдвигаются
+    за курсором (data-depth — сила сдвига). Двигаем через CSS-свойство translate,
+    чтобы не мешать анимации появления (transform). Этот параллакс сохранён.
   — Вопрос помощнику [data-assistant-form]: Enter открывает меню помощника в углу экрана.
     Микрофон [data-assistant-mic] — голосовой ввод через Web Speech API (Chrome, Safari);
-    где его нет — просто ставит курсор в поле. Теги-симптомы [data-assistant-tag] подставляют текст в поле.
+    где его нет — просто ставит курсор в поле. Теги [data-assistant-tag] подставляют текст в поле.
 */
 
 import { $, $$ } from "../utils/dom.js";
 import { reducedMotion, isDesktop } from "../utils/media.js";
-import { createSphere } from "./ai-sphere.js";
+import { initAiVisor } from "./ai-visor.js";
 
 export function initAssistant() {
   const stage = $("[data-assistant]");
   if (!stage) return;
 
   initAsk(stage);
+  initAiVisor(stage);
 
   if (reducedMotion.matches) return;
 
-  const sphereBox = $(".assistant__sphere", stage);
-  const canvas = $("[data-assistant-sphere]", stage);
-  const cards = $$(".assistant-card", stage).map((el, i) => ({
+  const cards = $$("[data-assistant-parallax]", stage).map((el, i) => ({
     el,
     depth: parseFloat(el.dataset.depth || "1"),
     ph: i * 1.7,
@@ -32,20 +30,15 @@ export function initAssistant() {
     y: 0,
   }));
 
-  let sphere = null;
   let visible = false;
   let running = false;
   const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
 
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
-    if (visible && !sphere && canvas) {
-      // большая сфера — без повышенной плотности пикселей, ей это не нужно
-      sphere = createSphere(canvas, { maxDpr: 1.25 });
-      if (sphere) sphereBox.classList.add("is-live");
-    }
     if (visible && !running) {
       running = true;
+      last = performance.now();
       requestAnimationFrame(frame);
     }
   }, { rootMargin: "100px 0px" }).observe(stage);
@@ -66,8 +59,6 @@ export function initAssistant() {
     clock += dt;
     mouse.x += (mouse.tx - mouse.x) * 0.06;
     mouse.y += (mouse.ty - mouse.y) * 0.06;
-
-    if (sphere) sphere.draw(clock * 0.9, mouse.x * 0.5, -mouse.y * 0.5);
 
     const desk = isDesktop();
     cards.forEach((c) => {

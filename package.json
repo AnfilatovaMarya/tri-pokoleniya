@@ -3,6 +3,7 @@
   "private": true,
   "description": "Вёрстка главной страницы клиники «Три поколения»",
   "scripts": {
+    "dev": "node scripts/dev-server.mjs",
     "build:preview": "esbuild js/script.js --bundle --format=iife --target=es2019 --outfile=js/script.preview.js --banner:js=\"/* Сборка для просмотра с диска (file://). Не редактировать: исходники в js/, пересборка — npm run build:preview */\""
   },
   "devDependencies": {
