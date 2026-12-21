@@ -125,8 +125,8 @@
 .assistant__control {
   height: 5.6rem;
   margin-top: 0;
-  padding: 0 2.4rem 0 1.2rem;
-  gap: 1.6rem;
+  padding: 0 .8rem 0 1.2rem;
+  gap: 1.2rem;
   border: 1px solid #eef2f3;
   border-radius: 4rem;
   background: #fff;
@@ -163,6 +163,30 @@
 
 .assistant__mic:hover {
   transform: scale(1.08);
+}
+
+.assistant__submit {
+  flex: none;
+  height: 4rem;
+  padding: 0 2.2rem;
+  border-radius: 4rem;
+  background: #d4d6d8;
+  color: #fff;
+  font-size: 1.4rem;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background .3s, color .3s;
+}
+
+.assistant__submit.is-active {
+  background: var(--color-orange);
+  color: #fff;
+}
+
+.assistant__submit.is-active:hover {
+  background: #e84a26;
 }
 
 .assistant__mic.is-listening {

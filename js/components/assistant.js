@@ -86,8 +86,12 @@ function initAsk(stage) {
   const form = $("[data-assistant-form]", stage);
   const input = $("[data-assistant-input]", stage);
   const mic = $("[data-assistant-mic]", stage);
+  const submit = $(".assistant__submit", form);
   const tags = $$("[data-assistant-tag]", stage);
   if (!form || !input) return;
+
+  const syncSubmit = () => submit?.classList.toggle("is-active", Boolean(input.value.trim()));
+  syncSubmit();
 
   form.addEventListener("submit", (e) => {
     e.preventDefault();
@@ -102,11 +106,15 @@ function initAsk(stage) {
     tag.addEventListener("click", () => {
       tags.forEach((t) => t.classList.toggle("is-active", t === tag));
       input.value = tag.textContent.trim();
+      syncSubmit();
       input.focus();
     });
   });
 
-  input.addEventListener("input", () => tags.forEach((t) => t.classList.remove("is-active")));
+  input.addEventListener("input", () => {
+    tags.forEach((t) => t.classList.remove("is-active"));
+    syncSubmit();
+  });
 
   const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
   let rec = null;
@@ -125,6 +133,7 @@ function initAsk(stage) {
     rec.interimResults = true;
     rec.onresult = (e) => {
       input.value = [...e.results].map((r) => r[0].transcript).join(" ");
+      syncSubmit();
     };
     rec.onend = () => {
       mic.classList.remove("is-listening");

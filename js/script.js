@@ -14,7 +14,7 @@ import { initMobileMenu } from "./components/mobile-menu.js";
 import { initSideNav } from "./components/side-nav.js";
 import { initCemBadge } from "./components/cem-badge.js";
 import { initHeaderSearch } from "./components/header-search.js";
-import { initAssistant } from "./components/assistant.js?v=ai-visor-v2-20261220";
+import { initAssistant } from "./components/assistant.js?v=assistant-send-v2-20261221";
 import { initHeroVideo } from "./components/hero-video.js";
 import { initGenerations } from "./components/generations.js?v=gen-slider-v7-20261214";
 import { initTabs } from "./components/tabs.js";

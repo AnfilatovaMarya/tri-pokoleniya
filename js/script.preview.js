@@ -367,7 +367,7 @@
     updateMotion();
   }
 
-  // js/components/assistant.js?v=ai-visor-v2-20261220
+  // js/components/assistant.js?v=assistant-send-v2-20261221
   function initAssistant() {
     const stage = $("[data-assistant]");
     if (!stage) return;
@@ -433,8 +433,11 @@
     const form = $("[data-assistant-form]", stage);
     const input = $("[data-assistant-input]", stage);
     const mic = $("[data-assistant-mic]", stage);
+    const submit = $(".assistant__submit", form);
     const tags = $$("[data-assistant-tag]", stage);
     if (!form || !input) return;
+    const syncSubmit = () => submit == null ? void 0 : submit.classList.toggle("is-active", Boolean(input.value.trim()));
+    syncSubmit();
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       if (!input.value.trim()) {
@@ -447,10 +450,14 @@
       tag.addEventListener("click", () => {
         tags.forEach((t) => t.classList.toggle("is-active", t === tag));
         input.value = tag.textContent.trim();
+        syncSubmit();
         input.focus();
       });
     });
-    input.addEventListener("input", () => tags.forEach((t) => t.classList.remove("is-active")));
+    input.addEventListener("input", () => {
+      tags.forEach((t) => t.classList.remove("is-active"));
+      syncSubmit();
+    });
     const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     let rec = null;
     mic == null ? void 0 : mic.addEventListener("click", () => {
@@ -467,6 +474,7 @@
       rec.interimResults = true;
       rec.onresult = (e) => {
         input.value = [...e.results].map((r) => r[0].transcript).join(" ");
+        syncSubmit();
       };
       rec.onend = () => {
         mic.classList.remove("is-listening");
@@ -1177,7 +1185,7 @@
     });
   }
 
-  // js/components/cem-map.js?v=cem-flat-v17-20261220
+  // js/components/cem-map.js?v=cem-flat-v21-20261220
   var NS = "http://www.w3.org/2000/svg";
   var ARC = [[718, 262], [700, 282], [640, 288], [585, 300], [535, 322], [495, 355], [462, 395], [440, 430], [425, 465], [412, 500]];
   var BUILDING = [[75, 66], [700, 66], [718, 84], ...ARC, [458, 640], [450, 665], [262, 705], [245, 698], [66, 100]];
