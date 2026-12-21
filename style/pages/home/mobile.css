@@ -626,7 +626,7 @@
   }
 
   .cem__side .cem__floor-head {
-    order: 1;
+    order: 0;
   }
 
   .cem__preview {
@@ -639,8 +639,8 @@
   }
 
   .cem__side .cem__link {
-    order: 0;
-    margin-bottom: .4rem;
+    order: 1;
+    margin-top: .4rem;
   }
 
   .cem__stage {

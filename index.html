@@ -38,13 +38,13 @@
   <link rel="preload" href="assets/fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" type="image/png" href="assets/images/common/favicon.png">
-  <link rel="stylesheet" href="style/style.css?v=ai-soft-v9-20261221">
-  <script type="module" src="js/script.js?v=ai-soft-v9-20261221"></script>
+  <link rel="stylesheet" href="style/style.css?v=cem-side-v10-20261221">
+  <script type="module" src="js/script.js?v=cem-side-v10-20261221"></script>
   <script>
     /* Если страницу открыли с диска двойным кликом (file://), браузер не запускает ES-модули.
        Тогда подключаем ту же логику одним файлом. На сервере эта строка ничего не делает. */
     if (location.protocol === 'file:') {
-      document.write('<script src="js/script.preview.js?v=ai-soft-v9-20261221" defer><\/script>');
+      document.write('<script src="js/script.preview.js?v=cem-side-v10-20261221" defer><\/script>');
     }
     /* Страховка: если скрипты не запустились за 5 секунд — показываем страницу без анимаций */
     setTimeout(function () {
@@ -1036,15 +1036,15 @@
                  внутри помещений (рисует js/components/cem-map.js), справа переключатель этажей. -->
             <div class="cem__body" data-cem-map>
               <div class="cem__side">
+                <div class="cem__floor-head" aria-live="polite">
+                  <div class="cem__floor-title" data-cem-floor-title>4 Этаж</div>
+                  <div class="cem__floor-sub" data-cem-floor-sub>«Три поколения»</div>
+                </div>
                 <a class="cem__link" href="https://cem-cl164407.tw1.ru/" target="_blank" rel="noopener">
                   <span class="cem__link-logo" aria-hidden="true">ЦЭМ</span>
                   <span>Сайт ЦЭМ</span>
                   <svg class="icon icon--arrow"><use href="#arrow-right"></use></svg>
                 </a>
-                <div class="cem__floor-head" aria-live="polite">
-                  <div class="cem__floor-title" data-cem-floor-title>4 Этаж</div>
-                  <div class="cem__floor-sub" data-cem-floor-sub>«Три поколения»</div>
-                </div>
               </div>
               <div class="cem__preview" data-reveal="fade">
                 <div class="cem__stage">
