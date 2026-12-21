@@ -631,6 +631,7 @@
 
   .cem__preview {
     order: 2;
+    padding-right: 0;
   }
 
   .cem__floors {
