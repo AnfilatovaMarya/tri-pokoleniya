@@ -34,12 +34,12 @@ const FLOOR_META = {
 
 /* Оттенки из цветовой палитры ИИ-помощника: бирюзовый циан, небесный и синий ореолы, персик и лиловый */
 const FLOOR_COLORS = {
-  "5": "#9d6ee0",
-  "4": "#2aa4d4",
-  "3": "#2f86e0",
-  "2": "#ea845e",
-  "1": "#2fb7c1",
-  "-1": "#6f8ea8"
+  "5": "#924cf6",
+  "4": "#0aabe6",
+  "3": "#1abc71",
+  "2": "#fb7341",
+  "1": "#0fc3cc",
+  "-1": "#586674"
 };
 
 /* Поясняющие подписи в карточке ховера (под полным названием помещения) */
@@ -72,7 +72,7 @@ const ROOM_NOTES = {
 const FLOOR_LEVEL = { "5": 5, "4": 4, "3": 3, "2": 2, "1": 1, "-1": -1 };
 
 /* Единый размер шрифта подписей и иконок на всех этажах (в единицах SVG) */
-const LABEL_FS = 19;
+const LABEL_FS = 21;
 const LABEL_ICON = 23;
 
 const FLOORS = {
@@ -106,7 +106,7 @@ const FLOORS = {
     { id: "pharmacy", label: "Аптека «Фармсервис»", short: "АПТЕКА", icon: "pharmacy", textPos: [678.8, 165.7], poly: [[400, 66], [555, 66], [555, 282], [400, 282]] },
     { id: "cafe", label: "Кафе для посетителей", short: "КАФЕ", icon: "cafe", textPos: [908.8, 120.7], poly: [[555, 66], [700, 66], [718, 84], [718, 262], [700, 282], [640, 288], [585, 300], [555, 312]] },
     { id: "hall", label: "Холл, ресепшен и гардероб", short: "ГАРДЕРОБ", icon: "hall", muted: true, corridor: true, textPos: [667.45, 363.5], poly: [[400, 282], [555, 282]] },
-    { id: "mrt", label: "Центр рентгенологии «МРТ-Эксперт»", short: "МРТ-ЭКСПРЕСС", icon: "mrt", textPos: [666.35, 549.7], poly: LW }
+    { id: "mrt", label: "Центр рентгенологии «МРТ-Эксперт»", short: "МРТ-\nЭКСПРЕСС", icon: "mrt", textPos: [666.35, 549.7], poly: LW }
   ],
   "-1": [
     { id: "service", label: "Служебные помещения", short: "СЛУЖЕБНАЯ\nЗОНА", icon: "service", muted: true, poly: [[75, 66], [700, 66], [718, 84], [718, 262], [700, 282], [555, 282], [400, 282], [330, 300], [127, 300], [66, 100]], pin: [555, 165] },
@@ -253,13 +253,13 @@ const PDF_CORES = [
   "M418.08 363.39C410.79 352.11 417.07 336.98 430.16 334.31L533.33 313.0L548.0 412.06L461.11 430.0L418.08 363.39Z"
 ];
 
-function drawRoomLabel(parent, room) {
+function drawRoomLabel(parent, room, persp = false) {
   const lines = room.short.split("\n");
   const fs = LABEL_FS;
   const iconSize = LABEL_ICON;
   const showIcon = !room.noIcon && Boolean(room.icon);
   const gap = 6;
-  const lh = fs * 1.1;
+  const lh = persp ? fs * 1.04 : fs * 1.1;
   const color = room.muted ? (room.corridor ? "#949494" : "#6c7682") : "#ffffff";
   const [cx, cy] = room.textPos || room.anchorScreen;
   const box = el("g", { class: "cem-label-box" }, parent);
@@ -268,17 +268,31 @@ function drawRoomLabel(parent, room) {
   room.blockH = blockH;
   const top = cy - blockH / 2;
   if (showIcon) drawIcon(box, room.icon, cx, top + iconSize / 2, iconSize, color);
-  lines.forEach((line, i) => {
+  // Тест на 1 этаже: строки лежат в плоскости плана (угол ~-22° вдоль кромки и уход в глубину),
+  // многострочные подписи выравнены по левому краю, матрица центрирована в точке подписи.
+  let textParent = box;
+  if (persp) {
+    const a = 0.93, b = -0.37, c = 0.14, d = 0.86;
+    const tx = (cx - (a * cx + c * cy)).toFixed(2);
+    const ty = (cy - (b * cx + d * cy)).toFixed(2);
+    textParent = el("g", { class: "cem-label-persp", transform: `matrix(${a} ${b} ${c} ${d} ${tx} ${ty})` }, box);
+  }
+  const textEls = lines.map((line, i) => {
     const textCy = top + (showIcon ? iconSize + gap : 0) + lh * i + lh / 2;
-    el("text", {
+    return el("text", {
       class: "cem-room-label" + (room.muted ? " cem-room-label--muted" : ""),
       x: cx.toFixed(1),
       y: textCy.toFixed(1),
-      "text-anchor": "middle",
+      "text-anchor": persp && lines.length > 1 ? "start" : "middle",
       "dominant-baseline": "central",
       fill: color
-    }, box).textContent = line;
+    }, textParent);
   });
+  textEls.forEach((t, i) => { t.textContent = lines[i]; });
+  if (persp && textEls.length > 1) {
+    const maxW = Math.max(...textEls.map((t) => t.getComputedTextLength() || 0));
+    if (maxW > 0) textEls.forEach((t) => t.setAttribute("x", (cx - maxW / 2).toFixed(1)));
+  }
   return box;
 }
 
@@ -510,11 +524,16 @@ function drawFloor(svg, id, places) {
     const path = el("path", {
       class: "cem-core-shape",
       d,
-      fill: "#e3e3e3",
-      stroke: "#ffffff",
-      "stroke-width": 8.4,
-      "stroke-linejoin": "round"
+      fill: "#e3e3e3"
     }, cg);
+    // Зазор от соседних комнат без белой обводки. Ужатие вешаем на группу, а не на path:
+    // на path работает анимация появления, которая иначе сбрасывает transform и даёт мигание.
+    {
+      const bb = path.getBBox();
+      const k = 0.9;
+      const cx = bb.x + bb.width / 2, cy = bb.y + bb.height / 2;
+      cg.setAttribute("transform", `translate(${cx.toFixed(2)} ${cy.toFixed(2)}) scale(${k}) translate(${(-cx).toFixed(2)} ${(-cy).toFixed(2)})`);
+    }
     const [cx, cy] = centroid(samplePathPoints(path, 120));
     drawIcon(cg, kind, cx, cy, 30, "#8d979e");
     cores.push(path);
@@ -655,7 +674,13 @@ export function initCemMap() {
   function syncExtrusions() {
     floors.forEach((floor) => {
       floor.placeNodes.forEach((node) => {
-        animateExtrude(node, node.classList.contains("is-hover") ? EXTRUDE_H : 0);
+        const target = node.classList.contains("is-hover") ? EXTRUDE_H : 0;
+        // активный клон поднимаем самым верхним слоем: объём комнаты перекрывает и обводку, и лифт/туалет
+        if (target > 0) {
+          const entry = extrudeCache.get(node);
+          if (entry && entry.clone.parentNode === floor.g) floor.g.appendChild(entry.clone);
+        }
+        animateExtrude(node, target);
       });
     });
   }
@@ -814,6 +839,11 @@ export function initCemMap() {
         placeTipAt(r.left + r.width / 2, r.top);
       });
     });
+  });
+
+  // Лифт и туалет — всегда верхним слоем: объём ховерной комнаты на 4 и -1 этаже их не перекрывает
+  floors.forEach((floor) => {
+    floor.coreGroups.forEach(({ g }) => floor.g.appendChild(g));
   });
 
   // страховка: уход курсора за пределы всей схемы всегда сбрасывает подсветку

@@ -1185,7 +1185,7 @@
     });
   }
 
-  // js/components/cem-map.js?v=cem-flat-v21-20261220
+  // js/components/cem-map.js?v=cem-polish-v6-20261221
   var NS = "http://www.w3.org/2000/svg";
   var ARC = [[718, 262], [700, 282], [640, 288], [585, 300], [535, 322], [495, 355], [462, 395], [440, 430], [425, 465], [412, 500]];
   var BUILDING = [[75, 66], [700, 66], [718, 84], ...ARC, [458, 640], [450, 665], [262, 705], [245, 698], [66, 100]];
@@ -1201,12 +1201,12 @@
     "-1": "\u041F\u0430\u0440\u043A\u0438\u043D\u0433"
   };
   var FLOOR_COLORS = {
-    "5": "#9d6ee0",
-    "4": "#2aa4d4",
-    "3": "#2f86e0",
-    "2": "#ea845e",
-    "1": "#2fb7c1",
-    "-1": "#6f8ea8"
+    "5": "#924cf6",
+    "4": "#0aabe6",
+    "3": "#1abc71",
+    "2": "#fb7341",
+    "1": "#0fc3cc",
+    "-1": "#586674"
   };
   var ROOM_NOTES = {
     rehab: "\u0424\u0438\u0437\u0438\u043E\u0442\u0435\u0440\u0430\u043F\u0438\u044F, \u0432\u043E\u0441\u0441\u0442\u0430\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435 \u0438 \u041B\u0424\u041A",
@@ -1235,7 +1235,7 @@
     parking: "\u041F\u043E\u0434\u0437\u0435\u043C\u043D\u0430\u044F \u043F\u0430\u0440\u043A\u043E\u0432\u043A\u0430 \u0434\u043B\u044F \u043F\u0430\u0446\u0438\u0435\u043D\u0442\u043E\u0432 \u0438 \u0433\u043E\u0441\u0442\u0435\u0439"
   };
   var FLOOR_LEVEL = { "5": 5, "4": 4, "3": 3, "2": 2, "1": 1, "-1": -1 };
-  var LABEL_FS = 19;
+  var LABEL_FS = 21;
   var LABEL_ICON = 23;
   var FLOORS = {
     "5": [
@@ -1268,7 +1268,7 @@
       { id: "pharmacy", label: "\u0410\u043F\u0442\u0435\u043A\u0430 \xAB\u0424\u0430\u0440\u043C\u0441\u0435\u0440\u0432\u0438\u0441\xBB", short: "\u0410\u041F\u0422\u0415\u041A\u0410", icon: "pharmacy", textPos: [678.8, 165.7], poly: [[400, 66], [555, 66], [555, 282], [400, 282]] },
       { id: "cafe", label: "\u041A\u0430\u0444\u0435 \u0434\u043B\u044F \u043F\u043E\u0441\u0435\u0442\u0438\u0442\u0435\u043B\u0435\u0439", short: "\u041A\u0410\u0424\u0415", icon: "cafe", textPos: [908.8, 120.7], poly: [[555, 66], [700, 66], [718, 84], [718, 262], [700, 282], [640, 288], [585, 300], [555, 312]] },
       { id: "hall", label: "\u0425\u043E\u043B\u043B, \u0440\u0435\u0441\u0435\u043F\u0448\u0435\u043D \u0438 \u0433\u0430\u0440\u0434\u0435\u0440\u043E\u0431", short: "\u0413\u0410\u0420\u0414\u0415\u0420\u041E\u0411", icon: "hall", muted: true, corridor: true, textPos: [667.45, 363.5], poly: [[400, 282], [555, 282]] },
-      { id: "mrt", label: "\u0426\u0435\u043D\u0442\u0440 \u0440\u0435\u043D\u0442\u0433\u0435\u043D\u043E\u043B\u043E\u0433\u0438\u0438 \xAB\u041C\u0420\u0422-\u042D\u043A\u0441\u043F\u0435\u0440\u0442\xBB", short: "\u041C\u0420\u0422-\u042D\u041A\u0421\u041F\u0420\u0415\u0421\u0421", icon: "mrt", textPos: [666.35, 549.7], poly: LW }
+      { id: "mrt", label: "\u0426\u0435\u043D\u0442\u0440 \u0440\u0435\u043D\u0442\u0433\u0435\u043D\u043E\u043B\u043E\u0433\u0438\u0438 \xAB\u041C\u0420\u0422-\u042D\u043A\u0441\u043F\u0435\u0440\u0442\xBB", short: "\u041C\u0420\u0422-\n\u042D\u041A\u0421\u041F\u0420\u0415\u0421\u0421", icon: "mrt", textPos: [666.35, 549.7], poly: LW }
     ],
     "-1": [
       { id: "service", label: "\u0421\u043B\u0443\u0436\u0435\u0431\u043D\u044B\u0435 \u043F\u043E\u043C\u0435\u0449\u0435\u043D\u0438\u044F", short: "\u0421\u041B\u0423\u0416\u0415\u0411\u041D\u0410\u042F\n\u0417\u041E\u041D\u0410", icon: "service", muted: true, poly: [[75, 66], [700, 66], [718, 84], [718, 262], [700, 282], [555, 282], [400, 282], [330, 300], [127, 300], [66, 100]], pin: [555, 165] },
@@ -1399,13 +1399,13 @@
     "M351.0 133.74L510.6 101.0L625.0 276.93L533.06 313.16L475.36 325.0L351.0 133.74Z",
     "M418.08 363.39C410.79 352.11 417.07 336.98 430.16 334.31L533.33 313.0L548.0 412.06L461.11 430.0L418.08 363.39Z"
   ];
-  function drawRoomLabel(parent, room) {
+  function drawRoomLabel(parent, room, persp = false) {
     const lines2 = room.short.split("\n");
     const fs = LABEL_FS;
     const iconSize = LABEL_ICON;
     const showIcon = !room.noIcon && Boolean(room.icon);
     const gap = 6;
-    const lh = fs * 1.1;
+    const lh = persp ? fs * 1.04 : fs * 1.1;
     const color = room.muted ? room.corridor ? "#949494" : "#6c7682" : "#ffffff";
     const [cx, cy] = room.textPos || room.anchorScreen;
     const box = el("g", { class: "cem-label-box" }, parent);
@@ -1413,17 +1413,31 @@
     room.blockH = blockH;
     const top = cy - blockH / 2;
     if (showIcon) drawIcon(box, room.icon, cx, top + iconSize / 2, iconSize, color);
-    lines2.forEach((line, i) => {
+    let textParent = box;
+    if (persp) {
+      const a = 0.93, b = -0.37, c = 0.14, d = 0.86;
+      const tx = (cx - (a * cx + c * cy)).toFixed(2);
+      const ty = (cy - (b * cx + d * cy)).toFixed(2);
+      textParent = el("g", { class: "cem-label-persp", transform: `matrix(${a} ${b} ${c} ${d} ${tx} ${ty})` }, box);
+    }
+    const textEls = lines2.map((line, i) => {
       const textCy = top + (showIcon ? iconSize + gap : 0) + lh * i + lh / 2;
-      el("text", {
+      return el("text", {
         class: "cem-room-label" + (room.muted ? " cem-room-label--muted" : ""),
         x: cx.toFixed(1),
         y: textCy.toFixed(1),
-        "text-anchor": "middle",
+        "text-anchor": persp && lines2.length > 1 ? "start" : "middle",
         "dominant-baseline": "central",
         fill: color
-      }, box).textContent = line;
+      }, textParent);
     });
+    textEls.forEach((t, i) => {
+      t.textContent = lines2[i];
+    });
+    if (persp && textEls.length > 1) {
+      const maxW = Math.max(...textEls.map((t) => t.getComputedTextLength() || 0));
+      if (maxW > 0) textEls.forEach((t) => t.setAttribute("x", (cx - maxW / 2).toFixed(1)));
+    }
     return box;
   }
   function samplePathPoints(pathEl, count = 96) {
@@ -1644,11 +1658,14 @@
       const path = el("path", {
         class: "cem-core-shape",
         d,
-        fill: "#e3e3e3",
-        stroke: "#ffffff",
-        "stroke-width": 8.4,
-        "stroke-linejoin": "round"
+        fill: "#e3e3e3"
       }, cg);
+      {
+        const bb = path.getBBox();
+        const k = 0.9;
+        const cx2 = bb.x + bb.width / 2, cy2 = bb.y + bb.height / 2;
+        cg.setAttribute("transform", `translate(${cx2.toFixed(2)} ${cy2.toFixed(2)}) scale(${k}) translate(${(-cx2).toFixed(2)} ${(-cy2).toFixed(2)})`);
+      }
       const [cx, cy] = centroid(samplePathPoints(path, 120));
       drawIcon(cg, kind, cx, cy, 30, "#8d979e");
       cores.push(path);
@@ -1768,7 +1785,12 @@
     function syncExtrusions() {
       floors.forEach((floor) => {
         floor.placeNodes.forEach((node) => {
-          animateExtrude(node, node.classList.contains("is-hover") ? EXTRUDE_H : 0);
+          const target = node.classList.contains("is-hover") ? EXTRUDE_H : 0;
+          if (target > 0) {
+            const entry = extrudeCache.get(node);
+            if (entry && entry.clone.parentNode === floor.g) floor.g.appendChild(entry.clone);
+          }
+          animateExtrude(node, target);
         });
       });
     }
@@ -1916,6 +1938,9 @@
           placeTipAt(r.left + r.width / 2, r.top);
         });
       });
+    });
+    floors.forEach((floor) => {
+      floor.coreGroups.forEach(({ g }) => floor.g.appendChild(g));
     });
     svg.addEventListener("pointerleave", () => {
       pinned = null;

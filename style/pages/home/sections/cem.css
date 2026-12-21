@@ -233,12 +233,12 @@
   cursor: pointer;
 }
 
-.cem__svg .cem-core path {
+.cem__svg .cem-core-shape {
   pointer-events: visiblePainted;
   transition: fill .3s ease;
 }
 
-.cem__svg .cem-core:hover path {
+.cem__svg .cem-core:hover .cem-core-shape {
   fill: #d6dde2;
 }
 
@@ -293,6 +293,19 @@
 
 .cem-place-clone .cem-room-shape {
   stroke-opacity: 0;
+  fill: var(--color-orange, #ff5b37);
+}
+
+.cem-place-clone .cem-room-side {
+  fill: color-mix(in srgb, var(--color-orange, #ff5b37) 68%, #7a1c08);
+}
+
+.cem-place-clone .cem-room-label {
+  fill: #ffffff;
+}
+
+.cem-place-clone .cem-room-icon {
+  stroke: #ffffff;
 }
 
 .cem-place--muted.is-hover .cem-room-shape {
@@ -310,14 +323,14 @@
 
 .cem-room-label {
   font-family: "Manrope", sans-serif;
-  font-size: 19px;
-  font-weight: 600;
+  font-size: 21px;
+  font-weight: 800;
   letter-spacing: .04em;
   pointer-events: none;
 }
 
 .cem-room-label--muted {
-  font-weight: 600;
+  font-weight: 800;
 }
 
 /* всплывающая карточка помещения */
