@@ -38,13 +38,13 @@
   <link rel="preload" href="assets/fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" type="image/png" href="assets/images/common/favicon.png">
-  <link rel="stylesheet" href="style/style.css?v=voice-teal-v12-20261221">
-  <script type="module" src="js/script.js?v=voice-teal-v12-20261221"></script>
+  <link rel="stylesheet" href="style/style.css?v=voice-first-v13-20261221">
+  <script type="module" src="js/script.js?v=voice-first-v13-20261221"></script>
   <script>
     /* Если страницу открыли с диска двойным кликом (file://), браузер не запускает ES-модули.
        Тогда подключаем ту же логику одним файлом. На сервере эта строка ничего не делает. */
     if (location.protocol === 'file:') {
-      document.write('<script src="js/script.preview.js?v=voice-teal-v12-20261221" defer><\/script>');
+      document.write('<script src="js/script.preview.js?v=voice-first-v13-20261221" defer><\/script>');
     }
     /* Страховка: если скрипты не запустились за 5 секунд — показываем страницу без анимаций */
     setTimeout(function () {
@@ -1204,11 +1204,6 @@
   <!-- Кнопка мессенджеров. Ссылки — в настройках сайта (включаемая область) -->
   <div class="messenger" data-messenger>
     <div class="messenger__list" id="messenger-list">
-      <!-- Голосовой помощник по клинике (пока только визуально) -->
-      <button class="messenger__link messenger__link--voice" type="button" aria-label="Голосовой помощник" data-voice-assistant>
-        <span class="messenger__tip">Голосовой помощник</span>
-        <svg class="icon"><use href="#mic"></use></svg>
-      </button>
       <a class="messenger__link messenger__link--whatsapp" href="https://wa.me/78009876656" target="_blank" rel="noopener" aria-label="WhatsApp">
         <span class="messenger__tip">WhatsApp</span>
         <svg class="icon"><use href="#whatsapp"></use></svg>
@@ -1225,6 +1220,11 @@
         <span class="messenger__tip">ВКонтакте</span>
         <svg class="icon"><use href="#vk"></use></svg>
       </a>
+      <!-- Голосовой помощник по клинике — ближайшая к кнопке, первая снизу (пока только визуально) -->
+      <button class="messenger__link messenger__link--voice" type="button" aria-label="Голосовой помощник" data-voice-assistant>
+        <span class="messenger__tip">Голосовой помощник</span>
+        <svg class="icon"><use href="#mic"></use></svg>
+      </button>
     </div>
     <!-- Подсказка-напоминание (раз в 2–3 минуты, js/components/ai-orb.js) -->
     <button class="ai-hint" type="button" data-ai-hint tabindex="-1">Спросите меня — помогу записаться к врачу</button>
