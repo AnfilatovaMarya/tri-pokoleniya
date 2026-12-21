@@ -14,7 +14,7 @@ import { initMobileMenu } from "./components/mobile-menu.js";
 import { initSideNav } from "./components/side-nav.js";
 import { initCemBadge } from "./components/cem-badge.js";
 import { initHeaderSearch } from "./components/header-search.js";
-import { initAssistant } from "./components/assistant.js?v=assistant-send-v2-20261221";
+import { initAssistant } from "./components/assistant.js?v=assistant-soft-v3-20261221";
 import { initHeroVideo } from "./components/hero-video.js";
 import { initGenerations } from "./components/generations.js?v=gen-slider-v7-20261214";
 import { initTabs } from "./components/tabs.js";
@@ -24,14 +24,14 @@ import { initModals } from "./components/modal.js";
 import { initBookingForm } from "./components/booking-form.js";
 import { initDirectionPrefill } from "./components/direction-prefill.js";
 import { initMessenger } from "./components/messenger.js";
-import { initAiOrb } from "./components/ai-orb.js?v=ai-orb-icon-v1-20261220";
+import { initAiOrb } from "./components/ai-orb.js?v=ai-orb-icon-v2-20261221";
 import { initCursor } from "./components/cursor.js";
 import { initParallax } from "./components/parallax.js";
 import { initMagnetic } from "./components/magnetic.js";
 import { initSmoothScroll } from "./components/smooth-scroll.js";
 import { initContrast } from "./components/contrast.js";
 import { initGallery } from "./components/gallery.js";
-import { initCemMap, initCemSlider } from "./components/cem-map.js?v=cem-tip-v8-20261221";
+import { initCemMap, initCemSlider } from "./components/cem-map.js?v=ai-soft-v9-20261221";
 import { initOpticalAlign } from "./components/optical-align.js";
 
 function initApp() {

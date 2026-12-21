@@ -28,7 +28,6 @@ export function initAiOrb() {
   if (!toggle || !root || !body) return;
 
   const gaze = $("[data-orb-gaze]", body);
-  const mouth = $("[data-orb-mouth]", body);
   let hoverT = 0, openT = 0;
   const mouse = { x: 0, y: 0, k: 0 };
 
@@ -109,8 +108,9 @@ export function initAiOrb() {
 
       const lookX = mouse.x * m * 30 * (1 - open);
       const lookY = mouse.y * m * 22 * (1 - open);
-      gaze?.setAttribute("transform", `translate(${lookX.toFixed(2)} ${lookY.toFixed(2)})`);
-      mouth?.setAttribute("transform", `translate(${(lookX * 0.78).toFixed(2)} ${(lookY * 0.78).toFixed(2)})`);
+      // Рот внутри группы взгляда — лицо движется целиком, слегка поворачиваясь к курсору.
+      const faceTurn = gaze?.hasAttribute("data-face-turn") ? ` rotate(${(lookX * 0.13).toFixed(2)} 627 600)` : "";
+      gaze?.setAttribute("transform", `translate(${lookX.toFixed(2)} ${lookY.toFixed(2)})${faceTurn}`);
     }
     requestAnimationFrame(frame);
   }

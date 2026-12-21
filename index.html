@@ -38,13 +38,13 @@
   <link rel="preload" href="assets/fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" type="image/png" href="assets/images/common/favicon.png">
-  <link rel="stylesheet" href="style/style.css?v=cem-tip-v8-20261221">
-  <script type="module" src="js/script.js?v=cem-tip-v8-20261221"></script>
+  <link rel="stylesheet" href="style/style.css?v=ai-soft-v9-20261221">
+  <script type="module" src="js/script.js?v=ai-soft-v9-20261221"></script>
   <script>
     /* Если страницу открыли с диска двойным кликом (file://), браузер не запускает ES-модули.
        Тогда подключаем ту же логику одним файлом. На сервере эта строка ничего не делает. */
     if (location.protocol === 'file:') {
-      document.write('<script src="js/script.preview.js?v=cem-tip-v8-20261221" defer><\/script>');
+      document.write('<script src="js/script.preview.js?v=ai-soft-v9-20261221" defer><\/script>');
     }
     /* Страховка: если скрипты не запустились за 5 секунд — показываем страницу без анимаций */
     setTimeout(function () {
@@ -779,17 +779,17 @@
                     <stop stop-color="#fff" stop-opacity=".12"/><stop offset=".35" stop-color="#fff" stop-opacity=".54"/><stop offset=".75" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity=".30"/>
                   </linearGradient>
                   <linearGradient id="ai-visor-frost" x1=".2" y1="0" x2=".68" y2="1">
-                    <stop stop-color="#e4dff5" stop-opacity=".86"/><stop offset=".42" stop-color="#cfdde9" stop-opacity=".86"/><stop offset="1" stop-color="#cbf0fc" stop-opacity=".76"/>
+                    <stop stop-color="#dfd0fe" stop-opacity=".85"/><stop offset="1" stop-color="#8eeafa" stop-opacity=".65"/>
                   </linearGradient>
                   <linearGradient id="ai-visor-visor-edge" x1=".4" y1="0" x2=".65" y2="1">
                     <stop stop-color="#fff" stop-opacity=".96"/><stop offset=".49" stop-color="#fff" stop-opacity=".62"/><stop offset="1" stop-color="#e4faff" stop-opacity=".22"/>
                   </linearGradient>
                   <filter id="ai-visor-edge-feather" x="-25%" y="-25%" width="150%" height="150%">
-                    <feGaussianBlur stdDeviation="3.2"/>
+                    <feGaussianBlur stdDeviation="8"/>
                   </filter>
-                  <filter id="ai-visor-aura" x="-35%" y="-35%" width="170%" height="170%"><feGaussianBlur stdDeviation="12"/></filter>
+                  <filter id="ai-visor-aura" x="-35%" y="-35%" width="170%" height="170%"><feGaussianBlur stdDeviation="16"/></filter>
                   <filter id="ai-visor-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
-                  <filter id="ai-visor-polish" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="2.3"/></filter>
+                  <filter id="ai-visor-polish" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="7"/></filter>
                   <filter id="ai-visor-glow" x="-70%" y="-100%" width="240%" height="300%">
                     <feGaussianBlur in="SourceAlpha" stdDeviation="6" result="blur"/>
                     <feFlood flood-color="#aafffa" flood-opacity=".82"/>
@@ -818,12 +818,9 @@
                       </g>
                       <use href="#ai-visor-silhouette" fill="none" stroke="url(#ai-visor-edge)" stroke-width="48" opacity=".85" filter="url(#ai-visor-soft)"/>
                       <use href="#ai-visor-silhouette" fill="none" stroke="url(#ai-visor-lip-light)" stroke-width="11" filter="url(#ai-visor-polish)"/>
-                      <path data-flex-highlight d="M250 570 C267 408 423 258 600 250 C759 242 904 332 973 466 M242 669 C267 794 378 916 482 950 C592 986 657 955 741 905 C821 859 941 865 1002 745" fill="none" stroke="url(#ai-visor-rim)" stroke-width="21" stroke-linecap="round" opacity=".8" filter="url(#ai-visor-soft)"/>
-                      <path data-flex-highlight d="M241 581 C267 501 322 465 396 409 C445 372 470 324 510 310 C547 298 519 365 472 409 C391 486 294 499 249 635 Z" fill="url(#ai-visor-sweep)" opacity=".87" filter="url(#ai-visor-polish)"/>
-                      <path data-flex-highlight d="M235 565 C225 623 237 689 284 749 C301 763 307 742 293 713 C263 661 254 620 251 585 C247 567 242 562 235 565 Z" fill="#fffaff" opacity=".9" filter="url(#ai-visor-polish)"/>
-                      <path data-flex-highlight d="M851 352 C932 395 990 477 998 551 C996 569 984 565 979 545 C961 471 912 410 851 352 Z" fill="#fff8e4" opacity=".73" filter="url(#ai-visor-polish)"/>
-                      <path data-flex-highlight d="M473 274 C597 225 767 262 862 360 C789 307 674 257 564 268 Z" fill="#fffffb" opacity=".77" filter="url(#ai-visor-polish)"/>
-                      <path data-flex-highlight d="M328 775 C405 860 489 901 573 882 C646 865 692 827 766 812 C702 852 657 889 578 898 C474 919 377 869 328 775 Z" fill="url(#ai-visor-rim)" opacity=".9" filter="url(#ai-visor-polish)"/>
+                      <path data-flex-highlight d="M250 570 C267 408 423 258 600 250 C759 242 904 332 973 466 M242 669 C267 794 378 916 482 950 C592 986 657 955 741 905 C821 859 941 865 1002 745" fill="none" stroke="url(#ai-visor-rim)" stroke-width="21" stroke-linecap="round" opacity=".32" filter="url(#ai-visor-soft)"/>
+                      <path data-flex-highlight d="M241 581 C267 501 322 465 396 409 C445 372 470 324 510 310 C547 298 519 365 472 409 C391 486 294 499 249 635 Z" fill="url(#ai-visor-sweep)" opacity=".32" filter="url(#ai-visor-polish)"/>
+                      <path data-flex-highlight d="M473 274 C597 225 767 262 862 360 C789 307 674 257 564 268 Z" fill="#fffffb" opacity=".32" filter="url(#ai-visor-polish)"/>
 
                       <g data-visor>
                         <use href="#ai-visor-visor-shape" transform="translate(0 13)" fill="#367bc6" opacity=".36" filter="url(#ai-visor-soft)"/>
@@ -834,9 +831,9 @@
                           <ellipse cx="329" cy="509" rx="231" ry="178" fill="url(#ai-visor-pink)" opacity=".32"/>
                         </g>
                         <use href="#ai-visor-visor-shape" fill="none" stroke="url(#ai-visor-visor-edge)" stroke-width="2" opacity=".8"/>
-                        <path data-flex-highlight d="M300 615 C303 490 370 428 507 415 C438 430 383 439 347 479 C312 519 307 576 300 615 Z M748 433 C850 422 900 454 922 529 C910 502 880 490 846 478 C825 457 799 447 748 433 Z" fill="white" opacity=".82" filter="url(#ai-visor-polish)"/>
-                        <path data-mouth d="M578 626 Q627 652 676 626" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" filter="url(#ai-visor-glow)"/>
-                        <g data-gaze fill="#fff">
+                        <path data-flex-highlight d="M300 615 C303 490 370 428 507 415 C438 430 383 439 347 479 C312 519 307 576 300 615 Z M748 433 C850 422 900 454 922 529 C910 502 880 490 846 478 C825 457 799 447 748 433 Z" fill="white" opacity=".32" filter="url(#ai-visor-polish)"/>
+                        <g data-gaze data-face-turn fill="#fff">
+                          <path d="M578 626 Q627 652 676 626" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" filter="url(#ai-visor-glow)"/>
                           <g transform="translate(499 577)"><g data-eye filter="url(#ai-visor-glow)"><use href="#ai-visor-eye-shape"/></g></g>
                           <g transform="translate(754 577)"><g data-eye filter="url(#ai-visor-glow)"><use href="#ai-visor-eye-shape"/></g></g>
                         </g>
@@ -1266,17 +1263,17 @@
                             <stop stop-color="#fff" stop-opacity=".12"/><stop offset=".35" stop-color="#fff" stop-opacity=".54"/><stop offset=".75" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity=".30"/>
                           </linearGradient>
                           <linearGradient id="ai-orb-frost" x1=".2" y1="0" x2=".68" y2="1">
-                              <stop stop-color="#e4dff5" stop-opacity=".86"/><stop offset=".42" stop-color="#cfdde9" stop-opacity=".86"/><stop offset="1" stop-color="#cbf0fc" stop-opacity=".76"/>
+                              <stop stop-color="#dfd0fe" stop-opacity=".85"/><stop offset="1" stop-color="#8eeafa" stop-opacity=".65"/>
                             </linearGradient>
                           <linearGradient id="ai-orb-visor-edge" x1=".4" y1="0" x2=".65" y2="1">
                             <stop stop-color="#fff" stop-opacity=".96"/><stop offset=".49" stop-color="#fff" stop-opacity=".62"/><stop offset="1" stop-color="#e4faff" stop-opacity=".22"/>
                           </linearGradient>
                           <filter id="ai-orb-edge-feather" x="-25%" y="-25%" width="150%" height="150%">
-                            <feGaussianBlur stdDeviation="3.2"/>
+                            <feGaussianBlur stdDeviation="8"/>
                           </filter>
-                          <filter id="ai-orb-aura" x="-35%" y="-35%" width="170%" height="170%"><feGaussianBlur stdDeviation="12"/></filter>
+                          <filter id="ai-orb-aura" x="-35%" y="-35%" width="170%" height="170%"><feGaussianBlur stdDeviation="16"/></filter>
                           <filter id="ai-orb-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
-                          <filter id="ai-orb-polish" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="2.3"/></filter>
+                          <filter id="ai-orb-polish" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="7"/></filter>
                           <filter id="ai-orb-glow" x="-70%" y="-100%" width="240%" height="300%">
                             <feGaussianBlur in="SourceAlpha" stdDeviation="6" result="blur"/>
                             <feFlood flood-color="#aafffa" flood-opacity=".82"/>
@@ -1305,12 +1302,9 @@
                               </g>
                               <use href="#ai-orb-silhouette" fill="none" stroke="url(#ai-orb-edge)" stroke-width="48" opacity=".85" filter="url(#ai-orb-soft)"/>
                               <use href="#ai-orb-silhouette" fill="none" stroke="url(#ai-orb-lip-light)" stroke-width="11" filter="url(#ai-orb-polish)"/>
-                              <path d="M250 570 C267 408 423 258 600 250 C759 242 904 332 973 466 M242 669 C267 794 378 916 482 950 C592 986 657 955 741 905 C821 859 941 865 1002 745" fill="none" stroke="url(#ai-orb-rim)" stroke-width="21" stroke-linecap="round" opacity=".8" filter="url(#ai-orb-soft)"/>
-                              <path d="M241 581 C267 501 322 465 396 409 C445 372 470 324 510 310 C547 298 519 365 472 409 C391 486 294 499 249 635 Z" fill="url(#ai-orb-sweep)" opacity=".87" filter="url(#ai-orb-polish)"/>
-                              <path d="M235 565 C225 623 237 689 284 749 C301 763 307 742 293 713 C263 661 254 620 251 585 C247 567 242 562 235 565 Z" fill="#fffaff" opacity=".9" filter="url(#ai-orb-polish)"/>
-                              <path d="M851 352 C932 395 990 477 998 551 C996 569 984 565 979 545 C961 471 912 410 851 352 Z" fill="#fff8e4" opacity=".73" filter="url(#ai-orb-polish)"/>
-                              <path d="M473 274 C597 225 767 262 862 360 C789 307 674 257 564 268 Z" fill="#fffffb" opacity=".77" filter="url(#ai-orb-polish)"/>
-                              <path d="M328 775 C405 860 489 901 573 882 C646 865 692 827 766 812 C702 852 657 889 578 898 C474 919 377 869 328 775 Z" fill="url(#ai-orb-rim)" opacity=".9" filter="url(#ai-orb-polish)"/>
+                              <path d="M250 570 C267 408 423 258 600 250 C759 242 904 332 973 466 M242 669 C267 794 378 916 482 950 C592 986 657 955 741 905 C821 859 941 865 1002 745" fill="none" stroke="url(#ai-orb-rim)" stroke-width="21" stroke-linecap="round" opacity=".32" filter="url(#ai-orb-soft)"/>
+                              <path d="M241 581 C267 501 322 465 396 409 C445 372 470 324 510 310 C547 298 519 365 472 409 C391 486 294 499 249 635 Z" fill="url(#ai-orb-sweep)" opacity=".32" filter="url(#ai-orb-polish)"/>
+                              <path d="M473 274 C597 225 767 262 862 360 C789 307 674 257 564 268 Z" fill="#fffffb" opacity=".32" filter="url(#ai-orb-polish)"/>
 
                               <g data-visor>
                                 <use href="#ai-orb-visor-shape" transform="translate(0 13)" fill="#367bc6" opacity=".36" filter="url(#ai-orb-soft)"/>
@@ -1321,9 +1315,9 @@
                                   <ellipse cx="329" cy="509" rx="231" ry="178" fill="url(#ai-orb-pink)" opacity=".32"/>
                                 </g>
                                 <use href="#ai-orb-visor-shape" fill="none" stroke="url(#ai-orb-visor-edge)" stroke-width="2" opacity=".8"/>
-                                <path d="M300 615 C303 490 370 428 507 415 C438 430 383 439 347 479 C312 519 307 576 300 615 Z M748 433 C850 422 900 454 922 529 C910 502 880 490 846 478 C825 457 799 447 748 433 Z" fill="white" opacity=".82" filter="url(#ai-orb-polish)"/>
-                                <path data-orb-mouth d="M578 626 Q627 652 676 626" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" filter="url(#ai-orb-glow)"/>
-                                <g data-orb-gaze fill="#fff">
+                                <path d="M300 615 C303 490 370 428 507 415 C438 430 383 439 347 479 C312 519 307 576 300 615 Z M748 433 C850 422 900 454 922 529 C910 502 880 490 846 478 C825 457 799 447 748 433 Z" fill="white" opacity=".32" filter="url(#ai-orb-polish)"/>
+                                <g data-orb-gaze data-face-turn fill="#fff">
+                                  <path d="M578 626 Q627 652 676 626" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" filter="url(#ai-orb-glow)"/>
                                   <g transform="translate(499 577)"><g data-eye filter="url(#ai-orb-glow)"><use href="#ai-orb-eye-shape"/></g></g>
                                   <g transform="translate(754 577)"><g data-eye filter="url(#ai-orb-glow)"><use href="#ai-orb-eye-shape"/></g></g>
                                 </g>

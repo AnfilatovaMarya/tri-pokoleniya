@@ -238,7 +238,7 @@
     });
   }
 
-  // js/components/ai-visor.js
+  // js/components/ai-visor.js?v=ai-soft-v9-20261221
   function initAiVisor(scope = document) {
     const svg = scope.querySelector("[data-ai-visor]");
     if (!svg) return;
@@ -247,8 +247,7 @@
     const light = svg.querySelector("[data-light]");
     const visor = svg.querySelector("[data-visor]");
     const gaze = svg.querySelector("[data-gaze]");
-    const mouth = svg.querySelector("[data-mouth]");
-    if (!motion || !body || !light || !visor || !gaze || !mouth) return;
+    if (!motion || !body || !light || !visor || !gaze) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     const outline = svg.querySelector("[data-outline]");
     const flexiblePaths = [outline, ...svg.querySelectorAll("[data-flex-highlight]")].filter(Boolean).map((element) => {
@@ -331,8 +330,8 @@
       motion.setAttribute("transform", `translate(${(lean.x * 17).toFixed(2)} ${(lean.y * 14 + 5 * float).toFixed(2)}) rotate(${(lean.x * 2.3).toFixed(2)} 627 620)`);
       light.setAttribute("transform", `translate(${(flow.x * 19 + gel.x * 14 + 10 * float).toFixed(2)} ${(flow.y * 16 + gel.y * 14).toFixed(2)})`);
       visor.setAttribute("transform", `translate(${(flow.x * 12).toFixed(2)} ${(flow.y * 9).toFixed(2)})`);
-      gaze.setAttribute("transform", `translate(${(look.x * 24).toFixed(2)} ${(look.y * 17).toFixed(2)})`);
-      mouth.setAttribute("transform", `translate(${(look.x * 20).toFixed(2)} ${(look.y * 14).toFixed(2)})`);
+      const faceTurn = gaze.hasAttribute("data-face-turn") ? ` rotate(${(look.x * 4).toFixed(2)} 627 600)` : "";
+      gaze.setAttribute("transform", `translate(${(look.x * 24).toFixed(2)} ${(look.y * 17).toFixed(2)})${faceTurn}`);
       request = requestAnimationFrame(frame);
     }
     function start() {
@@ -349,7 +348,7 @@
       stop();
       if (reduce.matches) {
         flexiblePaths.forEach(({ element, rest }) => element.setAttribute("d", rest));
-        [motion, light, visor, gaze, mouth].forEach((part) => part.removeAttribute("transform"));
+        [motion, light, visor, gaze].forEach((part) => part.removeAttribute("transform"));
         return;
       }
       start();
@@ -367,7 +366,7 @@
     updateMotion();
   }
 
-  // js/components/assistant.js?v=assistant-send-v2-20261221
+  // js/components/assistant.js?v=assistant-soft-v3-20261221
   function initAssistant() {
     const stage = $("[data-assistant]");
     if (!stage) return;
@@ -858,7 +857,7 @@
     });
   }
 
-  // js/components/ai-orb.js?v=ai-orb-icon-v1-20261220
+  // js/components/ai-orb.js?v=ai-orb-icon-v2-20261221
   var REMIND_MIN = 12e4;
   var REMIND_MAX = 18e4;
   var FIRST_REMIND = 45e3;
@@ -875,7 +874,6 @@
     const hint = $("[data-ai-hint]", root || document);
     if (!toggle || !root || !body) return;
     const gaze = $("[data-orb-gaze]", body);
-    const mouth = $("[data-orb-mouth]", body);
     let hoverT = 0, openT = 0;
     const mouse = { x: 0, y: 0, k: 0 };
     const px = spring(), py = spring(), rot = spring(), sc = spring(1), sq = spring(), op = spring(1);
@@ -960,8 +958,8 @@
         body.style.opacity = op.x.toFixed(3);
         const lookX = mouse.x * m * 30 * (1 - open2);
         const lookY = mouse.y * m * 22 * (1 - open2);
-        gaze == null ? void 0 : gaze.setAttribute("transform", `translate(${lookX.toFixed(2)} ${lookY.toFixed(2)})`);
-        mouth == null ? void 0 : mouth.setAttribute("transform", `translate(${(lookX * 0.78).toFixed(2)} ${(lookY * 0.78).toFixed(2)})`);
+        const faceTurn = (gaze == null ? void 0 : gaze.hasAttribute("data-face-turn")) ? ` rotate(${(lookX * 0.13).toFixed(2)} 627 600)` : "";
+        gaze == null ? void 0 : gaze.setAttribute("transform", `translate(${lookX.toFixed(2)} ${lookY.toFixed(2)})${faceTurn}`);
       }
       requestAnimationFrame(frame);
     }
@@ -1185,7 +1183,7 @@
     });
   }
 
-  // js/components/cem-map.js?v=cem-tip-v8-20261221
+  // js/components/cem-map.js?v=ai-soft-v9-20261221
   var NS = "http://www.w3.org/2000/svg";
   var ARC = [[718, 262], [700, 282], [640, 288], [585, 300], [535, 322], [495, 355], [462, 395], [440, 430], [425, 465], [412, 500]];
   var BUILDING = [[75, 66], [700, 66], [718, 84], ...ARC, [458, 640], [450, 665], [262, 705], [245, 698], [66, 100]];

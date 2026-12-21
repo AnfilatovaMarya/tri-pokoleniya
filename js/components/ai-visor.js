@@ -14,8 +14,7 @@ export function initAiVisor(scope = document) {
   const light = svg.querySelector("[data-light]");
   const visor = svg.querySelector("[data-visor]");
   const gaze = svg.querySelector("[data-gaze]");
-  const mouth = svg.querySelector("[data-mouth]");
-  if (!motion || !body || !light || !visor || !gaze || !mouth) return;
+  if (!motion || !body || !light || !visor || !gaze) return;
 
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   const outline = svg.querySelector("[data-outline]");
@@ -114,9 +113,9 @@ export function initAiVisor(scope = document) {
     motion.setAttribute("transform", `translate(${(lean.x * 17).toFixed(2)} ${(lean.y * 14 + 5 * float).toFixed(2)}) rotate(${(lean.x * 2.3).toFixed(2)} 627 620)`);
     light.setAttribute("transform", `translate(${(flow.x * 19 + gel.x * 14 + 10 * float).toFixed(2)} ${(flow.y * 16 + gel.y * 14).toFixed(2)})`);
     visor.setAttribute("transform", `translate(${(flow.x * 12).toFixed(2)} ${(flow.y * 9).toFixed(2)})`);
-    gaze.setAttribute("transform", `translate(${(look.x * 24).toFixed(2)} ${(look.y * 17).toFixed(2)})`);
-    // Рот сохраняет форму, но сдвигается вместе с взглядом — лицо поворачивается целиком.
-    mouth.setAttribute("transform", `translate(${(look.x * 20).toFixed(2)} ${(look.y * 14).toFixed(2)})`);
+    // Глаза и рот — единое лицо: сдвигаются и слегка поворачиваются к курсору.
+    const faceTurn = gaze.hasAttribute("data-face-turn") ? ` rotate(${(look.x * 4).toFixed(2)} 627 600)` : "";
+    gaze.setAttribute("transform", `translate(${(look.x * 24).toFixed(2)} ${(look.y * 17).toFixed(2)})${faceTurn}`);
 
     request = requestAnimationFrame(frame);
   }
@@ -137,7 +136,7 @@ export function initAiVisor(scope = document) {
     stop();
     if (reduce.matches) {
       flexiblePaths.forEach(({ element, rest }) => element.setAttribute("d", rest));
-      [motion, light, visor, gaze, mouth].forEach((part) => part.removeAttribute("transform"));
+      [motion, light, visor, gaze].forEach((part) => part.removeAttribute("transform"));
       return;
     }
     start();
