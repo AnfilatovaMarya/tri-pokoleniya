@@ -38,13 +38,13 @@
   <link rel="preload" href="assets/fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" type="image/png" href="assets/images/common/favicon.png">
-  <link rel="stylesheet" href="style/style.css?v=cem-flat-v21-20261220">
-  <script type="module" src="js/script.js?v=cem-flat-v21-20261220"></script>
+  <link rel="stylesheet" href="style/style.css?v=ai-layout-v1-20261221">
+  <script type="module" src="js/script.js?v=ai-layout-v1-20261221"></script>
   <script>
     /* Если страницу открыли с диска двойным кликом (file://), браузер не запускает ES-модули.
        Тогда подключаем ту же логику одним файлом. На сервере эта строка ничего не делает. */
     if (location.protocol === 'file:') {
-      document.write('<script src="js/script.preview.js?v=cem-flat-v21-20261220" defer><\/script>');
+      document.write('<script src="js/script.preview.js?v=ai-layout-v1-20261221" defer><\/script>');
     }
     /* Страховка: если скрипты не запустились за 5 секунд — показываем страницу без анимаций */
     setTimeout(function () {
@@ -745,8 +745,6 @@
       <section class="section assistant" id="assistant" data-block="assistant">
         <div class="container">
           <div class="assistant__stage content" data-assistant>
-            <div class="assistant__line section-line" data-reveal="line"></div>
-
             <div class="assistant__scene">
               <div class="assistant__visual">
               <svg class="ai-visor" data-ai-visor viewBox="0 0 1254 1254" role="img" aria-labelledby="ai-visor-assistant-title" xmlns="http://www.w3.org/2000/svg">
@@ -868,11 +866,11 @@
             </div>
 
             <div class="assistant__body">
+              <p class="assistant__text" data-reveal>Расскажите помощнику, что вас беспокоит, а&nbsp;он подберёт врача, найдёт свободное время и&nbsp;запишет на&nbsp;приём. <span class="assistant__accent">Отвечает&nbsp;24/7</span></p>
               <h2 class="assistant__title title" data-split>
-                <span class="split-line"><span>Помощь по</span></span>
-                <span class="split-line"><span>сервису с AI</span></span>
+                <span class="split-line"><span>Помощь</span></span>
+                <span class="split-line"><span>по сервису с AI</span></span>
               </h2>
-              <p class="assistant__text" data-reveal>Расскажите помощнику, что вас беспокоит, а он подберёт врача,<br class="only-desktop"> найдёт свободное время и запишет на приём. Отвечает 24/7</p>
               <!-- Вопрос помощнику: Enter — отправить (открывает помощника), микрофон — голосовой ввод (Web Speech API, если браузер умеет) -->
               <form class="assistant__ask form" action="" data-assistant-form data-reveal>
                 <label class="form__label" for="assistant-q">Ваш вопрос помощнику</label>
@@ -892,6 +890,7 @@
                 <button class="assistant__tag" type="button" data-assistant-tag>Стоматолог</button>
                 <button class="assistant__tag" type="button" data-assistant-tag>Подбор врача</button>
                 <button class="assistant__tag" type="button" data-assistant-tag>Температура у ребёнка</button>
+                <button class="assistant__tag" type="button" data-assistant-tag>Лечение акне</button>
               </div>
             </div>
           </div>
