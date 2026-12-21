@@ -240,7 +240,6 @@
   font-size: 2rem;
   line-height: 2.8rem;
   white-space: nowrap;
-  transform: rotate(-4deg);
   will-change: translate;
   transform-origin: 0 100%;
 }
