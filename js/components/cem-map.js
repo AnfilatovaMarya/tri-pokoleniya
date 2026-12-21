@@ -643,7 +643,10 @@ export function initCemMap() {
 
   function applyExtrudeHeight(entry, h) {
     entry.h = h;
-    entry.side.setAttribute("d", buildSideD(entry.pts, entry.baseArea, h));
+    // Боковые грани = исходный скруглённый контур с толстой обводкой по вертикали:
+    // объём повторяет форму комнаты точно, без «ступенек» на скруглениях.
+    entry.side.style.strokeWidth = `${h.toFixed(2)}px`;
+    entry.side.style.transform = `translate(0px, ${(-h / 2).toFixed(2)}px)`;
     entry.shape.style.transform = `translate(0px, ${(-h).toFixed(2)}px)`;
     entry.clone.style.opacity = Math.min(1, h / (EXTRUDE_H * 0.4)).toFixed(3);
   }
@@ -672,7 +675,7 @@ export function initCemMap() {
   }
 
   function syncExtrusions() {
-    floors.forEach((floor) => {
+    floors.forEach((floor, floorId) => {
       floor.placeNodes.forEach((node) => {
         const target = node.classList.contains("is-hover") ? EXTRUDE_H : 0;
         // активный клон поднимаем самым верхним слоем: объём комнаты перекрывает и обводку, и лифт/туалет
@@ -682,6 +685,10 @@ export function initCemMap() {
         }
         animateExtrude(node, target);
       });
+      // на 4 и -1 этаже лифт и туалет всегда остаются видимыми поверх объёма ховерной комнаты
+      if (floorId === "4" || floorId === "-1") {
+        floor.coreGroups.forEach(({ g }) => floor.g.appendChild(g));
+      }
     });
   }
 

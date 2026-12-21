@@ -1185,7 +1185,7 @@
     });
   }
 
-  // js/components/cem-map.js?v=cem-polish-v6-20261221
+  // js/components/cem-map.js?v=cem-tip-v8-20261221
   var NS = "http://www.w3.org/2000/svg";
   var ARC = [[718, 262], [700, 282], [640, 288], [585, 300], [535, 322], [495, 355], [462, 395], [440, 430], [425, 465], [412, 500]];
   var BUILDING = [[75, 66], [700, 66], [718, 84], ...ARC, [458, 640], [450, 665], [262, 705], [245, 698], [66, 100]];
@@ -1756,7 +1756,8 @@
     const extrudeCache = /* @__PURE__ */ new Map();
     function applyExtrudeHeight(entry, h) {
       entry.h = h;
-      entry.side.setAttribute("d", buildSideD(entry.pts, entry.baseArea, h));
+      entry.side.style.strokeWidth = `${h.toFixed(2)}px`;
+      entry.side.style.transform = `translate(0px, ${(-h / 2).toFixed(2)}px)`;
       entry.shape.style.transform = `translate(0px, ${(-h).toFixed(2)}px)`;
       entry.clone.style.opacity = Math.min(1, h / (EXTRUDE_H * 0.4)).toFixed(3);
     }
@@ -1783,7 +1784,7 @@
       entry.raf = requestAnimationFrame(step2);
     }
     function syncExtrusions() {
-      floors.forEach((floor) => {
+      floors.forEach((floor, floorId) => {
         floor.placeNodes.forEach((node) => {
           const target = node.classList.contains("is-hover") ? EXTRUDE_H : 0;
           if (target > 0) {
@@ -1792,6 +1793,9 @@
           }
           animateExtrude(node, target);
         });
+        if (floorId === "4" || floorId === "-1") {
+          floor.coreGroups.forEach(({ g }) => floor.g.appendChild(g));
+        }
       });
     }
     function placeTipAt(clientX, clientY) {

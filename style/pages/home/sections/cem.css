@@ -298,6 +298,9 @@
 
 .cem-place-clone .cem-room-side {
   fill: color-mix(in srgb, var(--color-orange, #ff5b37) 68%, #7a1c08);
+  stroke: color-mix(in srgb, var(--color-orange, #ff5b37) 68%, #7a1c08);
+  stroke-linejoin: round;
+  stroke-linecap: round;
 }
 
 .cem-place-clone .cem-room-label {
@@ -364,16 +367,13 @@
 
 .cem-tip__title {
   color: #161616;
-  font-size: 1.35rem;
-  font-weight: 600;
+  font-size: 1.6rem;
+  font-weight: 700;
   line-height: 1.25;
 }
 
 .cem-tip__sub {
-  margin-top: .4rem;
-  color: #8b9296;
-  font-size: 1.1rem;
-  line-height: 1.3;
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
