@@ -233,13 +233,16 @@
   left: 86.5rem;
   z-index: 3;
   padding: 1.4rem 2.8rem;
-  border-radius: 2.8rem 2.8rem 0 2.8rem;
+  /* острый угол снизу слева — смотрит на помощника */
+  border-radius: 2.8rem 2.8rem 2.8rem 0;
   background: #fff;
   box-shadow: -1.2rem 1.2rem 3.2rem rgba(64, 80, 90, .1);
   font-size: 2rem;
   line-height: 2.8rem;
   white-space: nowrap;
+  transform: rotate(-4deg);
   will-change: translate;
+  transform-origin: 0 100%;
 }
 
 .assistant-card {
