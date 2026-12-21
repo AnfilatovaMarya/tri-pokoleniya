@@ -6,8 +6,8 @@
 }
 
 .cem__title {
-  margin-top: 5.9rem;
-  line-height: 8.8rem;
+  margin-top: 4.8rem;
+  line-height: 8.6rem;
 }
 
 @media (min-width: 1100px) {
@@ -17,26 +17,27 @@
 }
 
 .cem__aside {
-  margin: 6.6rem 0 0;
+  margin: 7.7rem 0 0;
   max-width: 62rem;
 }
 
 .cem__lead {
-  max-width: 58rem;
+  max-width: 56rem;
 }
 
-/* «Перейти на сайт ЦЭМ» — под вводным текстом справа от заголовка */
+/* «Сайт ЦЭМ» — в левой колонке под заголовком, над подписью этажа */
 .cem__link {
   display: inline-flex;
+  align-self: flex-start;
   align-items: center;
   gap: 1.6rem;
-  margin-top: 2.6rem;
-  height: 4.8rem;
+  height: 6rem;
   padding-right: 1rem;
   font-size: 1.2rem;
   font-weight: 600;
   letter-spacing: .08em;
   text-transform: uppercase;
+  white-space: nowrap;
   transition: color .4s;
 }
 
@@ -45,11 +46,11 @@
   flex: none;
   align-items: center;
   justify-content: center;
-  width: 4.8rem;
-  height: 4.8rem;
+  width: 6rem;
+  height: 6rem;
   background: var(--gradient-cem);
   color: #fff;
-  font-size: 1.26rem;
+  font-size: 1.5rem;
   font-weight: 600;
   letter-spacing: .02em;
   text-transform: none;
@@ -74,13 +75,25 @@
 
 .cem__body {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 3rem;
-  margin-top: 5.2rem;
+  grid-template-columns: minmax(25rem, 1fr) minmax(0, calc(var(--col) * 7.2)) auto;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 2.4rem;
+  margin-top: 4.8rem;
+}
+
+.cem__side {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  min-width: 0;
+  padding-bottom: 1rem;
 }
 
 .cem__preview {
+  display: flex;
+  align-items: center;
   min-width: 0;
 }
 
@@ -103,9 +116,7 @@
 .cem__stage {
   position: relative;
   width: 100%;
-  max-width: calc(var(--col) * 7.4);
   aspect-ratio: var(--cem-map-ratio, 1.62);
-  margin-top: 2.4rem;
 }
 
 .cem__svg {
@@ -200,6 +211,7 @@
 .cem__svg .cem-floor:not(.is-current) .cem-place,
 .cem__svg .cem-floor:not(.is-current) .cem-room-shape,
 .cem__svg .cem-floor:not(.is-current) .cem-hit-rect,
+.cem__svg .cem-floor:not(.is-current) .cem-room-hit,
 .cem__svg .cem-floor:not(.is-current) .cem-core {
   pointer-events: none;
 }
@@ -225,29 +237,53 @@
 
 .cem-room-shape {
   fill: var(--floor-color, var(--cem-teal));
-  transition: fill .3s ease;
+  transition: fill .3s ease, stroke-opacity .3s ease;
+}
+
+.cem-room-side {
+  fill: color-mix(in srgb, var(--floor-color, var(--cem-teal)) 58%, #0d3f49);
+  stroke: none;
+  pointer-events: none;
 }
 
 .cem-place--muted .cem-room-shape {
   fill: #e3e3e3;
 }
 
+.cem-place--muted .cem-room-side {
+  fill: #b8c3c9;
+  stroke: none;
+}
+
+/* Ховер: остальные комнаты бледнеют, активная вырастает в объём без белой обводки */
 .cem-floor.has-hover .cem-place {
   opacity: .38;
 }
 
 .cem-floor.has-hover .cem-place.is-hover {
   opacity: 1;
-  transform: translateY(-.7rem);
-  filter: drop-shadow(0 .9rem 1rem rgba(18, 42, 48, .18));
+  transform: none;
+  filter: none;
 }
 
-.cem-place.is-hover .cem-room-shape {
-  fill: color-mix(in srgb, var(--floor-color, var(--cem-teal)) 86%, #16323a);
+.cem-room-hit {
+  fill: transparent;
+  stroke: none;
+  pointer-events: all;
+}
+
+/* Клон ховерной комнаты: только визуал поверх обводки, курсор не перехватывает */
+.cem-place-clone,
+.cem-place-clone * {
+  pointer-events: none !important;
+}
+
+.cem-place-clone .cem-room-shape {
+  stroke-opacity: 0;
 }
 
 .cem-place--muted.is-hover .cem-room-shape {
-  fill: #cdd6dc;
+  fill: #e3e3e3;
 }
 
 .cem-place:focus-visible .cem-room-shape {

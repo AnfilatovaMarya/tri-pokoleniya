@@ -293,6 +293,36 @@ function samplePathPoints(pathEl, count = 96) {
   return out;
 }
 
+/* ---------- объём комнаты при ховере ---------- */
+const EXTRUDE_H = 15;
+
+function signedArea(pts) {
+  let a = 0;
+  for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+    a += pts[j][0] * pts[i][1] - pts[i][0] * pts[j][1];
+  }
+  return a;
+}
+
+// Основание в исходном контуре + соединяющие четырёхугольники от каждого ребра к сдвинутому вверх краю.
+function buildSideD(pts, baseArea, h) {
+  let d = "M" + pts.map((p) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join("L") + "Z";
+  if (h < 0.05) return d;
+  const n = pts.length;
+  for (let i = 0; i < n; i++) {
+    const a = pts[i];
+    const b = pts[(i + 1) % n];
+    let quad = [a, b, [b[0], b[1] - h], [a[0], a[1] - h]];
+    if ((signedArea(quad) > 0) !== (baseArea > 0)) quad = quad.reverse();
+    d += "M" + quad.map((p) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join("L") + "Z";
+  }
+  return d;
+}
+
+function raisedTopD(pts, h) {
+  return "M" + pts.map((p) => `${p[0].toFixed(1)} ${(p[1] - h).toFixed(1)}`).join("L") + "Z";
+}
+
 function pointInPoly(x, y, poly) {
   let inside = false;
   for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
@@ -440,12 +470,29 @@ function drawFloor(svg, id, places) {
     el("title", {}, rg).textContent = room.label;
     const inner = el("g", { class: "cem-place-inner" }, rg);
     if (!room.corridor) {
+      const d = PDF_ROOMS[room.id] || roundedPath(room.poly.map(proj), 11);
+      // плоская плита комнаты: не двигается и не меняется под курсором
       el("path", {
+        class: "cem-room-side",
+        d
+      }, inner);
+      const shapeEl = el("path", {
         class: "cem-room-shape",
-        d: PDF_ROOMS[room.id] || roundedPath(room.poly.map(proj), 11),
+        d,
         stroke: "#ffffff",
         "stroke-width": 8.4,
         "stroke-linejoin": "round"
+      }, inner);
+      // Статичная прозрачная зона наведения на весь будущий объём (плита + боковые грани).
+      // Объём рисуется отдельным клоном, поэтому хит-зона никогда не меняется под курсором.
+      const pts = samplePathPoints(shapeEl, 64);
+      const baseArea = signedArea(pts);
+      rg.__pts = pts;
+      rg.__baseArea = baseArea;
+      el("path", {
+        class: "cem-room-hit",
+        d: buildSideD(pts, baseArea, EXTRUDE_H) + raisedTopD(pts, EXTRUDE_H),
+        fill: "transparent"
       }, inner);
     }
     room.anchorScreen = proj(room.pin || centroid(room.poly));
@@ -545,8 +592,12 @@ export function initCemMap() {
         if (spot) {
           const dx = spot[0] - (b.x + b.width / 2);
           const dy = spot[1] - (b.y + b.height / 2);
-          box.setAttribute("transform", `translate(${dx.toFixed(1)} ${dy.toFixed(1)})`);
+          const shift = `translate(${dx.toFixed(1)} ${dy.toFixed(1)})`;
+          box.setAttribute("transform", shift);
           room.labelScreenPos = spot;
+          const clone = floor.g.querySelector(`.cem-place-clone[data-clone-for="${roomId}"]`);
+          const cb = clone && clone.querySelector(".cem-label-box");
+          if (cb) cb.setAttribute("transform", shift);
         }
       });
     });
@@ -567,6 +618,47 @@ export function initCemMap() {
   let currentId = "1";
   let hovered = null;
   let pinned = null;
+
+  /* ---------- плавный объём комнаты: рисуется клоном поверх обводки, оригинал статичен ---------- */
+  const extrudeCache = new Map();
+
+  function applyExtrudeHeight(entry, h) {
+    entry.h = h;
+    entry.side.setAttribute("d", buildSideD(entry.pts, entry.baseArea, h));
+    entry.shape.style.transform = `translate(0px, ${(-h).toFixed(2)}px)`;
+    entry.clone.style.opacity = Math.min(1, h / (EXTRUDE_H * 0.4)).toFixed(3);
+  }
+
+  function animateExtrude(node, targetH) {
+    const entry = extrudeCache.get(node);
+    if (!entry) return;
+    if (entry.raf) cancelAnimationFrame(entry.raf);
+    entry.raf = 0;
+    const from = entry.h;
+    if (reduceMotion || Math.abs(from - targetH) < 0.05) {
+      applyExtrudeHeight(entry, targetH);
+      return;
+    }
+    const dur = targetH > from ? 380 : 300;
+    let start = -1;
+    const step = (now) => {
+      if (start < 0) start = now;
+      const t = Math.max(0, Math.min(1, (now - start) / dur));
+      const ease = 1 - Math.pow(1 - t, 3);
+      applyExtrudeHeight(entry, from + (targetH - from) * ease);
+      if (t < 1) entry.raf = requestAnimationFrame(step);
+      else entry.raf = 0;
+    };
+    entry.raf = requestAnimationFrame(step);
+  }
+
+  function syncExtrusions() {
+    floors.forEach((floor) => {
+      floor.placeNodes.forEach((node) => {
+        animateExtrude(node, node.classList.contains("is-hover") ? EXTRUDE_H : 0);
+      });
+    });
+  }
 
   function placeTipAt(clientX, clientY) {
     const r = stage.getBoundingClientRect();
@@ -601,20 +693,27 @@ export function initCemMap() {
     const floor = floors.get(currentId);
     floor.g.classList.add("has-hover");
     rg.classList.add("is-hover");
-    floor.roomsLayer.appendChild(rg);
+    // оригинал остаётся на месте и служит только хит-зоной; яркий объём рисует клон выше обводки
+    if (extrudeCache.has(rg)) rg.style.opacity = "0";
     tipTitle.textContent = room.label;
     tipSub.textContent = ROOM_NOTES[room.id] || FLOOR_META[currentId];
     tip.classList.add("is-visible");
     if (event && event.clientX) placeTipAt(event.clientX, event.clientY);
     else positionTipForRoom(room, rg);
+    syncExtrusions();
   }
 
   function clearHoverState() {
-    const floor = floors.get(currentId);
-    floor.g.classList.remove("has-hover");
-    floor.placeNodes.forEach((node) => node.classList.remove("is-hover"));
+    floors.forEach((floor) => {
+      floor.g.classList.remove("has-hover");
+      floor.placeNodes.forEach((node) => {
+        node.classList.remove("is-hover");
+        node.style.opacity = "";
+      });
+    });
     hovered = null;
     if (!pinned) tip.classList.remove("is-visible");
+    syncExtrusions();
   }
 
   Object.entries(FLOORS).forEach(([floorId, places]) => {
@@ -630,6 +729,26 @@ export function initCemMap() {
         const y1 = room.textPos[1] - 66;
         const y2 = room.textPos[1] + 26;
         el("rect", { class: "cem-hit-rect", x: x1, y: y1, width: x2 - x1, height: y2 - y1, fill: "transparent" }, rg);
+      }
+
+      const sideEl = $(".cem-room-side", rg);
+      const shapeEl = $(".cem-room-shape", rg);
+      if (sideEl && shapeEl && rg.__pts) {
+        const inner = $(".cem-place-inner", rg);
+        const clone = el("g", { class: "cem-place-clone", "data-clone-for": room.id, "pointer-events": "none" }, floor.g);
+        clone.style.opacity = "0";
+        Array.from(inner.childNodes).forEach((ch) => {
+          if (!(ch.classList && ch.classList.contains("cem-room-hit"))) clone.appendChild(ch.cloneNode(true));
+        });
+        extrudeCache.set(rg, {
+          clone,
+          side: $(".cem-room-side", clone),
+          shape: $(".cem-room-shape", clone),
+          pts: rg.__pts,
+          baseArea: rg.__baseArea,
+          h: 0,
+          raf: 0
+        });
       }
 
       rg.addEventListener("pointerenter", (e) => {
