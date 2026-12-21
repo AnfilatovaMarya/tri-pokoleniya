@@ -778,7 +778,9 @@
                   <linearGradient id="ai-visor-sweep" x1="0" y1="1" x2="1" y2="0">
                     <stop stop-color="#fff" stop-opacity=".12"/><stop offset=".35" stop-color="#fff" stop-opacity=".54"/><stop offset=".75" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity=".30"/>
                   </linearGradient>
-                  <linearGradient id="ai-visor-frost" x1=".2" y1="0" x2=".68" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#f3f8ff"/></linearGradient>
+                  <linearGradient id="ai-visor-frost" x1=".2" y1="0" x2=".68" y2="1">
+                    <stop stop-color="#e4dff5" stop-opacity=".86"/><stop offset=".42" stop-color="#cfdde9" stop-opacity=".86"/><stop offset="1" stop-color="#cbf0fc" stop-opacity=".76"/>
+                  </linearGradient>
                   <linearGradient id="ai-visor-visor-edge" x1=".4" y1="0" x2=".65" y2="1">
                     <stop stop-color="#fff" stop-opacity=".96"/><stop offset=".49" stop-color="#fff" stop-opacity=".62"/><stop offset="1" stop-color="#e4faff" stop-opacity=".22"/>
                   </linearGradient>
@@ -826,10 +828,15 @@
                       <g data-visor>
                         <use href="#ai-visor-visor-shape" transform="translate(0 13)" fill="#367bc6" opacity=".36" filter="url(#ai-visor-soft)"/>
                         <use href="#ai-visor-visor-shape" fill="url(#ai-visor-frost)"/>
+                        <g clip-path="url(#ai-visor-visor-clip)">
+                          <ellipse cx="533" cy="748" rx="294" ry="204" fill="url(#ai-visor-cyan)" opacity=".32"/>
+                          <ellipse cx="886" cy="414" rx="210" ry="137" fill="url(#ai-visor-peach)" opacity=".42"/>
+                          <ellipse cx="329" cy="509" rx="231" ry="178" fill="url(#ai-visor-pink)" opacity=".32"/>
+                        </g>
                         <use href="#ai-visor-visor-shape" fill="none" stroke="url(#ai-visor-visor-edge)" stroke-width="2" opacity=".8"/>
                         <path data-flex-highlight d="M300 615 C303 490 370 428 507 415 C438 430 383 439 347 479 C312 519 307 576 300 615 Z M748 433 C850 422 900 454 922 529 C910 502 880 490 846 478 C825 457 799 447 748 433 Z" fill="white" opacity=".82" filter="url(#ai-visor-polish)"/>
-                        <path data-mouth d="M578 626 Q627 652 676 626" fill="none" stroke="#1392F2" stroke-width="11" stroke-linecap="round" filter="url(#ai-visor-glow)"/>
-                        <g data-gaze fill="#1392F2">
+                        <path data-mouth d="M578 626 Q627 652 676 626" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" filter="url(#ai-visor-glow)"/>
+                        <g data-gaze fill="#fff">
                           <g transform="translate(499 577)"><g data-eye filter="url(#ai-visor-glow)"><use href="#ai-visor-eye-shape"/></g></g>
                           <g transform="translate(754 577)"><g data-eye filter="url(#ai-visor-glow)"><use href="#ai-visor-eye-shape"/></g></g>
                         </g>
@@ -1257,7 +1264,9 @@
                           <linearGradient id="ai-orb-sweep" x1="0" y1="1" x2="1" y2="0">
                             <stop stop-color="#fff" stop-opacity=".12"/><stop offset=".35" stop-color="#fff" stop-opacity=".54"/><stop offset=".75" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity=".30"/>
                           </linearGradient>
-                          <linearGradient id="ai-orb-frost" x1=".2" y1="0" x2=".68" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#f3f8ff"/></linearGradient>
+                          <linearGradient id="ai-orb-frost" x1=".2" y1="0" x2=".68" y2="1">
+                              <stop stop-color="#e4dff5" stop-opacity=".86"/><stop offset=".42" stop-color="#cfdde9" stop-opacity=".86"/><stop offset="1" stop-color="#cbf0fc" stop-opacity=".76"/>
+                            </linearGradient>
                           <linearGradient id="ai-orb-visor-edge" x1=".4" y1="0" x2=".65" y2="1">
                             <stop stop-color="#fff" stop-opacity=".96"/><stop offset=".49" stop-color="#fff" stop-opacity=".62"/><stop offset="1" stop-color="#e4faff" stop-opacity=".22"/>
                           </linearGradient>
@@ -1305,10 +1314,15 @@
                               <g data-visor>
                                 <use href="#ai-orb-visor-shape" transform="translate(0 13)" fill="#367bc6" opacity=".36" filter="url(#ai-orb-soft)"/>
                                 <use href="#ai-orb-visor-shape" fill="url(#ai-orb-frost)"/>
+                                <g clip-path="url(#ai-orb-visor-clip)">
+                                  <ellipse cx="533" cy="748" rx="294" ry="204" fill="url(#ai-orb-cyan)" opacity=".32"/>
+                                  <ellipse cx="886" cy="414" rx="210" ry="137" fill="url(#ai-orb-peach)" opacity=".42"/>
+                                  <ellipse cx="329" cy="509" rx="231" ry="178" fill="url(#ai-orb-pink)" opacity=".32"/>
+                                </g>
                                 <use href="#ai-orb-visor-shape" fill="none" stroke="url(#ai-orb-visor-edge)" stroke-width="2" opacity=".8"/>
                                 <path d="M300 615 C303 490 370 428 507 415 C438 430 383 439 347 479 C312 519 307 576 300 615 Z M748 433 C850 422 900 454 922 529 C910 502 880 490 846 478 C825 457 799 447 748 433 Z" fill="white" opacity=".82" filter="url(#ai-orb-polish)"/>
-                                <path data-orb-mouth d="M578 626 Q627 652 676 626" fill="none" stroke="#1392F2" stroke-width="11" stroke-linecap="round" filter="url(#ai-orb-glow)"/>
-                                <g data-orb-gaze fill="#1392F2">
+                                <path data-orb-mouth d="M578 626 Q627 652 676 626" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" filter="url(#ai-orb-glow)"/>
+                                <g data-orb-gaze fill="#fff">
                                   <g transform="translate(499 577)"><g data-eye filter="url(#ai-orb-glow)"><use href="#ai-orb-eye-shape"/></g></g>
                                   <g transform="translate(754 577)"><g data-eye filter="url(#ai-orb-glow)"><use href="#ai-orb-eye-shape"/></g></g>
                                 </g>
