@@ -1183,7 +1183,7 @@
     });
   }
 
-  // js/components/cem-map.js?v=cem-pill-v16-20261221
+  // js/components/cem-map.js?v=cem-pill-v17-20261221
   var NS = "http://www.w3.org/2000/svg";
   var ARC = [[718, 262], [700, 282], [640, 288], [585, 300], [535, 322], [495, 355], [462, 395], [440, 430], [425, 465], [412, 500]];
   var BUILDING = [[75, 66], [700, 66], [718, 84], ...ARC, [458, 640], [450, 665], [262, 705], [245, 698], [66, 100]];
@@ -1474,8 +1474,8 @@
   var PILL_LOGO = "assets/images/common/logo.svg";
   function drawClinicPill(parent, floorColor) {
     const [ax, ay] = proj([408, 408]);
-    const logoH = 56, logoW = logoH * (203 / 38);
-    const w = logoW + 64, h = 100, gap = 88;
+    const logoH = 42, logoW = logoH * (203 / 38);
+    const w = logoW + 44, h = 78, gap = 88;
     const x = ax - 12, y = ay - gap - h;
     const pill = el("g", { class: "cem-pill", "pointer-events": "none" }, parent);
     const defs = el("defs", {}, pill);
@@ -1496,13 +1496,13 @@
       y: y.toFixed(1),
       width: w,
       height: h,
-      rx: 20,
+      rx: 16,
       fill: "#ffffff",
       filter: "url(#cem-pill-shadow)"
     }, pill);
     el("image", {
       href: PILL_LOGO,
-      x: (x + 32).toFixed(1),
+      x: (x + 22).toFixed(1),
       y: (y + (h - logoH) / 2).toFixed(1),
       width: logoW.toFixed(1),
       height: logoH
