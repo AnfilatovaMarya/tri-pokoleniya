@@ -182,7 +182,7 @@
 .messenger__link--voice {
   width: 60px;
   height: 60px;
-  background: linear-gradient(135deg, #2aaab8 0%, #2aaab8 35%, #fc7c62 75%, #fcc47c 100%);
+  background: var(--color-teal, #2fb7c1);
 }
 
 .messenger__link--voice .icon {
@@ -195,7 +195,7 @@
   content: "";
   position: absolute;
   inset: -1px;
-  border: 1px solid #2aaab8;
+  border: 1px solid var(--color-teal, #2fb7c1);
   border-radius: 50%;
   animation: ping 2.4s var(--ease) infinite;
 }
