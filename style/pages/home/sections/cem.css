@@ -104,6 +104,10 @@
   }
 }
 
+.cem__floor-head {
+  width: max-content;
+}
+
 .cem__floor-title {
   color: var(--floor-color, var(--cem-teal));
   font-family: "IBM Plex Serif", Georgia, serif;
@@ -111,6 +115,7 @@
   font-style: italic;
   font-weight: 500;
   line-height: 1.05;
+  white-space: nowrap;
   transition: color .45s ease;
 }
 
@@ -118,6 +123,7 @@
   margin-top: 1rem;
   color: #9aa1a4;
   font-size: 1.5rem;
+  white-space: nowrap;
 }
 
 .cem__stage {

@@ -31,7 +31,7 @@ import { initMagnetic } from "./components/magnetic.js";
 import { initSmoothScroll } from "./components/smooth-scroll.js";
 import { initContrast } from "./components/contrast.js";
 import { initGallery } from "./components/gallery.js";
-import { initCemMap, initCemSlider } from "./components/cem-map.js?v=cem-flat-v20-20261220";
+import { initCemMap, initCemSlider } from "./components/cem-map.js?v=cem-flat-v21-20261220";
 import { initOpticalAlign } from "./components/optical-align.js";
 
 function initApp() {
