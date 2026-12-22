@@ -11,7 +11,7 @@
 
 import { $, $$ } from "../utils/dom.js";
 import { reducedMotion, isDesktop } from "../utils/media.js";
-import { initAiVisor } from "./ai-visor.js?v=ai-soft-v9-20261221";
+import { initAiVisor } from "./ai-visor.js?v=ai-soft-v11-20261222";
 
 export function initAssistant() {
   const stage = $("[data-assistant]");

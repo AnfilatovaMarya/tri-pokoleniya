@@ -238,7 +238,7 @@
     });
   }
 
-  // js/components/ai-visor.js?v=ai-soft-v9-20261221
+  // js/components/ai-visor.js?v=ai-soft-v11-20261222
   function initAiVisor(scope = document) {
     const svg = scope.querySelector("[data-ai-visor]");
     if (!svg) return;
@@ -291,6 +291,31 @@
       if (event.pointerType !== "mouse") release();
     });
     window.addEventListener("pointercancel", release);
+    let reacting = false;
+    body.addEventListener("click", () => {
+      if (reacting || reduce.matches) return;
+      reacting = true;
+      const shake = svg.animate(
+        [
+          { transform: "translateX(0) rotate(0deg)" },
+          { transform: "translateX(-9px) rotate(-1.2deg)", offset: 0.1 },
+          { transform: "translateX(8px) rotate(1.05deg)", offset: 0.26 },
+          { transform: "translateX(-6px) rotate(-0.8deg)", offset: 0.42 },
+          { transform: "translateX(4.5px) rotate(0.6deg)", offset: 0.58 },
+          { transform: "translateX(-3px) rotate(-0.4deg)", offset: 0.74 },
+          { transform: "translateX(1.5px) rotate(0.2deg)", offset: 0.88 },
+          { transform: "translateX(0) rotate(0deg)" }
+        ],
+        { duration: 900, easing: "ease-in-out" }
+      );
+      shake.finished.catch(() => {
+      }).then(() => {
+        reacting = false;
+      });
+      const eyes = svg.querySelectorAll("[data-eye]");
+      eyes.forEach((eye) => eye.classList.add("is-squint"));
+      setTimeout(() => eyes.forEach((eye) => eye.classList.remove("is-squint")), 920);
+    });
     function frame(now) {
       if (!running) return;
       const dt = previous ? Math.min((now - previous) / 1e3, 0.034) : 0;
@@ -366,7 +391,7 @@
     updateMotion();
   }
 
-  // js/components/assistant.js?v=assistant-soft-v3-20261221
+  // js/components/assistant.js?v=assistant-happy-v2-20261222
   function initAssistant() {
     const stage = $("[data-assistant]");
     if (!stage) return;
@@ -1183,7 +1208,7 @@
     });
   }
 
-  // js/components/cem-map.js?v=cem-pill-v17-20261221
+  // js/components/cem-map.js?v=cem-pill-v19-20261222
   var NS = "http://www.w3.org/2000/svg";
   var ARC = [[718, 262], [700, 282], [640, 288], [585, 300], [535, 322], [495, 355], [462, 395], [440, 430], [425, 465], [412, 500]];
   var BUILDING = [[75, 66], [700, 66], [718, 84], ...ARC, [458, 640], [450, 665], [262, 705], [245, 698], [66, 100]];

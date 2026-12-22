@@ -14,7 +14,7 @@ import { initMobileMenu } from "./components/mobile-menu.js";
 import { initSideNav } from "./components/side-nav.js";
 import { initCemBadge } from "./components/cem-badge.js";
 import { initHeaderSearch } from "./components/header-search.js";
-import { initAssistant } from "./components/assistant.js?v=assistant-soft-v3-20261221";
+import { initAssistant } from "./components/assistant.js?v=assistant-happy-v2-20261222";
 import { initHeroVideo } from "./components/hero-video.js";
 import { initGenerations } from "./components/generations.js?v=gen-slider-v7-20261214";
 import { initTabs } from "./components/tabs.js";
@@ -31,7 +31,7 @@ import { initMagnetic } from "./components/magnetic.js";
 import { initSmoothScroll } from "./components/smooth-scroll.js";
 import { initContrast } from "./components/contrast.js";
 import { initGallery } from "./components/gallery.js";
-import { initCemMap, initCemSlider } from "./components/cem-map.js?v=cem-pill-v17-20261221";
+import { initCemMap, initCemSlider } from "./components/cem-map.js?v=cem-pill-v19-20261222";
 import { initOpticalAlign } from "./components/optical-align.js";
 
 function initApp() {

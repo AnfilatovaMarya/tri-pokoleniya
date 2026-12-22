@@ -53,6 +53,20 @@
 .ai-visor [data-body] {
   touch-action: pan-y;
   pointer-events: auto;
+  cursor: pointer;
+}
+
+/* Прищур во время вибрации (класс из ai-visor.js) */
+.ai-visor [data-eye].is-squint {
+  animation-name: ai-visor-squint;
+  animation-duration: .92s;
+  animation-iteration-count: 1;
+}
+
+@keyframes ai-visor-squint {
+  0% { transform: scaleY(1); }
+  12%, 82% { transform: scaleY(.55); }
+  100% { transform: scaleY(1); }
 }
 
 .ai-visor .glaze {
@@ -81,6 +95,12 @@
   align-items: flex-start;
   width: 98rem;
   padding-top: 21rem;
+  /* колонка визуально шире текста и перекрывает помощника — клики должны доходить до него */
+  pointer-events: none;
+}
+
+.assistant__body :is(.assistant__ask, .assistant__tags) {
+  pointer-events: auto;
 }
 
 .assistant__title {
@@ -242,6 +262,12 @@
   white-space: nowrap;
   will-change: translate;
   transform-origin: 0 100%;
+}
+
+/* Парящие подписи и карточки некликабельны — клики проходят к помощнику */
+.assistant-hello,
+.assistant-card {
+  pointer-events: none;
 }
 
 .assistant-card {

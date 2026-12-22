@@ -67,6 +67,31 @@ export function initAiVisor(scope = document) {
   });
   window.addEventListener("pointercancel", release);
 
+  /* Клик по помощнику — мягкая плавная вибрация */
+  let reacting = false;
+  body.addEventListener("click", () => {
+    if (reacting || reduce.matches) return;
+    reacting = true;
+    const shake = svg.animate(
+      [
+        { transform: "translateX(0) rotate(0deg)" },
+        { transform: "translateX(-9px) rotate(-1.2deg)", offset: 0.1 },
+        { transform: "translateX(8px) rotate(1.05deg)", offset: 0.26 },
+        { transform: "translateX(-6px) rotate(-0.8deg)", offset: 0.42 },
+        { transform: "translateX(4.5px) rotate(0.6deg)", offset: 0.58 },
+        { transform: "translateX(-3px) rotate(-0.4deg)", offset: 0.74 },
+        { transform: "translateX(1.5px) rotate(0.2deg)", offset: 0.88 },
+        { transform: "translateX(0) rotate(0deg)" }
+      ],
+      { duration: 900, easing: "ease-in-out" }
+    );
+    shake.finished.catch(() => {}).then(() => { reacting = false; });
+    // хитрый прищур на время вибрации
+    const eyes = svg.querySelectorAll("[data-eye]");
+    eyes.forEach((eye) => eye.classList.add("is-squint"));
+    setTimeout(() => eyes.forEach((eye) => eye.classList.remove("is-squint")), 920);
+  });
+
   function frame(now) {
     if (!running) return;
 
