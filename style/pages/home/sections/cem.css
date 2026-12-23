@@ -164,7 +164,7 @@
   font-family: "IBM Plex Serif", Georgia, serif;
   font-size: 3rem;
   font-style: italic;
-  font-weight: 400;
+  font-weight: 700;
   line-height: 1;
   transition: color .3s, border-color .3s, background .3s, transform .3s var(--ease), box-shadow .3s;
 }
