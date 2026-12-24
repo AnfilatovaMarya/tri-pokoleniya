@@ -16,8 +16,14 @@
   }
 }
 
+@media (min-width: 1100px) {
+  .cem__aside {
+    margin-left: var(--col);
+  }
+}
+
 .cem__aside {
-  margin: 7.7rem 0 0;
+  margin-top: 7.7rem;
   max-width: 62rem;
 }
 
@@ -110,7 +116,7 @@
 
 .cem__floor-title {
   color: var(--floor-color, var(--cem-teal));
-  font-family: "IBM Plex Serif", Georgia, serif;
+  font-family: var(--font-base);
   font-size: 5.8rem;
   font-style: normal;
   font-weight: 700;
@@ -161,7 +167,7 @@
   background: transparent;
   color: #161616;
   cursor: pointer;
-  font-family: "IBM Plex Serif", Georgia, serif;
+  font-family: var(--font-base);
   font-size: 3rem;
   font-style: normal;
   font-weight: 700;

@@ -1208,7 +1208,7 @@
     });
   }
 
-  // js/components/cem-map.js?v=cem-pill-v26-20261224
+  // js/components/cem-map.js?v=cem-pill-v29-20261224
   var NS = "http://www.w3.org/2000/svg";
   var ARC = [[718, 262], [700, 282], [640, 288], [585, 300], [535, 322], [495, 355], [462, 395], [440, 430], [425, 465], [412, 500]];
   var BUILDING = [[75, 66], [700, 66], [718, 84], ...ARC, [458, 640], [450, 665], [262, 705], [245, 698], [66, 100]];
@@ -1271,7 +1271,7 @@
       { id: "mrtoffice", label: "\u041E\u0444\u0438\u0441 \xAB\u041C\u0420\u0422-\u042D\u043A\u0441\u043F\u0435\u0440\u0442\xBB", short: "\u041E\u0424\u0418\u0421", icon: "mrt", poly: [[214, 600], [318, 600], [340, 686], [262, 705], [245, 698]], pin: [272, 642] }
     ],
     "4": [
-      { id: "ours", label: "\u041C\u043D\u043E\u0433\u043E\u043F\u0440\u043E\u0444\u0438\u043B\u044C\u043D\u0430\u044F \u0441\u0435\u043C\u0435\u0439\u043D\u0430\u044F \u043A\u043B\u0438\u043D\u0438\u043A\u0430 \xAB\u0422\u0440\u0438 \u043F\u043E\u043A\u043E\u043B\u0435\u043D\u0438\u044F\xBB \u2014 \u0432\u0435\u0441\u044C \u044D\u0442\u0430\u0436", short: "\u0422\u0420\u0418 \u041F\u041E\u041A\u041E\u041B\u0415\u041D\u0418\u042F", icon: "ours", textPos: [625, 525], poly: BUILDING, pill: true }
+      { id: "ours", label: "\u041C\u043D\u043E\u0433\u043E\u043F\u0440\u043E\u0444\u0438\u043B\u044C\u043D\u0430\u044F \u0441\u0435\u043C\u0435\u0439\u043D\u0430\u044F \u043A\u043B\u0438\u043D\u0438\u043A\u0430 \xAB\u0422\u0440\u0438 \u043F\u043E\u043A\u043E\u043B\u0435\u043D\u0438\u044F\xBB \u2014 \u0432\u0435\u0441\u044C \u044D\u0442\u0430\u0436", short: "\u041A\u041B\u0418\u041D\u0418\u041A\u0410\n\u0422\u0420\u0418 \u041F\u041E\u041A\u041E\u041B\u0415\u041D\u0418\u042F", icon: "ours", textPos: [625, 525], poly: BUILDING }
     ],
     "3": [
       { id: "office3", label: "\u0423\u043F\u0440\u0430\u0432\u043B\u044F\u044E\u0449\u0430\u044F \u043A\u043E\u043C\u043F\u0430\u043D\u0438\u044F \u0438 \u043E\u0444\u0438\u0441\u044B", short: "\u041E\u0424\u0418\u0421\u042B", icon: "office", poly: TL },
@@ -1496,44 +1496,6 @@
   function raisedTopD(pts, h) {
     return "M" + pts.map((p) => `${p[0].toFixed(1)} ${(p[1] - h).toFixed(1)}`).join("L") + "Z";
   }
-  var PILL_LOGO = "assets/images/common/logo.svg";
-  function drawClinicPill(parent, floorColor) {
-    const [ax, ay] = proj([408, 408]);
-    const logoH = 42, logoW = logoH * (203 / 38);
-    const w = logoW + 44, h = 78, gap = 88;
-    const x = ax - 12, y = ay - gap - h;
-    const pill = el("g", { class: "cem-pill", "pointer-events": "none" }, parent);
-    const defs = el("defs", {}, pill);
-    const filter = el("filter", { id: "cem-pill-shadow", x: "-40%", y: "-60%", width: "180%", height: "240%" }, defs);
-    el("feDropShadow", { dx: 0, dy: 8, stdDeviation: 10, "flood-color": "#14323c", "flood-opacity": ".16" }, filter);
-    el("line", {
-      x1: ax.toFixed(1),
-      y1: (y + h + 16).toFixed(1),
-      x2: ax.toFixed(1),
-      y2: (ay - 6).toFixed(1),
-      stroke: "#eaf6fc",
-      "stroke-width": 2
-    }, pill);
-    el("ellipse", { cx: ax.toFixed(1), cy: ay.toFixed(1), rx: 26, ry: 10, fill: "#bfe6f7", opacity: ".85" }, pill);
-    el("circle", { cx: ax.toFixed(1), cy: ay.toFixed(1), r: 5, fill: "#ffffff" }, pill);
-    el("rect", {
-      x: x.toFixed(1),
-      y: y.toFixed(1),
-      width: w,
-      height: h,
-      rx: 16,
-      fill: "#ffffff",
-      filter: "url(#cem-pill-shadow)"
-    }, pill);
-    el("image", {
-      href: PILL_LOGO,
-      x: (x + 22).toFixed(1),
-      y: (y + (h - logoH) / 2).toFixed(1),
-      width: logoW.toFixed(1),
-      height: logoH
-    }, pill);
-    return pill;
-  }
   function pointInPoly(x, y, poly) {
     let inside = false;
     for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
@@ -1674,7 +1636,6 @@
     el("path", { class: "cem-slab-fill", d: slabD, fill: "#ffffff" }, g);
     const roomsLayer = el("g", { class: "cem-rooms" }, g);
     const placeNodes = /* @__PURE__ */ new Map();
-    let pill = null;
     places.forEach((room) => {
       const rg = el("g", {
         class: "cem-place" + (room.muted ? " cem-place--muted" : ""),
@@ -1709,8 +1670,7 @@
         }, inner);
       }
       room.anchorScreen = proj(room.pin || centroid(room.poly));
-      if (room.pill) pill = drawClinicPill(g, color);
-      else drawRoomLabel(inner, room);
+      drawRoomLabel(inner, room);
       placeNodes.set(room.id, rg);
     });
     const cores = [];
@@ -1750,7 +1710,7 @@
       "stroke-width": 1.8,
       "stroke-linejoin": "round"
     }, g);
-    return { g, plates, cores, coreGroups, outline, placeNodes, roomsLayer, slabD, pill };
+    return { g, plates, cores, coreGroups, outline, placeNodes, roomsLayer, slabD };
   }
   function initCemMap() {
     var _a;
@@ -1859,7 +1819,6 @@
         if (floorId === "4" || floorId === "-1") {
           floor.coreGroups.forEach(({ g }) => floor.g.appendChild(g));
         }
-        if (floor.pill && floor.pill.parentNode === floor.g) floor.g.appendChild(floor.pill);
       });
     }
     function placeTipAt(clientX, clientY) {

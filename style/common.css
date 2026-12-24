@@ -7,7 +7,7 @@
 
 /* base */
 @import url("./base/variables.css");
-@import url("./fonts/fonts.css?v=cem-pill-v26-20261224");
+@import url("./fonts/fonts.css?v=cem-pill-v29-20261224");
 @import url("./base/reset.css");
 @import url("./base/typography.css");
 @import url("./base/layout.css");
@@ -28,7 +28,7 @@
 @import url("./components/modal.css");
 @import url("./components/gallery.css");
 @import url("./components/toast.css");
-@import url("./components/messenger.css?v=cem-pill-v26-20261224");
+@import url("./components/messenger.css?v=cem-pill-v29-20261224");
 @import url("./components/cursor.css");
 @import url("./components/footer.css");
 
