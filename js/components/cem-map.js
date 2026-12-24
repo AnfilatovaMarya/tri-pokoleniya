@@ -32,14 +32,14 @@ const FLOOR_META = {
   "-1": "Паркинг"
 };
 
-/* Оттенки из цветовой палитры ИИ-помощника: бирюзовый циан, небесный и синий ореолы, персик и лиловый */
+/* Палитра ЦЭМ: единый основной синий для всех этажей, тёмно-синий для ховера */
 const FLOOR_COLORS = {
-  "5": "#924cf6",
-  "4": "#0aabe6",
-  "3": "#1abc71",
-  "2": "#fb7341",
-  "1": "#0fc3cc",
-  "-1": "#586674"
+  "5": "#607ed8",
+  "4": "#607ed8",
+  "3": "#607ed8",
+  "2": "#607ed8",
+  "1": "#607ed8",
+  "-1": "#607ed8"
 };
 
 /* Поясняющие подписи в карточке ховера (под полным названием помещения) */
@@ -523,7 +523,7 @@ function drawFloor(svg, id, places) {
     const path = el("path", {
       class: "cem-core-shape",
       d,
-      fill: "#e3e3e3"
+      fill: "#e4e9f3"
     }, cg);
     // Зазор от соседних комнат без белой обводки. Ужатие вешаем на группу, а не на path:
     // на path работает анимация появления, которая иначе сбрасывает transform и даёт мигание.
@@ -534,7 +534,7 @@ function drawFloor(svg, id, places) {
       cg.setAttribute("transform", `translate(${cx.toFixed(2)} ${cy.toFixed(2)}) scale(${k}) translate(${(-cx).toFixed(2)} ${(-cy).toFixed(2)})`);
     }
     const [cx, cy] = centroid(samplePathPoints(path, 120));
-    drawIcon(cg, kind, cx, cy, 30, "#8d979e");
+    drawIcon(cg, kind, cx, cy, 30, "#9aa8c4");
     cores.push(path);
     coreGroups.push({ g: cg, kind });
   });
@@ -577,6 +577,17 @@ export function initCemMap() {
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
   svg.textContent = "";
+  /* Мягкие градиенты в палитре ЦЭМ: голубой для комнат, персиковый для ховера */
+  const defs = el("defs", {}, svg);
+  const mkGrad = (id, angle, stops) => {
+    const g = el("linearGradient", { id, x1: 0, y1: 0, x2: 1, y2: 1 }, defs);
+    stops.forEach(([off, color]) => el("stop", { offset: off, "stop-color": color }, g));
+  };
+  mkGrad("cem-grad-blue", 135, [["0%", "#a6b6f4"], ["100%", "#7d92e1"]]);
+  const gPeach = el("linearGradient", { id: "cem-grad-peach", x1: 0, y1: 0, x2: 1, y2: 1 }, defs);
+  el("stop", { offset: "0%", "stop-color": "#c8b9e6" }, gPeach);
+  el("stop", { offset: "55%", "stop-color": "#e2bcc9" }, gPeach);
+  el("stop", { offset: "100%", "stop-color": "#eec2b0" }, gPeach);
   const floors = new Map(Object.entries(FLOORS).map(([id, places]) => [id, drawFloor(svg, id, places)]));
 
   // Единый viewBox по контуру здания — при смене этажа схема не прыгает.

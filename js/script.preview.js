@@ -1208,7 +1208,7 @@
     });
   }
 
-  // js/components/cem-map.js?v=cem-pill-v30-20261224
+  // js/components/cem-map.js?v=cem-pill-v36-20261224
   var NS = "http://www.w3.org/2000/svg";
   var ARC = [[718, 262], [700, 282], [640, 288], [585, 300], [535, 322], [495, 355], [462, 395], [440, 430], [425, 465], [412, 500]];
   var BUILDING = [[75, 66], [700, 66], [718, 84], ...ARC, [458, 640], [450, 665], [262, 705], [245, 698], [66, 100]];
@@ -1224,12 +1224,12 @@
     "-1": "\u041F\u0430\u0440\u043A\u0438\u043D\u0433"
   };
   var FLOOR_COLORS = {
-    "5": "#924cf6",
-    "4": "#0aabe6",
-    "3": "#1abc71",
-    "2": "#fb7341",
-    "1": "#0fc3cc",
-    "-1": "#586674"
+    "5": "#607ed8",
+    "4": "#607ed8",
+    "3": "#607ed8",
+    "2": "#607ed8",
+    "1": "#607ed8",
+    "-1": "#607ed8"
   };
   var ROOM_NOTES = {
     rehab: "\u0424\u0438\u0437\u0438\u043E\u0442\u0435\u0440\u0430\u043F\u0438\u044F, \u0432\u043E\u0441\u0441\u0442\u0430\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435 \u0438 \u041B\u0424\u041A",
@@ -1680,7 +1680,7 @@
       const path = el("path", {
         class: "cem-core-shape",
         d,
-        fill: "#e3e3e3"
+        fill: "#e4e9f3"
       }, cg);
       {
         const bb = path.getBBox();
@@ -1689,7 +1689,7 @@
         cg.setAttribute("transform", `translate(${cx2.toFixed(2)} ${cy2.toFixed(2)}) scale(${k}) translate(${(-cx2).toFixed(2)} ${(-cy2).toFixed(2)})`);
       }
       const [cx, cy] = centroid(samplePathPoints(path, 120));
-      drawIcon(cg, kind, cx, cy, 30, "#8d979e");
+      drawIcon(cg, kind, cx, cy, 30, "#9aa8c4");
       cores.push(path);
       coreGroups.push({ g: cg, kind });
     });
@@ -1724,6 +1724,16 @@
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     svg.textContent = "";
+    const defs = el("defs", {}, svg);
+    const mkGrad = (id, angle, stops) => {
+      const g = el("linearGradient", { id, x1: 0, y1: 0, x2: 1, y2: 1 }, defs);
+      stops.forEach(([off, color]) => el("stop", { offset: off, "stop-color": color }, g));
+    };
+    mkGrad("cem-grad-blue", 135, [["0%", "#a6b6f4"], ["100%", "#7d92e1"]]);
+    const gPeach = el("linearGradient", { id: "cem-grad-peach", x1: 0, y1: 0, x2: 1, y2: 1 }, defs);
+    el("stop", { offset: "0%", "stop-color": "#c8b9e6" }, gPeach);
+    el("stop", { offset: "55%", "stop-color": "#e2bcc9" }, gPeach);
+    el("stop", { offset: "100%", "stop-color": "#eec2b0" }, gPeach);
     const floors = new Map(Object.entries(FLOORS).map(([id, places]) => [id, drawFloor(svg, id, places)]));
     const projected = BUILDING.map(proj);
     const xs = projected.map((p) => p[0]);

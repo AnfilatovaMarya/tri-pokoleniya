@@ -245,7 +245,7 @@
 }
 
 .cem__svg .cem-core:hover .cem-core-shape {
-  fill: #d6dde2;
+  fill: #d3dbea;
 }
 
 .cem__svg .cem-core-icon,
@@ -255,22 +255,22 @@
 }
 
 .cem-room-shape {
-  fill: var(--floor-color, var(--cem-teal));
+  fill: url(#cem-grad-blue);
   transition: fill .3s ease, stroke-opacity .3s ease;
 }
 
 .cem-room-side {
-  fill: color-mix(in srgb, var(--floor-color, var(--cem-teal)) 58%, #0d3f49);
+  fill: color-mix(in srgb, #7d92e1 52%, #2c3a66);
   stroke: none;
   pointer-events: none;
 }
 
 .cem-place--muted .cem-room-shape {
-  fill: #e3e3e3;
+  fill: #e4e9f3;
 }
 
 .cem-place--muted .cem-room-side {
-  fill: #b8c3c9;
+  fill: #c3cddd;
   stroke: none;
 }
 
@@ -299,12 +299,12 @@
 
 .cem-place-clone .cem-room-shape {
   stroke-opacity: 0;
-  fill: var(--color-orange, #ff5b37);
+  fill: url(#cem-grad-peach);
 }
 
 .cem-place-clone .cem-room-side {
-  fill: color-mix(in srgb, var(--color-orange, #ff5b37) 68%, #7a1c08);
-  stroke: color-mix(in srgb, var(--color-orange, #ff5b37) 68%, #7a1c08);
+  fill: color-mix(in srgb, #eec2b0 72%, #c08d9c);
+  stroke: color-mix(in srgb, #eec2b0 72%, #c08d9c);
   stroke-linejoin: round;
   stroke-linecap: round;
 }
