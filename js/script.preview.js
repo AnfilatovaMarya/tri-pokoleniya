@@ -1208,7 +1208,7 @@
     });
   }
 
-  // js/components/cem-map.js?v=cem-pill-v29-20261224
+  // js/components/cem-map.js?v=cem-pill-v30-20261224
   var NS = "http://www.w3.org/2000/svg";
   var ARC = [[718, 262], [700, 282], [640, 288], [585, 300], [535, 322], [495, 355], [462, 395], [440, 430], [425, 465], [412, 500]];
   var BUILDING = [[75, 66], [700, 66], [718, 84], ...ARC, [458, 640], [450, 665], [262, 705], [245, 698], [66, 100]];
@@ -1644,7 +1644,6 @@
         role: "button",
         "aria-label": room.label
       }, roomsLayer);
-      el("title", {}, rg).textContent = room.label;
       const inner = el("g", { class: "cem-place-inner" }, rg);
       if (!room.corridor) {
         const d = PDF_ROOMS[room.id] || roundedPath(room.poly.map(proj), 11);

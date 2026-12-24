@@ -7,8 +7,8 @@
   по умолчанию открыт 1 этаж.
 
   Координаты помещений — в системе плана здания (ось y вниз). Поле short — короткая
-  подпись на схеме (можно с \n для переноса), полное название остаётся в <title>
-  и показывается в интерактивной подсказке при наведении / тапе.
+  подпись на схеме (можно с \n для переноса), полное название показывается
+  в интерактивной подсказке при наведении / тапе.
 */
 
 import { $, $$ } from "../utils/dom.js";
@@ -481,7 +481,6 @@ function drawFloor(svg, id, places) {
       role: "button",
       "aria-label": room.label
     }, roomsLayer);
-    el("title", {}, rg).textContent = room.label;
     const inner = el("g", { class: "cem-place-inner" }, rg);
     if (!room.corridor) {
       const d = PDF_ROOMS[room.id] || roundedPath(room.poly.map(proj), 11);
