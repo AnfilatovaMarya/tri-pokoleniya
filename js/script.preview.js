@@ -391,7 +391,7 @@
     updateMotion();
   }
 
-  // js/components/assistant.js?v=assistant-happy-v2-20261222
+  // js/components/assistant.js?v=assistant-bubbles-v3-20261225
   function initAssistant() {
     const stage = $("[data-assistant]");
     if (!stage) return;

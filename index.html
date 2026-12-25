@@ -844,46 +844,32 @@
               </svg>
               </div>
 
-              <div class="assistant-hello" data-assistant-parallax data-depth="1.35" data-reveal>Привет, я Айк!</div>
+              <div class="assistant-hello" data-assistant-parallax data-depth="1.35" data-reveal>Помогу записаться!</div>
+              <div class="assistant-hello assistant-hello--top" data-assistant-parallax data-depth="1.1" data-reveal>Привет, я Айк!</div>
 
-              <div class="assistant-card assistant-card--slots" data-assistant-parallax data-depth="0.8" data-reveal>
-                <span class="assistant-card__doctor">
-                  <img class="assistant-card__avatar" src="assets/images/home/assistant-doctor-112.webp" alt="" width="56" height="56" loading="lazy">
-                  <span class="assistant-card__txt">
-                    <span class="assistant-card__title">Запись к врачу</span>
-                    <span class="assistant-card__sub">за 1 минуту, без звонка</span>
-                  </span>
-                </span>
-                <span class="assistant-card__chips">
-                  <span class="assistant-card__chip is-active">Сегодня 18:30</span>
-                  <span class="assistant-card__chip">Завтра 10:00</span>
-                </span>
-              </div>
-
-              <div class="assistant-card assistant-card--voice" data-assistant-parallax data-depth="1.2" data-reveal>
-                <span class="assistant-card__icon assistant-card__icon--accent"><svg class="icon"><use href="#mic"></use></svg></span>
-                <span class="assistant-card__txt">
-                  <span class="assistant-card__title">Голосовой поиск</span>
-                  <span class="assistant-card__sub">Скажите: «у меня насморк»</span>
-                </span>
-              </div>
+              <div class="assistant-bubble assistant-bubble--doctor" data-assistant-parallax data-depth="0.9" data-reveal>Подберу врача!</div>
+              <div class="assistant-bubble assistant-bubble--price" data-assistant-parallax data-depth="1.15" data-reveal>Покажу цены!</div>
             </div>
 
             <div class="assistant__body">
-              <p class="assistant__text" data-reveal>Расскажите помощнику, что вас беспокоит, а&nbsp;он подберёт врача, найдёт свободное время и&nbsp;запишет на&nbsp;приём. <span class="assistant__accent">Отвечает&nbsp;24/7</span></p>
               <h2 class="assistant__title title" data-split>
                 <span class="split-line"><span>Помощь</span></span>
                 <span class="split-line"><span>по сервису с AI</span></span>
               </h2>
+              <p class="assistant__text" data-reveal>Расскажите помощнику, что вас беспокоит</p>
               <!-- Вопрос помощнику: Enter — отправить (открывает помощника), микрофон — голосовой ввод (Web Speech API, если браузер умеет) -->
               <form class="assistant__ask form" action="" data-assistant-form data-reveal>
                 <label class="form__label" for="assistant-q">Ваш вопрос помощнику</label>
-                <div class="form__control assistant__control">
+                <div class="assistant__control">
                   <button class="assistant__mic" type="button" aria-label="Сказать голосом" data-assistant-mic>
                     <svg class="icon"><use href="#mic"></use></svg>
+                    <span>Голосовой ввод</span>
                   </button>
-                  <input class="form__input" id="assistant-q" name="q" type="text" placeholder="Опишите, что вас беспокоит…" autocomplete="off" enterkeyhint="send" data-assistant-input>
-                  <button class="assistant__submit" type="submit">Отправить</button>
+                  <div class="assistant__field">
+                    <input class="form__input" id="assistant-q" name="q" type="text" placeholder="Текст" autocomplete="off" enterkeyhint="send" data-assistant-input>
+                    <svg class="assistant__field-mic icon" aria-hidden="true"><use href="#mic"></use></svg>
+                    <button class="assistant__submit" type="submit">Отправить</button>
+                  </div>
                 </div>
               </form>
 
