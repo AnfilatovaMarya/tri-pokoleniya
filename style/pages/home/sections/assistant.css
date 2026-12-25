@@ -304,11 +304,17 @@
   transform-origin: 0 100%;
 }
 
-/* «Привет, я Айк!» — над заголовком слева */
+/* «Привет, я Айк!» — просто бирюзовый текст над заголовком, без облака */
 .assistant-hello--top {
   top: 3rem;
   left: 0;
-  border-radius: 2.8rem 2.8rem 2.8rem 0;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--color-teal);
+  font-size: 2rem;
+  font-weight: 500;
 }
 
 /* Парящие подписи некликабельны — клики проходят к помощнику */
