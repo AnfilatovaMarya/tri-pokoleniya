@@ -708,10 +708,8 @@ export function initCemMap() {
     const y = clientY - r.top;
     const half = (tip.offsetWidth || 220) / 2;
     x = Math.max(half + 8, Math.min(r.width - half - 8, x));
-    const below = y < (tip.offsetHeight || 70) + 64;
     tip.style.left = `${x.toFixed(1)}px`;
     tip.style.top = `${y.toFixed(1)}px`;
-    tip.classList.toggle("cem-tip--below", below);
   }
 
   function positionTipForRoom(room, rg) {
@@ -729,6 +727,9 @@ export function initCemMap() {
     placeTipAt(r.left + r.width / 2, r.top);
   }
 
+  // неразрывный дефис, чтобы «МРТ-Эксперт» не переносился по середине слова
+  const nbTitle = (s) => String(s).replace(/-/g, "‑");
+
   function setHover(room, rg, event) {
     clearHoverState();
     hovered = rg;
@@ -737,7 +738,7 @@ export function initCemMap() {
     rg.classList.add("is-hover");
     // оригинал остаётся на месте и служит только хит-зоной; яркий объём рисует клон выше обводки
     if (extrudeCache.has(rg)) rg.style.opacity = "0";
-    tipTitle.textContent = room.label;
+    tipTitle.textContent = nbTitle(room.label);
     tipSub.textContent = ROOM_NOTES[room.id] || FLOOR_META[currentId];
     tip.classList.add("is-visible");
     if (event && event.clientX) placeTipAt(event.clientX, event.clientY);
@@ -833,7 +834,7 @@ export function initCemMap() {
       g.addEventListener("pointerenter", (e) => {
         if (e.pointerType === "touch" || currentId !== floorId) return;
         clearHoverState();
-        tipTitle.textContent = titleText;
+        tipTitle.textContent = nbTitle(titleText);
         tipSub.textContent = subText;
         tip.classList.add("is-visible");
         if (e.clientX) placeTipAt(e.clientX, e.clientY);
@@ -849,7 +850,7 @@ export function initCemMap() {
         e.stopPropagation();
         pinned = null;
         clearHoverState();
-        tipTitle.textContent = titleText;
+        tipTitle.textContent = nbTitle(titleText);
         tipSub.textContent = subText;
         tip.classList.add("is-visible");
         const r = g.getBoundingClientRect();

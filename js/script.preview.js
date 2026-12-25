@@ -1208,7 +1208,7 @@
     });
   }
 
-  // js/components/cem-map.js?v=cem-pill-v36-20261224
+  // js/components/cem-map.js?v=cem-pill-v38-20261224
   var NS = "http://www.w3.org/2000/svg";
   var ARC = [[718, 262], [700, 282], [640, 288], [585, 300], [535, 322], [495, 355], [462, 395], [440, 430], [425, 465], [412, 500]];
   var BUILDING = [[75, 66], [700, 66], [718, 84], ...ARC, [458, 640], [450, 665], [262, 705], [245, 698], [66, 100]];
@@ -1836,10 +1836,8 @@
       const y = clientY - r.top;
       const half = (tip.offsetWidth || 220) / 2;
       x = Math.max(half + 8, Math.min(r.width - half - 8, x));
-      const below = y < (tip.offsetHeight || 70) + 64;
       tip.style.left = `${x.toFixed(1)}px`;
       tip.style.top = `${y.toFixed(1)}px`;
-      tip.classList.toggle("cem-tip--below", below);
     }
     function positionTipForRoom(room, rg) {
       const pt = svg.createSVGPoint();
@@ -1855,6 +1853,7 @@
       const r = rg.getBoundingClientRect();
       placeTipAt(r.left + r.width / 2, r.top);
     }
+    const nbTitle = (s) => String(s).replace(/-/g, "\u2011");
     function setHover(room, rg, event) {
       clearHoverState();
       hovered = rg;
@@ -1862,7 +1861,7 @@
       floor.g.classList.add("has-hover");
       rg.classList.add("is-hover");
       if (extrudeCache.has(rg)) rg.style.opacity = "0";
-      tipTitle.textContent = room.label;
+      tipTitle.textContent = nbTitle(room.label);
       tipSub.textContent = ROOM_NOTES[room.id] || FLOOR_META[currentId];
       tip.classList.add("is-visible");
       if (event && event.clientX) placeTipAt(event.clientX, event.clientY);
@@ -1951,7 +1950,7 @@
         g.addEventListener("pointerenter", (e) => {
           if (e.pointerType === "touch" || currentId !== floorId) return;
           clearHoverState();
-          tipTitle.textContent = titleText;
+          tipTitle.textContent = nbTitle(titleText);
           tipSub.textContent = subText;
           tip.classList.add("is-visible");
           if (e.clientX) placeTipAt(e.clientX, e.clientY);
@@ -1967,7 +1966,7 @@
           e.stopPropagation();
           pinned = null;
           clearHoverState();
-          tipTitle.textContent = titleText;
+          tipTitle.textContent = nbTitle(titleText);
           tipSub.textContent = subText;
           tip.classList.add("is-visible");
           const r = g.getBoundingClientRect();

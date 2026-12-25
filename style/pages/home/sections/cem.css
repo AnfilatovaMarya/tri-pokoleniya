@@ -348,34 +348,29 @@
   z-index: 6;
   left: 50%;
   top: 50%;
-  max-width: 30rem;
-  padding: 1.1rem 1.5rem 1.2rem;
+  max-width: 34rem;
+  padding: 1.6rem 2.2rem 1.7rem;
   border: 1px solid rgba(22, 22, 22, .08);
   border-left: 3px solid var(--floor-color, var(--cem-teal));
-  border-radius: 4px;
-  background: rgba(255, 255, 255, .96);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, .97);
   box-shadow: 0 1.4rem 3.2rem -1.4rem rgba(18, 42, 48, .25);
   opacity: 0;
   pointer-events: none;
-  transform: translate(-50%, calc(-100% - 3.8rem)) scale(.96);
-  transition: opacity .22s ease, transform .28s cubic-bezier(.2, .8, .2, 1);
+  transform: translate(-50%, calc(-100% - 1.4rem));
+  transition: opacity .22s ease;
 }
 
 .cem-tip.is-visible {
   opacity: 1;
-  transform: translate(-50%, calc(-100% - 3.8rem)) scale(1);
-}
-
-.cem-tip--below,
-.cem-tip.cem-tip--below.is-visible {
-  transform: translate(-50%, 3.8rem) scale(1);
 }
 
 .cem-tip__title {
   color: #161616;
-  font-size: 1.6rem;
-  font-weight: 700;
-  line-height: 1.25;
+  font-size: 1.9rem;
+  font-weight: 500;
+  line-height: 1.3;
+  hyphens: none;
 }
 
 .cem-tip__sub {
